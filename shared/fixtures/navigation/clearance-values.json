@@ -1,0 +1,106 @@
+{
+ "name": "clearance-values",
+ "description": "Clearance (R1) and safety (R2) at hand-picked cells. Column 10 is blocked; the ring of cells just outside the grid counts as blocked.",
+ "grid": {
+  "url": "clearance-values.grid.png",
+  "cellSize": 0.05,
+  "originX": 0.0,
+  "originZ": 0.0,
+  "width": 30,
+  "height": 21
+ },
+ "rows": [
+  "..........#...................",
+  "..........#...................",
+  "..........#...................",
+  "..........#...................",
+  "..........#...................",
+  "..........#...................",
+  "..........#...................",
+  "..........#...................",
+  "..........#...................",
+  "..........#...................",
+  "..........#...................",
+  "..........#...................",
+  "..........#...................",
+  "..........#...................",
+  "..........#...................",
+  "..........#...................",
+  "..........#...................",
+  "..........#...................",
+  "..........#...................",
+  "..........#...................",
+  "..........#..................."
+ ],
+ "params": {
+  "agentRadius": 0.25,
+  "clearance": 0.3,
+  "maxRise": 0.18,
+  "riseWindow": 0.3,
+  "clearanceWeight": 0.5,
+  "heightWeight": 2.0
+ },
+ "cases": [
+  {
+   "col": 11,
+   "row": 10,
+   "clearance": 0.05,
+   "safe": false,
+   "approachOk": false
+  },
+  {
+   "col": 12,
+   "row": 10,
+   "clearance": 0.1,
+   "safe": false,
+   "approachOk": false
+  },
+  {
+   "col": 15,
+   "row": 10,
+   "clearance": 0.25,
+   "safe": false,
+   "approachOk": false
+  },
+  {
+   "col": 16,
+   "row": 10,
+   "clearance": 0.3,
+   "safe": true,
+   "approachOk": true
+  },
+  {
+   "col": 16,
+   "row": 4,
+   "clearance": 0.25,
+   "safe": false,
+   "approachOk": false
+  },
+  {
+   "col": 16,
+   "row": 5,
+   "clearance": 0.3,
+   "safe": true,
+   "approachOk": true
+  },
+  {
+   "col": 24,
+   "row": 10,
+   "clearance": 0.3,
+   "safe": true,
+   "approachOk": true
+  },
+  {
+   "col": 25,
+   "row": 10,
+   "clearance": 0.25,
+   "safe": false,
+   "approachOk": false
+  }
+ ],
+ "rules": [
+  "R1",
+  "R2",
+  "R3"
+ ]
+}

@@ -1,0 +1,62 @@
+{
+ "name": "tiebreak-hand",
+ "description": "3 x 2 open grid, agentRadius 0 and clearanceWeight 0, so cost = length. Two paths tie at 0.05 + 0.05*sqrt(2); the (f, h, index) order picks the diagonal-first path. Derived by hand in RULES.md.",
+ "grid": {
+  "url": "tiebreak-hand.grid.png",
+  "cellSize": 0.05,
+  "originX": 0.0,
+  "originZ": 0.0,
+  "width": 3,
+  "height": 2
+ },
+ "legend": {
+  ".": "walkable (255)",
+  "#": "blocked (0)",
+  "?": "unknown (0, blocked)"
+ },
+ "rows": [
+  "...",
+  "..."
+ ],
+ "params": {
+  "agentRadius": 0.0,
+  "clearance": 0.3,
+  "maxRise": 0.18,
+  "riseWindow": 0.3,
+  "clearanceWeight": 0.0,
+  "heightWeight": 2.0
+ },
+ "start": {
+  "col": 0,
+  "row": 0
+ },
+ "goal": {
+  "col": 2,
+  "row": 1
+ },
+ "expected": {
+  "reachable": true,
+  "path": [
+   [
+    0,
+    0
+   ],
+   [
+    1,
+    1
+   ],
+   [
+    2,
+    1
+   ]
+  ],
+  "cost": 0.12071067811865477,
+  "length": 0.12071067811865477,
+  "cells": 3
+ },
+ "rules": [
+  "R5",
+  "R6",
+  "R7"
+ ]
+}

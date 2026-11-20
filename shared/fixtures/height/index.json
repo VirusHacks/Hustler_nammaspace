@@ -1,0 +1,9 @@
+{
+ "version": 1,
+ "decode": [
+  "decode-all-values",
+  "ramp",
+  "raked-tiers"
+ ],
+ "stepRule": "step-rule"
+}

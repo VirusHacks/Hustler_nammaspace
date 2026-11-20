@@ -1,0 +1,30 @@
+{
+ "version": 1,
+ "paths": [
+  "open-room",
+  "pillar-detour",
+  "narrow-gap-vs-doorway",
+  "doorway-passable",
+  "unknown-is-blocked",
+  "unreachable-sealed",
+  "unreachable-narrow-only",
+  "unsafe-goal",
+  "tiebreak-hand",
+  "tiebreak-symmetric",
+  "ramp-allowed",
+  "step-outside-stairs",
+  "stairs-in-stair-area",
+  "stairs-too-steep",
+  "stairs-riser-at-entry",
+  "stairs-riser-at-exit",
+  "diagonal-corner-cut",
+  "diagonal-one-side-blocked",
+  "height-under-blocked-ignored"
+ ],
+ "clearance": [
+  "clearance-values"
+ ],
+ "rules": "RULES.md",
+ "cellIndex": "row * width + col",
+ "decisions": "docs/decisions/M0-CONTRACTS.md"
+}

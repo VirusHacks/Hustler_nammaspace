@@ -1,0 +1,37 @@
+{
+ "name": "raked-tiers",
+ "description": "Auditorium tiers: 0.90 m (18-row) tiers each 0.16 m (8 values) higher; origin -0.40 m, so the lowest tier is 0.40 m below the scene floor.",
+ "height": {
+  "url": "raked-tiers.height.png",
+  "origin": -0.4,
+  "step": 0.02
+ },
+ "width": 10,
+ "rows": 72,
+ "samples": [
+  {
+   "col": 0,
+   "row": 0,
+   "value": 0,
+   "height": -0.4
+  },
+  {
+   "col": 5,
+   "row": 17,
+   "value": 0,
+   "height": -0.4
+  },
+  {
+   "col": 5,
+   "row": 18,
+   "value": 8,
+   "height": -0.24
+  },
+  {
+   "col": 9,
+   "row": 71,
+   "value": 24,
+   "height": 0.08
+  }
+ ]
+}

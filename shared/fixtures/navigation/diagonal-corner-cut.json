@@ -1,0 +1,45 @@
+{
+ "name": "diagonal-corner-cut",
+ "description": "The only way out of the top-left 2 x 2 room is the diagonal (1,1) -> (2,2) between two blocked cells; corner cutting is forbidden, so the goal is unreachable.",
+ "grid": {
+  "url": "diagonal-corner-cut.grid.png",
+  "cellSize": 0.05,
+  "originX": 0.0,
+  "originZ": 0.0,
+  "width": 4,
+  "height": 4
+ },
+ "legend": {
+  ".": "walkable (255)",
+  "#": "blocked (0)",
+  "?": "unknown (0, blocked)"
+ },
+ "rows": [
+  "..#.",
+  "..#.",
+  "##..",
+  "...."
+ ],
+ "params": {
+  "agentRadius": 0.0,
+  "clearance": 0.3,
+  "maxRise": 0.18,
+  "riseWindow": 0.3,
+  "clearanceWeight": 0.0,
+  "heightWeight": 2.0
+ },
+ "start": {
+  "col": 0,
+  "row": 0
+ },
+ "goal": {
+  "col": 3,
+  "row": 3
+ },
+ "expected": {
+  "reachable": false
+ },
+ "rules": [
+  "R4"
+ ]
+}

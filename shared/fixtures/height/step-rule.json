@@ -1,0 +1,160 @@
+{
+ "name": "step-rule",
+ "description": "Step rule R8: |dh| <= maxRise * L / riseWindow on ordinary edges; |dh| <= maxRise only when BOTH endpoints are in a stair area. dh = |dv| * step. A forbidden step is a blocked edge, not a blocked cell.",
+ "params": {
+  "maxRise": 0.18,
+  "riseWindow": 0.3,
+  "step": 0.02,
+  "cellSize": 0.05
+ },
+ "edges": [
+  {
+   "case": "orthogonal +1 value (0.02 m <= 0.03 m)",
+   "dv": 1,
+   "diagonal": false,
+   "fromStairs": false,
+   "toStairs": false,
+   "allowed": true
+  },
+  {
+   "case": "orthogonal +2 values (0.04 m > 0.03 m)",
+   "dv": 2,
+   "diagonal": false,
+   "fromStairs": false,
+   "toStairs": false,
+   "allowed": false
+  },
+  {
+   "case": "diagonal +2 values (0.04 m <= 0.0424 m)",
+   "dv": 2,
+   "diagonal": true,
+   "fromStairs": false,
+   "toStairs": false,
+   "allowed": true
+  },
+  {
+   "case": "diagonal +3 values (0.06 m > 0.0424 m)",
+   "dv": 3,
+   "diagonal": true,
+   "fromStairs": false,
+   "toStairs": false,
+   "allowed": false
+  },
+  {
+   "case": "0.16 m riser outside a stair area",
+   "dv": 8,
+   "diagonal": false,
+   "fromStairs": false,
+   "toStairs": false,
+   "allowed": false
+  },
+  {
+   "case": "0.16 m riser inside a stair area",
+   "dv": 8,
+   "diagonal": false,
+   "fromStairs": true,
+   "toStairs": true,
+   "allowed": true
+  },
+  {
+   "case": "0.18 m riser inside a stair area (= maxRise, inclusive)",
+   "dv": 9,
+   "diagonal": false,
+   "fromStairs": true,
+   "toStairs": true,
+   "allowed": true
+  },
+  {
+   "case": "0.20 m riser inside a stair area (> maxRise)",
+   "dv": 10,
+   "diagonal": false,
+   "fromStairs": true,
+   "toStairs": true,
+   "allowed": false
+  },
+  {
+   "case": "descending 0.16 m outside a stair area (rule is on |dh|)",
+   "dv": -8,
+   "diagonal": false,
+   "fromStairs": false,
+   "toStairs": false,
+   "allowed": false
+  },
+  {
+   "case": "descending 0.18 m inside a stair area",
+   "dv": -9,
+   "diagonal": false,
+   "fromStairs": true,
+   "toStairs": true,
+   "allowed": true
+  },
+  {
+   "case": "descending 0.20 m inside a stair area",
+   "dv": -10,
+   "diagonal": false,
+   "fromStairs": true,
+   "toStairs": true,
+   "allowed": false
+  },
+  {
+   "case": "entering a stair area with a 0.16 m riser (ordinary rule applies)",
+   "dv": 8,
+   "diagonal": false,
+   "fromStairs": false,
+   "toStairs": true,
+   "allowed": false
+  },
+  {
+   "case": "entering a stair area on a 0.02 m rise",
+   "dv": 1,
+   "diagonal": false,
+   "fromStairs": false,
+   "toStairs": true,
+   "allowed": true
+  },
+  {
+   "case": "leaving a stair area with a 0.16 m drop (ordinary rule applies)",
+   "dv": -8,
+   "diagonal": false,
+   "fromStairs": true,
+   "toStairs": false,
+   "allowed": false
+  },
+  {
+   "case": "leaving a stair area on a 0.02 m drop",
+   "dv": -1,
+   "diagonal": false,
+   "fromStairs": true,
+   "toStairs": false,
+   "allowed": true
+  },
+  {
+   "case": "entering a stair area diagonally on a 0.04 m rise",
+   "dv": 2,
+   "diagonal": true,
+   "fromStairs": false,
+   "toStairs": true,
+   "allowed": true
+  },
+  {
+   "case": "0.20 m change at a stair-area boundary",
+   "dv": 10,
+   "diagonal": false,
+   "fromStairs": false,
+   "toStairs": true,
+   "allowed": false
+  },
+  {
+   "case": "diagonal 0.16 m riser inside a stair area",
+   "dv": 8,
+   "diagonal": true,
+   "fromStairs": true,
+   "toStairs": true,
+   "allowed": true
+  }
+ ],
+ "rules": [
+  "R8",
+  "R9"
+ ]
+}
