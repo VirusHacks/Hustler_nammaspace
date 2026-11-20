@@ -1,0 +1,188 @@
+{
+ "version": 1,
+ "description": "Web -> AR handoff deep links (Architecture 5.8; M5-A, D-M5A). Format nammacapture://navigate?scene=<venue>&poi=<id>, with the optional pinning extension &v=<N>&hash=<build.json contentHash> so the app resolves exactly the version the viewer showed. Identifier rules: scene = capture venue slug, poi = POI slug (POI-1), each <= 64 characters; v = 1..999999 without leading zeros; hash = 64 lowercase hex; hash needs v. 'build' cases: the viewer's link builder (ar-handoff.js); 'parse' cases: the app's parser (DeepLinks.swift), and the viewer's own parser for symmetry.",
+ "build": [
+  {
+   "input": {
+    "scene": "campus",
+    "poi": "main-hall",
+    "version": 2,
+    "contentHash": "4ac93cc93bc8edc4cdfad99d92e0748172e477685d324ee4ab92b80f3e92f42b"
+   },
+   "url": "nammacapture://navigate?scene=campus&poi=main-hall&v=2&hash=4ac93cc93bc8edc4cdfad99d92e0748172e477685d324ee4ab92b80f3e92f42b"
+  },
+  {
+   "input": {
+    "scene": "campus",
+    "poi": "exit-1"
+   },
+   "url": "nammacapture://navigate?scene=campus&poi=exit-1"
+  },
+  {
+   "input": {
+    "scene": "Campus",
+    "poi": "a"
+   },
+   "error": "invalid-scene"
+  },
+  {
+   "input": {
+    "scene": "campus",
+    "poi": "Main Hall"
+   },
+   "error": "invalid-poi"
+  },
+  {
+   "input": {
+    "scene": "campus",
+    "poi": "a",
+    "version": 0
+   },
+   "error": "invalid-version"
+  },
+  {
+   "input": {
+    "scene": "campus",
+    "poi": "a",
+    "version": 2,
+    "contentHash": "ABC"
+   },
+   "error": "invalid-hash"
+  },
+  {
+   "input": {
+    "scene": "legacy_room",
+    "poi": "sofa"
+   },
+   "error": "invalid-scene",
+   "note": "only versioned venues (capture venue slugs) hand off: legacy scenes have no package"
+  }
+ ],
+ "parse": [
+  {
+   "url": "nammacapture://navigate?scene=campus&poi=main-hall&v=2&hash=4ac93cc93bc8edc4cdfad99d92e0748172e477685d324ee4ab92b80f3e92f42b",
+   "expect": {
+    "scene": "campus",
+    "poi": "main-hall",
+    "version": 2,
+    "contentHash": "4ac93cc93bc8edc4cdfad99d92e0748172e477685d324ee4ab92b80f3e92f42b"
+   }
+  },
+  {
+   "url": "nammacapture://navigate?scene=campus&poi=exit-1",
+   "expect": {
+    "scene": "campus",
+    "poi": "exit-1",
+    "version": null,
+    "contentHash": null
+   }
+  },
+  {
+   "url": "nammacapture://navigate?poi=exit-1&scene=campus",
+   "expect": {
+    "scene": "campus",
+    "poi": "exit-1",
+    "version": null,
+    "contentHash": null
+   },
+   "note": "parameter order does not matter"
+  },
+  {
+   "url": "nammacapture://navigate?scene=campus&poi=exit-1&utm=x",
+   "expect": {
+    "scene": "campus",
+    "poi": "exit-1",
+    "version": null,
+    "contentHash": null
+   },
+   "note": "unknown parameters are ignored"
+  },
+  {
+   "url": "nammacapture://navigate/?scene=campus&poi=exit-1",
+   "expect": {
+    "scene": "campus",
+    "poi": "exit-1",
+    "version": null,
+    "contentHash": null
+   },
+   "note": "a trailing slash after the host is accepted"
+  },
+  {
+   "url": "NAMMACAPTURE://navigate?scene=campus&poi=exit-1",
+   "expect": {
+    "scene": "campus",
+    "poi": "exit-1",
+    "version": null,
+    "contentHash": null
+   },
+   "note": "schemes are case-insensitive (RFC 3986)"
+  },
+  {
+   "url": "nammacapture://navigate?scene=campus",
+   "error": "missing-poi"
+  },
+  {
+   "url": "nammacapture://navigate?poi=exit-1",
+   "error": "missing-scene"
+  },
+  {
+   "url": "nammacapture://navigate?scene=campus&poi=",
+   "error": "missing-poi"
+  },
+  {
+   "url": "nammacapture://navigate?scene=..%2Fetc&poi=exit-1",
+   "error": "invalid-scene"
+  },
+  {
+   "url": "nammacapture://navigate?scene=campus&poi=exit%201",
+   "error": "invalid-poi"
+  },
+  {
+   "url": "nammacapture://navigate?scene=campus&poi=exit-1&v=01",
+   "error": "invalid-version"
+  },
+  {
+   "url": "nammacapture://navigate?scene=campus&poi=exit-1&v=-1",
+   "error": "invalid-version"
+  },
+  {
+   "url": "nammacapture://navigate?scene=campus&poi=exit-1&v=2&hash=zz",
+   "error": "invalid-hash"
+  },
+  {
+   "url": "nammacapture://navigate?scene=campus&poi=exit-1&hash=4ac93cc93bc8edc4cdfad99d92e0748172e477685d324ee4ab92b80f3e92f42b",
+   "error": "hash-without-version"
+  },
+  {
+   "url": "nammacapture://navigate?scene=campus&scene=lab&poi=exit-1",
+   "error": "duplicate-parameter"
+  },
+  {
+   "url": "nammacapture://open?scene=campus&poi=exit-1",
+   "error": "unknown-action"
+  },
+  {
+   "url": "https://example.com/navigate?scene=campus&poi=exit-1",
+   "error": "wrong-scheme"
+  },
+  {
+   "url": "nammacapture://navigate?scene=campus&poi=aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+   "error": "invalid-poi"
+  },
+  {
+   "url": "nammacapture://navigate?scene=campus&poi=exit-1#frag",
+   "expect": {
+    "scene": "campus",
+    "poi": "exit-1",
+    "version": null,
+    "contentHash": null
+   },
+   "note": "fragments are ignored"
+  },
+  {
+   "url": "nammacapture://user@navigate?scene=campus&poi=exit-1",
+   "error": "unknown-action",
+   "note": "userinfo or a port never passes as the navigate action"
+  }
+ ]
+}

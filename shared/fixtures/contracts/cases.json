@@ -1,0 +1,2879 @@
+{
+ "version": 1,
+ "description": "Shared contract cases. Every platform validator must accept the valid documents and reject the invalid ones, reporting a problem whose dotted path starts with 'error'. Python checks all contracts; JavaScript checks the ones the viewer reads (scene, pois, pois-manual, edits, grid); Swift checks the ones the iOS app reads or writes (scene, pois, edits, bundle-manifest, frame, marker-observation, capture-poi).",
+ "cases": [
+  {
+   "contract": "scene",
+   "name": "old scene without grid (Round 1 shape)",
+   "valid": true,
+   "doc": {
+    "version": 1,
+    "units": "meters",
+    "name": "old",
+    "splat": {
+     "url": "splat.ply",
+     "matrix": [
+      1,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      1
+     ]
+    },
+    "spawn": {
+     "x": 1,
+     "z": 1,
+     "yaw": 0
+    }
+   }
+  },
+  {
+   "contract": "scene",
+   "name": "every new optional key",
+   "valid": true,
+   "doc": {
+    "version": 1,
+    "units": "meters",
+    "name": "old",
+    "splat": {
+     "url": "splat.spz",
+     "mobileUrl": "splat-mobile.spz",
+     "matrix": [
+      1,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      1
+     ]
+    },
+    "spawn": {
+     "x": 1,
+     "z": 1,
+     "yaw": 0
+    },
+    "eyeHeight": 1.45,
+    "grid": {
+     "url": "grid.png",
+     "cellSize": 0.05,
+     "originX": -0.5,
+     "originZ": -0.5,
+     "width": 120,
+     "height": 100
+    },
+    "height": {
+     "url": "height.png",
+     "origin": 0.0,
+     "step": 0.02
+    },
+    "pois": {
+     "url": "pois.json"
+    },
+    "edits": {
+     "url": "edits.json"
+    },
+    "nav": {
+     "agentRadius": 0.25,
+     "clearance": 0.3,
+     "maxRise": 0.18,
+     "riseWindow": 0.3
+    },
+    "ar": {
+     "zones": [
+      {
+       "worldMap": "ar/zone-1.arworldmap",
+       "worldFromArkit": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1
+       ]
+      }
+     ],
+     "markers": "ar/markers.json"
+    },
+    "quality": {
+     "psnr": 27.1,
+     "ssim": 0.86,
+     "lpips": 0.21,
+     "tapeErrPct": 1.2,
+     "seamResidualM": 0.03
+    }
+   }
+  },
+  {
+   "contract": "scene",
+   "name": "unknown future key is ignored",
+   "valid": true,
+   "doc": {
+    "version": 1,
+    "units": "meters",
+    "name": "old",
+    "splat": {
+     "url": "splat.ply",
+     "matrix": [
+      1,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      1
+     ]
+    },
+    "spawn": {
+     "x": 1,
+     "z": 1,
+     "yaw": 0
+    },
+    "futureKey": {
+     "anything": true
+    }
+   }
+  },
+  {
+   "contract": "scene",
+   "name": "version 2 is rejected",
+   "valid": false,
+   "error": "version",
+   "doc": {
+    "version": 2,
+    "units": "meters",
+    "name": "old",
+    "splat": {
+     "url": "splat.ply",
+     "matrix": [
+      1,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      1
+     ]
+    },
+    "spawn": {
+     "x": 1,
+     "z": 1,
+     "yaw": 0
+    }
+   }
+  },
+  {
+   "contract": "scene",
+   "name": "matrix must have 16 numbers",
+   "valid": false,
+   "error": "splat.matrix",
+   "doc": {
+    "version": 1,
+    "units": "meters",
+    "name": "old",
+    "splat": {
+     "url": "splat.ply",
+     "matrix": [
+      1,
+      0,
+      0
+     ]
+    },
+    "spawn": {
+     "x": 1,
+     "z": 1,
+     "yaw": 0
+    }
+   }
+  },
+  {
+   "contract": "scene",
+   "name": "spawn is required",
+   "valid": false,
+   "error": "spawn",
+   "doc": {
+    "version": 1,
+    "units": "meters",
+    "name": "old",
+    "splat": {
+     "url": "splat.ply",
+     "matrix": [
+      1,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      1
+     ]
+    }
+   }
+  },
+  {
+   "contract": "scene",
+   "name": "grid needs cellSize",
+   "valid": false,
+   "error": "grid.cellSize",
+   "doc": {
+    "version": 1,
+    "units": "meters",
+    "name": "old",
+    "splat": {
+     "url": "splat.spz",
+     "mobileUrl": "splat-mobile.spz",
+     "matrix": [
+      1,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      1
+     ]
+    },
+    "spawn": {
+     "x": 1,
+     "z": 1,
+     "yaw": 0
+    },
+    "eyeHeight": 1.45,
+    "grid": {
+     "url": "grid.png",
+     "originX": -0.5,
+     "originZ": -0.5,
+     "width": 120,
+     "height": 100
+    },
+    "height": {
+     "url": "height.png",
+     "origin": 0.0,
+     "step": 0.02
+    },
+    "pois": {
+     "url": "pois.json"
+    },
+    "edits": {
+     "url": "edits.json"
+    },
+    "nav": {
+     "agentRadius": 0.25,
+     "clearance": 0.3,
+     "maxRise": 0.18,
+     "riseWindow": 0.3
+    },
+    "ar": {
+     "zones": [
+      {
+       "worldMap": "ar/zone-1.arworldmap",
+       "worldFromArkit": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1
+       ]
+      }
+     ],
+     "markers": "ar/markers.json"
+    },
+    "quality": {
+     "psnr": 27.1,
+     "ssim": 0.86,
+     "lpips": 0.21,
+     "tapeErrPct": 1.2,
+     "seamResidualM": 0.03
+    }
+   }
+  },
+  {
+   "contract": "scene",
+   "name": "grid width must be an integer",
+   "valid": false,
+   "error": "grid.width",
+   "doc": {
+    "version": 1,
+    "units": "meters",
+    "name": "old",
+    "splat": {
+     "url": "splat.spz",
+     "mobileUrl": "splat-mobile.spz",
+     "matrix": [
+      1,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      1
+     ]
+    },
+    "spawn": {
+     "x": 1,
+     "z": 1,
+     "yaw": 0
+    },
+    "eyeHeight": 1.45,
+    "grid": {
+     "url": "grid.png",
+     "cellSize": 0.05,
+     "originX": -0.5,
+     "originZ": -0.5,
+     "width": 12.5,
+     "height": 100
+    },
+    "height": {
+     "url": "height.png",
+     "origin": 0.0,
+     "step": 0.02
+    },
+    "pois": {
+     "url": "pois.json"
+    },
+    "edits": {
+     "url": "edits.json"
+    },
+    "nav": {
+     "agentRadius": 0.25,
+     "clearance": 0.3,
+     "maxRise": 0.18,
+     "riseWindow": 0.3
+    },
+    "ar": {
+     "zones": [
+      {
+       "worldMap": "ar/zone-1.arworldmap",
+       "worldFromArkit": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1
+       ]
+      }
+     ],
+     "markers": "ar/markers.json"
+    },
+    "quality": {
+     "psnr": 27.1,
+     "ssim": 0.86,
+     "lpips": 0.21,
+     "tapeErrPct": 1.2,
+     "seamResidualM": 0.03
+    }
+   }
+  },
+  {
+   "contract": "scene",
+   "name": "height needs step",
+   "valid": false,
+   "error": "height.step",
+   "doc": {
+    "version": 1,
+    "units": "meters",
+    "name": "old",
+    "splat": {
+     "url": "splat.spz",
+     "mobileUrl": "splat-mobile.spz",
+     "matrix": [
+      1,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      1
+     ]
+    },
+    "spawn": {
+     "x": 1,
+     "z": 1,
+     "yaw": 0
+    },
+    "eyeHeight": 1.45,
+    "grid": {
+     "url": "grid.png",
+     "cellSize": 0.05,
+     "originX": -0.5,
+     "originZ": -0.5,
+     "width": 120,
+     "height": 100
+    },
+    "height": {
+     "url": "height.png",
+     "origin": 0.0
+    },
+    "pois": {
+     "url": "pois.json"
+    },
+    "edits": {
+     "url": "edits.json"
+    },
+    "nav": {
+     "agentRadius": 0.25,
+     "clearance": 0.3,
+     "maxRise": 0.18,
+     "riseWindow": 0.3
+    },
+    "ar": {
+     "zones": [
+      {
+       "worldMap": "ar/zone-1.arworldmap",
+       "worldFromArkit": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1
+       ]
+      }
+     ],
+     "markers": "ar/markers.json"
+    },
+    "quality": {
+     "psnr": 27.1,
+     "ssim": 0.86,
+     "lpips": 0.21,
+     "tapeErrPct": 1.2,
+     "seamResidualM": 0.03
+    }
+   }
+  },
+  {
+   "contract": "scene",
+   "name": "height step must be positive",
+   "valid": false,
+   "error": "height.step",
+   "doc": {
+    "version": 1,
+    "units": "meters",
+    "name": "old",
+    "splat": {
+     "url": "splat.spz",
+     "mobileUrl": "splat-mobile.spz",
+     "matrix": [
+      1,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      1
+     ]
+    },
+    "spawn": {
+     "x": 1,
+     "z": 1,
+     "yaw": 0
+    },
+    "eyeHeight": 1.45,
+    "grid": {
+     "url": "grid.png",
+     "cellSize": 0.05,
+     "originX": -0.5,
+     "originZ": -0.5,
+     "width": 120,
+     "height": 100
+    },
+    "height": {
+     "url": "height.png",
+     "origin": 0.0,
+     "step": 0
+    },
+    "pois": {
+     "url": "pois.json"
+    },
+    "edits": {
+     "url": "edits.json"
+    },
+    "nav": {
+     "agentRadius": 0.25,
+     "clearance": 0.3,
+     "maxRise": 0.18,
+     "riseWindow": 0.3
+    },
+    "ar": {
+     "zones": [
+      {
+       "worldMap": "ar/zone-1.arworldmap",
+       "worldFromArkit": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1
+       ]
+      }
+     ],
+     "markers": "ar/markers.json"
+    },
+    "quality": {
+     "psnr": 27.1,
+     "ssim": 0.86,
+     "lpips": 0.21,
+     "tapeErrPct": 1.2,
+     "seamResidualM": 0.03
+    }
+   }
+  },
+  {
+   "contract": "scene",
+   "name": "height origin must be a number",
+   "valid": false,
+   "error": "height.origin",
+   "doc": {
+    "version": 1,
+    "units": "meters",
+    "name": "old",
+    "splat": {
+     "url": "splat.spz",
+     "mobileUrl": "splat-mobile.spz",
+     "matrix": [
+      1,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      1
+     ]
+    },
+    "spawn": {
+     "x": 1,
+     "z": 1,
+     "yaw": 0
+    },
+    "eyeHeight": 1.45,
+    "grid": {
+     "url": "grid.png",
+     "cellSize": 0.05,
+     "originX": -0.5,
+     "originZ": -0.5,
+     "width": 120,
+     "height": 100
+    },
+    "height": {
+     "url": "height.png",
+     "origin": "0",
+     "step": 0.02
+    },
+    "pois": {
+     "url": "pois.json"
+    },
+    "edits": {
+     "url": "edits.json"
+    },
+    "nav": {
+     "agentRadius": 0.25,
+     "clearance": 0.3,
+     "maxRise": 0.18,
+     "riseWindow": 0.3
+    },
+    "ar": {
+     "zones": [
+      {
+       "worldMap": "ar/zone-1.arworldmap",
+       "worldFromArkit": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1
+       ]
+      }
+     ],
+     "markers": "ar/markers.json"
+    },
+    "quality": {
+     "psnr": 27.1,
+     "ssim": 0.86,
+     "lpips": 0.21,
+     "tapeErrPct": 1.2,
+     "seamResidualM": 0.03
+    }
+   }
+  },
+  {
+   "contract": "scene",
+   "name": "height requires grid",
+   "valid": false,
+   "error": "grid",
+   "doc": {
+    "version": 1,
+    "units": "meters",
+    "name": "old",
+    "splat": {
+     "url": "splat.spz",
+     "mobileUrl": "splat-mobile.spz",
+     "matrix": [
+      1,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      1
+     ]
+    },
+    "spawn": {
+     "x": 1,
+     "z": 1,
+     "yaw": 0
+    },
+    "eyeHeight": 1.45,
+    "height": {
+     "url": "height.png",
+     "origin": 0.0,
+     "step": 0.02
+    },
+    "pois": {
+     "url": "pois.json"
+    },
+    "edits": {
+     "url": "edits.json"
+    },
+    "nav": {
+     "agentRadius": 0.25,
+     "clearance": 0.3,
+     "maxRise": 0.18,
+     "riseWindow": 0.3
+    },
+    "ar": {
+     "zones": [
+      {
+       "worldMap": "ar/zone-1.arworldmap",
+       "worldFromArkit": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1
+       ]
+      }
+     ],
+     "markers": "ar/markers.json"
+    },
+    "quality": {
+     "psnr": 27.1,
+     "ssim": 0.86,
+     "lpips": 0.21,
+     "tapeErrPct": 1.2,
+     "seamResidualM": 0.03
+    }
+   }
+  },
+  {
+   "contract": "scene",
+   "name": "nav.agentRadius must be positive",
+   "valid": false,
+   "error": "nav.agentRadius",
+   "doc": {
+    "version": 1,
+    "units": "meters",
+    "name": "old",
+    "splat": {
+     "url": "splat.spz",
+     "mobileUrl": "splat-mobile.spz",
+     "matrix": [
+      1,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      1
+     ]
+    },
+    "spawn": {
+     "x": 1,
+     "z": 1,
+     "yaw": 0
+    },
+    "eyeHeight": 1.45,
+    "grid": {
+     "url": "grid.png",
+     "cellSize": 0.05,
+     "originX": -0.5,
+     "originZ": -0.5,
+     "width": 120,
+     "height": 100
+    },
+    "height": {
+     "url": "height.png",
+     "origin": 0.0,
+     "step": 0.02
+    },
+    "pois": {
+     "url": "pois.json"
+    },
+    "edits": {
+     "url": "edits.json"
+    },
+    "nav": {
+     "agentRadius": -0.25,
+     "clearance": 0.3,
+     "maxRise": 0.18,
+     "riseWindow": 0.3
+    },
+    "ar": {
+     "zones": [
+      {
+       "worldMap": "ar/zone-1.arworldmap",
+       "worldFromArkit": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1
+       ]
+      }
+     ],
+     "markers": "ar/markers.json"
+    },
+    "quality": {
+     "psnr": 27.1,
+     "ssim": 0.86,
+     "lpips": 0.21,
+     "tapeErrPct": 1.2,
+     "seamResidualM": 0.03
+    }
+   }
+  },
+  {
+   "contract": "scene",
+   "name": "ar zone transform needs 16 numbers",
+   "valid": false,
+   "error": "ar.zones[0].worldFromArkit",
+   "doc": {
+    "version": 1,
+    "units": "meters",
+    "name": "old",
+    "splat": {
+     "url": "splat.spz",
+     "mobileUrl": "splat-mobile.spz",
+     "matrix": [
+      1,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      1
+     ]
+    },
+    "spawn": {
+     "x": 1,
+     "z": 1,
+     "yaw": 0
+    },
+    "eyeHeight": 1.45,
+    "grid": {
+     "url": "grid.png",
+     "cellSize": 0.05,
+     "originX": -0.5,
+     "originZ": -0.5,
+     "width": 120,
+     "height": 100
+    },
+    "height": {
+     "url": "height.png",
+     "origin": 0.0,
+     "step": 0.02
+    },
+    "pois": {
+     "url": "pois.json"
+    },
+    "edits": {
+     "url": "edits.json"
+    },
+    "nav": {
+     "agentRadius": 0.25,
+     "clearance": 0.3,
+     "maxRise": 0.18,
+     "riseWindow": 0.3
+    },
+    "ar": {
+     "zones": [
+      {
+       "worldMap": "ar/zone-1.arworldmap",
+       "worldFromArkit": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0
+       ]
+      }
+     ],
+     "markers": "ar/markers.json"
+    },
+    "quality": {
+     "psnr": 27.1,
+     "ssim": 0.86,
+     "lpips": 0.21,
+     "tapeErrPct": 1.2,
+     "seamResidualM": 0.03
+    }
+   }
+  },
+  {
+   "contract": "scene",
+   "name": "pois needs url",
+   "valid": false,
+   "error": "pois.url",
+   "doc": {
+    "version": 1,
+    "units": "meters",
+    "name": "old",
+    "splat": {
+     "url": "splat.spz",
+     "mobileUrl": "splat-mobile.spz",
+     "matrix": [
+      1,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      1
+     ]
+    },
+    "spawn": {
+     "x": 1,
+     "z": 1,
+     "yaw": 0
+    },
+    "eyeHeight": 1.45,
+    "grid": {
+     "url": "grid.png",
+     "cellSize": 0.05,
+     "originX": -0.5,
+     "originZ": -0.5,
+     "width": 120,
+     "height": 100
+    },
+    "height": {
+     "url": "height.png",
+     "origin": 0.0,
+     "step": 0.02
+    },
+    "pois": {},
+    "edits": {
+     "url": "edits.json"
+    },
+    "nav": {
+     "agentRadius": 0.25,
+     "clearance": 0.3,
+     "maxRise": 0.18,
+     "riseWindow": 0.3
+    },
+    "ar": {
+     "zones": [
+      {
+       "worldMap": "ar/zone-1.arworldmap",
+       "worldFromArkit": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1
+       ]
+      }
+     ],
+     "markers": "ar/markers.json"
+    },
+    "quality": {
+     "psnr": 27.1,
+     "ssim": 0.86,
+     "lpips": 0.21,
+     "tapeErrPct": 1.2,
+     "seamResidualM": 0.03
+    }
+   }
+  },
+  {
+   "contract": "scene",
+   "name": "quality values are numbers",
+   "valid": false,
+   "error": "quality.psnr",
+   "doc": {
+    "version": 1,
+    "units": "meters",
+    "name": "old",
+    "splat": {
+     "url": "splat.spz",
+     "mobileUrl": "splat-mobile.spz",
+     "matrix": [
+      1,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      1
+     ]
+    },
+    "spawn": {
+     "x": 1,
+     "z": 1,
+     "yaw": 0
+    },
+    "eyeHeight": 1.45,
+    "grid": {
+     "url": "grid.png",
+     "cellSize": 0.05,
+     "originX": -0.5,
+     "originZ": -0.5,
+     "width": 120,
+     "height": 100
+    },
+    "height": {
+     "url": "height.png",
+     "origin": 0.0,
+     "step": 0.02
+    },
+    "pois": {
+     "url": "pois.json"
+    },
+    "edits": {
+     "url": "edits.json"
+    },
+    "nav": {
+     "agentRadius": 0.25,
+     "clearance": 0.3,
+     "maxRise": 0.18,
+     "riseWindow": 0.3
+    },
+    "ar": {
+     "zones": [
+      {
+       "worldMap": "ar/zone-1.arworldmap",
+       "worldFromArkit": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1
+       ]
+      }
+     ],
+     "markers": "ar/markers.json"
+    },
+    "quality": {
+     "psnr": "27",
+     "ssim": 0.86,
+     "lpips": 0.21,
+     "tapeErrPct": 1.2,
+     "seamResidualM": 0.03
+    }
+   }
+  },
+  {
+   "contract": "pois",
+   "name": "valid POI list",
+   "valid": true,
+   "doc": {
+    "version": 1,
+    "pois": [
+     {
+      "id": "main-hall",
+      "label": "Main hall",
+      "aliases": [
+       "auditorium"
+      ],
+      "category": "room",
+      "room": "Ground floor",
+      "position": [
+       1.0,
+       1.2,
+       -2.0
+      ],
+      "approach": {
+       "x": 1.0,
+       "z": -1.5
+      },
+      "view": {
+       "position": [
+        1.0,
+        1.4,
+        -0.5
+       ],
+       "quaternion": [
+        0,
+        0,
+        0,
+        1
+       ]
+      },
+      "source": "capture",
+      "keyframeId": "kf_0003",
+      "zone": "zone-1"
+     },
+     {
+      "id": "exit-1",
+      "label": "Exit",
+      "position": [
+       0,
+       0,
+       0
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "contract": "pois",
+   "name": "duplicate id",
+   "valid": false,
+   "error": "pois[1].id",
+   "doc": {
+    "version": 1,
+    "pois": [
+     {
+      "id": "main-hall",
+      "label": "Main hall",
+      "aliases": [
+       "auditorium"
+      ],
+      "category": "room",
+      "room": "Ground floor",
+      "position": [
+       1.0,
+       1.2,
+       -2.0
+      ],
+      "approach": {
+       "x": 1.0,
+       "z": -1.5
+      },
+      "view": {
+       "position": [
+        1.0,
+        1.4,
+        -0.5
+       ],
+       "quaternion": [
+        0,
+        0,
+        0,
+        1
+       ]
+      },
+      "source": "capture",
+      "keyframeId": "kf_0003",
+      "zone": "zone-1"
+     },
+     {
+      "id": "main-hall",
+      "label": "Exit",
+      "position": [
+       0,
+       0,
+       0
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "contract": "pois",
+   "name": "id must be a slug",
+   "valid": false,
+   "error": "pois[0].id",
+   "doc": {
+    "version": 1,
+    "pois": [
+     {
+      "id": "Main Hall",
+      "label": "Main hall",
+      "aliases": [
+       "auditorium"
+      ],
+      "category": "room",
+      "room": "Ground floor",
+      "position": [
+       1.0,
+       1.2,
+       -2.0
+      ],
+      "approach": {
+       "x": 1.0,
+       "z": -1.5
+      },
+      "view": {
+       "position": [
+        1.0,
+        1.4,
+        -0.5
+       ],
+       "quaternion": [
+        0,
+        0,
+        0,
+        1
+       ]
+      },
+      "source": "capture",
+      "keyframeId": "kf_0003",
+      "zone": "zone-1"
+     }
+    ]
+   }
+  },
+  {
+   "contract": "pois",
+   "name": "position is required",
+   "valid": false,
+   "error": "pois[0].position",
+   "doc": {
+    "version": 1,
+    "pois": [
+     {
+      "id": "main-hall",
+      "label": "Main hall",
+      "aliases": [
+       "auditorium"
+      ],
+      "category": "room",
+      "room": "Ground floor",
+      "approach": {
+       "x": 1.0,
+       "z": -1.5
+      },
+      "view": {
+       "position": [
+        1.0,
+        1.4,
+        -0.5
+       ],
+       "quaternion": [
+        0,
+        0,
+        0,
+        1
+       ]
+      },
+      "source": "capture",
+      "keyframeId": "kf_0003",
+      "zone": "zone-1"
+     }
+    ]
+   }
+  },
+  {
+   "contract": "pois",
+   "name": "position has 3 numbers",
+   "valid": false,
+   "error": "pois[0].position",
+   "doc": {
+    "version": 1,
+    "pois": [
+     {
+      "id": "main-hall",
+      "label": "Main hall",
+      "aliases": [
+       "auditorium"
+      ],
+      "category": "room",
+      "room": "Ground floor",
+      "position": [
+       1,
+       2
+      ],
+      "approach": {
+       "x": 1.0,
+       "z": -1.5
+      },
+      "view": {
+       "position": [
+        1.0,
+        1.4,
+        -0.5
+       ],
+       "quaternion": [
+        0,
+        0,
+        0,
+        1
+       ]
+      },
+      "source": "capture",
+      "keyframeId": "kf_0003",
+      "zone": "zone-1"
+     }
+    ]
+   }
+  },
+  {
+   "contract": "pois",
+   "name": "label must not be empty",
+   "valid": false,
+   "error": "pois[0].label",
+   "doc": {
+    "version": 1,
+    "pois": [
+     {
+      "id": "main-hall",
+      "label": "",
+      "aliases": [
+       "auditorium"
+      ],
+      "category": "room",
+      "room": "Ground floor",
+      "position": [
+       1.0,
+       1.2,
+       -2.0
+      ],
+      "approach": {
+       "x": 1.0,
+       "z": -1.5
+      },
+      "view": {
+       "position": [
+        1.0,
+        1.4,
+        -0.5
+       ],
+       "quaternion": [
+        0,
+        0,
+        0,
+        1
+       ]
+      },
+      "source": "capture",
+      "keyframeId": "kf_0003",
+      "zone": "zone-1"
+     }
+    ]
+   }
+  },
+  {
+   "contract": "pois",
+   "name": "source is an enum",
+   "valid": false,
+   "error": "pois[0].source",
+   "doc": {
+    "version": 1,
+    "pois": [
+     {
+      "id": "main-hall",
+      "label": "Main hall",
+      "aliases": [
+       "auditorium"
+      ],
+      "category": "room",
+      "room": "Ground floor",
+      "position": [
+       1.0,
+       1.2,
+       -2.0
+      ],
+      "approach": {
+       "x": 1.0,
+       "z": -1.5
+      },
+      "view": {
+       "position": [
+        1.0,
+        1.4,
+        -0.5
+       ],
+       "quaternion": [
+        0,
+        0,
+        0,
+        1
+       ]
+      },
+      "source": "ai",
+      "keyframeId": "kf_0003",
+      "zone": "zone-1"
+     }
+    ]
+   }
+  },
+  {
+   "contract": "pois",
+   "name": "version 2 is rejected",
+   "valid": false,
+   "error": "version",
+   "doc": {
+    "version": 2,
+    "pois": []
+   }
+  },
+  {
+   "contract": "pois-manual",
+   "name": "rename, move and delete",
+   "valid": true,
+   "doc": {
+    "version": 1,
+    "pois": [
+     {
+      "id": "main-hall",
+      "label": "Main Hall (renamed)"
+     },
+     {
+      "id": "exit-1",
+      "deleted": true
+     },
+     {
+      "id": "new-cafe",
+      "label": "Cafe",
+      "position": [
+       3,
+       0,
+       1
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "contract": "pois-manual",
+   "name": "id is required",
+   "valid": false,
+   "error": "pois[0].id",
+   "doc": {
+    "version": 1,
+    "pois": [
+     {
+      "label": "No id"
+     }
+    ]
+   }
+  },
+  {
+   "contract": "pois-manual",
+   "name": "duplicate id",
+   "valid": false,
+   "error": "pois[1].id",
+   "doc": {
+    "version": 1,
+    "pois": [
+     {
+      "id": "a"
+     },
+     {
+      "id": "a",
+      "deleted": true
+     }
+    ]
+   }
+  },
+  {
+   "contract": "edits",
+   "name": "blockers, clears and stairs",
+   "valid": true,
+   "doc": {
+    "version": 1,
+    "blockers": [
+     {
+      "rect": [
+       0,
+       0,
+       1,
+       0.5
+      ]
+     },
+     {
+      "line": [
+       [
+        0,
+        0
+       ],
+       [
+        2,
+        0
+       ]
+      ],
+      "width": 0.1,
+      "note": "glass"
+     }
+    ],
+    "clears": [
+     {
+      "rect": [
+       1,
+       1,
+       2,
+       2
+      ]
+     }
+    ],
+    "stairs": [
+     {
+      "id": "main-stairs",
+      "rect": [
+       3,
+       0,
+       4,
+       2
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "contract": "edits",
+   "name": "empty edits",
+   "valid": true,
+   "doc": {
+    "version": 1
+   }
+  },
+  {
+   "contract": "edits",
+   "name": "rect must be ordered",
+   "valid": false,
+   "error": "blockers[0].rect",
+   "doc": {
+    "version": 1,
+    "blockers": [
+     {
+      "rect": [
+       1,
+       0,
+       0,
+       0.5
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "contract": "edits",
+   "name": "line needs two points",
+   "valid": false,
+   "error": "blockers[0]",
+   "doc": {
+    "version": 1,
+    "blockers": [
+     {
+      "line": [
+       [
+        0,
+        0
+       ]
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "contract": "edits",
+   "name": "stairs rect needs 4 numbers",
+   "valid": false,
+   "error": "stairs[0].rect",
+   "doc": {
+    "version": 1,
+    "stairs": [
+     {
+      "rect": [
+       0,
+       0,
+       1
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "contract": "edits",
+   "name": "clears must be rects",
+   "valid": false,
+   "error": "clears[0].rect",
+   "doc": {
+    "version": 1,
+    "clears": [
+     {
+      "line": [
+       [
+        0,
+        0
+       ],
+       [
+        1,
+        1
+       ]
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "contract": "edits",
+   "name": "version is required",
+   "valid": false,
+   "error": "version",
+   "doc": {
+    "blockers": []
+   }
+  },
+  {
+   "contract": "grid",
+   "name": "valid grid.json",
+   "valid": true,
+   "doc": {
+    "version": 1,
+    "cellSize": 0.05,
+    "originX": 0,
+    "originZ": 0,
+    "width": 3,
+    "height": 2,
+    "walkableCells": 4,
+    "encoding": "rle-rowmajor",
+    "runs": [
+     1,
+     4,
+     1
+    ]
+   }
+  },
+  {
+   "contract": "grid",
+   "name": "runs must cover width*height",
+   "valid": false,
+   "error": "runs",
+   "doc": {
+    "version": 1,
+    "cellSize": 0.05,
+    "originX": 0,
+    "originZ": 0,
+    "width": 3,
+    "height": 2,
+    "walkableCells": 4,
+    "encoding": "rle-rowmajor",
+    "runs": [
+     1,
+     4
+    ]
+   }
+  },
+  {
+   "contract": "grid",
+   "name": "unknown encoding",
+   "valid": false,
+   "error": "encoding",
+   "doc": {
+    "version": 1,
+    "cellSize": 0.05,
+    "originX": 0,
+    "originZ": 0,
+    "width": 3,
+    "height": 2,
+    "walkableCells": 4,
+    "encoding": "png",
+    "runs": [
+     1,
+     4,
+     1
+    ]
+   }
+  },
+  {
+   "contract": "bundle-manifest",
+   "name": "valid manifest",
+   "valid": true,
+   "doc": {
+    "format": "namma-capture-bundle",
+    "version": 1,
+    "synthetic": true,
+    "zone": "zone-1",
+    "createdAt": "2026-11-29T00:00:00Z",
+    "image": {
+     "width": 1920,
+     "height": 1440,
+     "orientation": "landscape-native"
+    },
+    "depth": {
+     "width": 256,
+     "height": 192,
+     "format": "f32le-metres",
+     "confidenceFormat": "u8-arkit"
+    },
+    "counts": {
+     "keyframes": 1,
+     "markerObservations": 0,
+     "pois": 0
+    },
+    "files": [
+     {
+      "path": "frames.jsonl",
+      "bytes": 10,
+      "sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+     }
+    ]
+   }
+  },
+  {
+   "contract": "bundle-manifest",
+   "name": "synthetic flag is required",
+   "valid": false,
+   "error": "synthetic",
+   "doc": {
+    "format": "namma-capture-bundle",
+    "version": 1,
+    "zone": "zone-1",
+    "createdAt": "2026-11-29T00:00:00Z",
+    "image": {
+     "width": 1920,
+     "height": 1440,
+     "orientation": "landscape-native"
+    },
+    "depth": {
+     "width": 256,
+     "height": 192,
+     "format": "f32le-metres",
+     "confidenceFormat": "u8-arkit"
+    },
+    "counts": {
+     "keyframes": 1,
+     "markerObservations": 0,
+     "pois": 0
+    },
+    "files": [
+     {
+      "path": "frames.jsonl",
+      "bytes": 10,
+      "sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+     }
+    ]
+   }
+  },
+  {
+   "contract": "bundle-manifest",
+   "name": "sha256 must be 64 hex chars",
+   "valid": false,
+   "error": "files[0].sha256",
+   "doc": {
+    "format": "namma-capture-bundle",
+    "version": 1,
+    "synthetic": true,
+    "zone": "zone-1",
+    "createdAt": "2026-11-29T00:00:00Z",
+    "image": {
+     "width": 1920,
+     "height": 1440,
+     "orientation": "landscape-native"
+    },
+    "depth": {
+     "width": 256,
+     "height": 192,
+     "format": "f32le-metres",
+     "confidenceFormat": "u8-arkit"
+    },
+    "counts": {
+     "keyframes": 1,
+     "markerObservations": 0,
+     "pois": 0
+    },
+    "files": [
+     {
+      "path": "frames.jsonl",
+      "bytes": 10,
+      "sha256": "abc"
+     }
+    ]
+   }
+  },
+  {
+   "contract": "bundle-manifest",
+   "name": "duplicate file path",
+   "valid": false,
+   "error": "files",
+   "doc": {
+    "format": "namma-capture-bundle",
+    "version": 1,
+    "synthetic": true,
+    "zone": "zone-1",
+    "createdAt": "2026-11-29T00:00:00Z",
+    "image": {
+     "width": 1920,
+     "height": 1440,
+     "orientation": "landscape-native"
+    },
+    "depth": {
+     "width": 256,
+     "height": 192,
+     "format": "f32le-metres",
+     "confidenceFormat": "u8-arkit"
+    },
+    "counts": {
+     "keyframes": 1,
+     "markerObservations": 0,
+     "pois": 0
+    },
+    "files": [
+     {
+      "path": "frames.jsonl",
+      "bytes": 10,
+      "sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+     },
+     {
+      "path": "frames.jsonl",
+      "bytes": 10,
+      "sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+     }
+    ]
+   }
+  },
+  {
+   "contract": "bundle-manifest",
+   "name": "manifest cannot list itself",
+   "valid": false,
+   "error": "files[0].path",
+   "doc": {
+    "format": "namma-capture-bundle",
+    "version": 1,
+    "synthetic": true,
+    "zone": "zone-1",
+    "createdAt": "2026-11-29T00:00:00Z",
+    "image": {
+     "width": 1920,
+     "height": 1440,
+     "orientation": "landscape-native"
+    },
+    "depth": {
+     "width": 256,
+     "height": 192,
+     "format": "f32le-metres",
+     "confidenceFormat": "u8-arkit"
+    },
+    "counts": {
+     "keyframes": 1,
+     "markerObservations": 0,
+     "pois": 0
+    },
+    "files": [
+     {
+      "path": "manifest.json",
+      "bytes": 1,
+      "sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+     }
+    ]
+   }
+  },
+  {
+   "contract": "bundle-manifest",
+   "name": "zone name format",
+   "valid": false,
+   "error": "zone",
+   "doc": {
+    "format": "namma-capture-bundle",
+    "version": 1,
+    "synthetic": true,
+    "zone": "zone1",
+    "createdAt": "2026-11-29T00:00:00Z",
+    "image": {
+     "width": 1920,
+     "height": 1440,
+     "orientation": "landscape-native"
+    },
+    "depth": {
+     "width": 256,
+     "height": 192,
+     "format": "f32le-metres",
+     "confidenceFormat": "u8-arkit"
+    },
+    "counts": {
+     "keyframes": 1,
+     "markerObservations": 0,
+     "pois": 0
+    },
+    "files": [
+     {
+      "path": "frames.jsonl",
+      "bytes": 10,
+      "sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+     }
+    ]
+   }
+  },
+  {
+   "contract": "bundle-manifest",
+   "name": "depth format is fixed",
+   "valid": false,
+   "error": "depth.format",
+   "doc": {
+    "format": "namma-capture-bundle",
+    "version": 1,
+    "synthetic": true,
+    "zone": "zone-1",
+    "createdAt": "2026-11-29T00:00:00Z",
+    "image": {
+     "width": 1920,
+     "height": 1440,
+     "orientation": "landscape-native"
+    },
+    "depth": {
+     "width": 256,
+     "height": 192,
+     "format": "png16",
+     "confidenceFormat": "u8-arkit"
+    },
+    "counts": {
+     "keyframes": 1,
+     "markerObservations": 0,
+     "pois": 0
+    },
+    "files": [
+     {
+      "path": "frames.jsonl",
+      "bytes": 10,
+      "sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+     }
+    ]
+   }
+  },
+  {
+   "contract": "frame",
+   "name": "valid keyframe record",
+   "valid": true,
+   "doc": {
+    "id": "kf_0000",
+    "t": 12.5,
+    "image": "keyframes/kf_0000.jpg",
+    "width": 1920,
+    "height": 1440,
+    "intrinsics": [
+     1450.0,
+     1450.0,
+     960.0,
+     720.0
+    ],
+    "transform": [
+     1,
+     0,
+     0,
+     0,
+     0,
+     1,
+     0,
+     0,
+     0,
+     0,
+     1,
+     0,
+     0,
+     0,
+     0,
+     1
+    ],
+    "tracking": "normal",
+    "segment": 0
+   }
+  },
+  {
+   "contract": "frame",
+   "name": "limited tracking with a reason",
+   "valid": true,
+   "doc": {
+    "id": "kf_0000",
+    "t": 12.5,
+    "image": "keyframes/kf_0000.jpg",
+    "width": 1920,
+    "height": 1440,
+    "intrinsics": [
+     1450.0,
+     1450.0,
+     960.0,
+     720.0
+    ],
+    "transform": [
+     1,
+     0,
+     0,
+     0,
+     0,
+     1,
+     0,
+     0,
+     0,
+     0,
+     1,
+     0,
+     0,
+     0,
+     0,
+     1
+    ],
+    "tracking": "limited",
+    "segment": 0,
+    "trackingReason": "excessiveMotion"
+   }
+  },
+  {
+   "contract": "frame",
+   "name": "tracking state enum",
+   "valid": false,
+   "error": "tracking",
+   "doc": {
+    "id": "kf_0000",
+    "t": 12.5,
+    "image": "keyframes/kf_0000.jpg",
+    "width": 1920,
+    "height": 1440,
+    "intrinsics": [
+     1450.0,
+     1450.0,
+     960.0,
+     720.0
+    ],
+    "transform": [
+     1,
+     0,
+     0,
+     0,
+     0,
+     1,
+     0,
+     0,
+     0,
+     0,
+     1,
+     0,
+     0,
+     0,
+     0,
+     1
+    ],
+    "tracking": "good",
+    "segment": 0
+   }
+  },
+  {
+   "contract": "frame",
+   "name": "intrinsics are 4 positive numbers",
+   "valid": false,
+   "error": "intrinsics",
+   "doc": {
+    "id": "kf_0000",
+    "t": 12.5,
+    "image": "keyframes/kf_0000.jpg",
+    "width": 1920,
+    "height": 1440,
+    "intrinsics": [
+     1450,
+     1450,
+     960
+    ],
+    "transform": [
+     1,
+     0,
+     0,
+     0,
+     0,
+     1,
+     0,
+     0,
+     0,
+     0,
+     1,
+     0,
+     0,
+     0,
+     0,
+     1
+    ],
+    "tracking": "normal",
+    "segment": 0
+   }
+  },
+  {
+   "contract": "frame",
+   "name": "transform must be affine column-major",
+   "valid": false,
+   "error": "transform",
+   "doc": {
+    "id": "kf_0000",
+    "t": 12.5,
+    "image": "keyframes/kf_0000.jpg",
+    "width": 1920,
+    "height": 1440,
+    "intrinsics": [
+     1450.0,
+     1450.0,
+     960.0,
+     720.0
+    ],
+    "transform": [
+     1,
+     0,
+     0,
+     5,
+     0,
+     1,
+     0,
+     0,
+     0,
+     0,
+     1,
+     0,
+     0,
+     0,
+     0,
+     1
+    ],
+    "tracking": "normal",
+    "segment": 0
+   }
+  },
+  {
+   "contract": "frame",
+   "name": "id format",
+   "valid": false,
+   "error": "id",
+   "doc": {
+    "id": "frame0",
+    "t": 12.5,
+    "image": "keyframes/kf_0000.jpg",
+    "width": 1920,
+    "height": 1440,
+    "intrinsics": [
+     1450.0,
+     1450.0,
+     960.0,
+     720.0
+    ],
+    "transform": [
+     1,
+     0,
+     0,
+     0,
+     0,
+     1,
+     0,
+     0,
+     0,
+     0,
+     1,
+     0,
+     0,
+     0,
+     0,
+     1
+    ],
+    "tracking": "normal",
+    "segment": 0
+   }
+  },
+  {
+   "contract": "marker-observation",
+   "name": "valid observation",
+   "valid": true,
+   "doc": {
+    "markerId": "M1",
+    "frameId": "kf_0000",
+    "t": 12.5,
+    "size": [
+     0.2,
+     0.2
+    ],
+    "worldFromMarker": [
+     1,
+     0,
+     0,
+     0,
+     0,
+     1,
+     0,
+     0,
+     0,
+     0,
+     1,
+     0,
+     0,
+     0,
+     0,
+     1
+    ]
+   }
+  },
+  {
+   "contract": "marker-observation",
+   "name": "size must be positive",
+   "valid": false,
+   "error": "size",
+   "doc": {
+    "markerId": "M1",
+    "frameId": "kf_0000",
+    "t": 12.5,
+    "size": [
+     -0.2,
+     0.2
+    ],
+    "worldFromMarker": [
+     1,
+     0,
+     0,
+     0,
+     0,
+     1,
+     0,
+     0,
+     0,
+     0,
+     1,
+     0,
+     0,
+     0,
+     0,
+     1
+    ]
+   }
+  },
+  {
+   "contract": "marker-observation",
+   "name": "transform is required",
+   "valid": false,
+   "error": "worldFromMarker",
+   "doc": {
+    "markerId": "M1",
+    "frameId": "kf_0000",
+    "t": 12.5,
+    "size": [
+     0.2,
+     0.2
+    ]
+   }
+  },
+  {
+   "contract": "capture-poi",
+   "name": "valid dropped POI",
+   "valid": true,
+   "doc": {
+    "id": "notice-board",
+    "label": "Notice board",
+    "keyframeId": "kf_0000",
+    "offsetCam": [
+     0.0,
+     0.0,
+     -2.0
+    ]
+   }
+  },
+  {
+   "contract": "capture-poi",
+   "name": "offsetCam is required",
+   "valid": false,
+   "error": "offsetCam",
+   "doc": {
+    "id": "notice-board",
+    "label": "Notice board",
+    "keyframeId": "kf_0000"
+   }
+  },
+  {
+   "contract": "capture-poi",
+   "name": "id must be a slug",
+   "valid": false,
+   "error": "id",
+   "doc": {
+    "id": "Notice Board",
+    "label": "Notice board",
+    "keyframeId": "kf_0000",
+    "offsetCam": [
+     0.0,
+     0.0,
+     -2.0
+    ]
+   }
+  },
+  {
+   "contract": "pois-manual",
+   "name": "override only some fields of a generated POI",
+   "valid": true,
+   "doc": {
+    "version": 1,
+    "pois": [
+     {
+      "id": "main-hall",
+      "aliases": [
+       "auditorium",
+       "hall a"
+      ],
+      "room": "Block A"
+     }
+    ]
+   }
+  },
+  {
+   "contract": "pois-manual",
+   "name": "deleted must be a boolean",
+   "valid": false,
+   "error": "pois[0].deleted",
+   "doc": {
+    "version": 1,
+    "pois": [
+     {
+      "id": "exit-1",
+      "deleted": "yes"
+     }
+    ]
+   }
+  },
+  {
+   "contract": "pois-manual",
+   "name": "override position must have 3 numbers",
+   "valid": false,
+   "error": "pois[0].position",
+   "doc": {
+    "version": 1,
+    "pois": [
+     {
+      "id": "main-hall",
+      "position": [
+       1,
+       2
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "contract": "pois-manual",
+   "name": "override label must not be empty",
+   "valid": false,
+   "error": "pois[0].label",
+   "doc": {
+    "version": 1,
+    "pois": [
+     {
+      "id": "main-hall",
+      "label": ""
+     }
+    ]
+   }
+  },
+  {
+   "contract": "pois-manual",
+   "name": "id must be a slug",
+   "valid": false,
+   "error": "pois[0].id",
+   "doc": {
+    "version": 1,
+    "pois": [
+     {
+      "id": "New Cafe",
+      "label": "Cafe",
+      "position": [
+       0,
+       0,
+       0
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "contract": "pois",
+   "name": "aliases must be strings",
+   "valid": false,
+   "error": "pois[0].aliases",
+   "doc": {
+    "version": 1,
+    "pois": [
+     {
+      "id": "a",
+      "label": "A",
+      "position": [
+       0,
+       0,
+       0
+      ],
+      "aliases": [
+       3
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "contract": "pois",
+   "name": "room with a polygon",
+   "valid": true,
+   "doc": {
+    "version": 1,
+    "pois": [
+     {
+      "id": "living-room",
+      "label": "Living room",
+      "category": "room",
+      "position": [
+       2,
+       0,
+       1.5
+      ],
+      "polygon": [
+       [
+        0,
+        0
+       ],
+       [
+        4,
+        0
+       ],
+       [
+        4,
+        3
+       ],
+       [
+        0,
+        3
+       ]
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "contract": "pois",
+   "name": "zone with a polygon",
+   "valid": true,
+   "doc": {
+    "version": 1,
+    "pois": [
+     {
+      "id": "queue-zone",
+      "label": "Living room",
+      "category": "zone",
+      "position": [
+       2,
+       0,
+       1.5
+      ],
+      "polygon": [
+       [
+        0,
+        0
+       ],
+       [
+        4,
+        0
+       ],
+       [
+        4,
+        3
+       ],
+       [
+        0,
+        3
+       ]
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "contract": "pois",
+   "name": "polygon needs at least 3 vertices",
+   "valid": false,
+   "error": "pois[0].polygon",
+   "doc": {
+    "version": 1,
+    "pois": [
+     {
+      "id": "living-room",
+      "label": "Living room",
+      "category": "room",
+      "position": [
+       2,
+       0,
+       1.5
+      ],
+      "polygon": [
+       [
+        0,
+        0
+       ],
+       [
+        1,
+        0
+       ]
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "contract": "pois",
+   "name": "polygon vertices are [x, z]",
+   "valid": false,
+   "error": "pois[0].polygon",
+   "doc": {
+    "version": 1,
+    "pois": [
+     {
+      "id": "living-room",
+      "label": "Living room",
+      "category": "room",
+      "position": [
+       2,
+       0,
+       1.5
+      ],
+      "polygon": [
+       [
+        0,
+        0,
+        0
+       ],
+       [
+        1,
+        0,
+        0
+       ],
+       [
+        1,
+        1,
+        0
+       ]
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "contract": "pois",
+   "name": "polygon must not self-intersect",
+   "valid": false,
+   "error": "pois[0].polygon",
+   "doc": {
+    "version": 1,
+    "pois": [
+     {
+      "id": "living-room",
+      "label": "Living room",
+      "category": "room",
+      "position": [
+       2,
+       0,
+       1.5
+      ],
+      "polygon": [
+       [
+        0,
+        0
+       ],
+       [
+        4,
+        3
+       ],
+       [
+        4,
+        0
+       ],
+       [
+        0,
+        3
+       ]
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "contract": "pois",
+   "name": "polygon only on room or zone records",
+   "valid": false,
+   "error": "pois[0].polygon",
+   "doc": {
+    "version": 1,
+    "pois": [
+     {
+      "id": "living-room",
+      "label": "Living room",
+      "category": "exit",
+      "position": [
+       2,
+       0,
+       1.5
+      ],
+      "polygon": [
+       [
+        0,
+        0
+       ],
+       [
+        4,
+        0
+       ],
+       [
+        4,
+        3
+       ],
+       [
+        0,
+        3
+       ]
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "contract": "pois",
+   "name": "polygon must not repeat its first vertex",
+   "valid": false,
+   "error": "pois[0].polygon",
+   "doc": {
+    "version": 1,
+    "pois": [
+     {
+      "id": "living-room",
+      "label": "Living room",
+      "category": "room",
+      "position": [
+       2,
+       0,
+       1.5
+      ],
+      "polygon": [
+       [
+        0,
+        0
+       ],
+       [
+        4,
+        0
+       ],
+       [
+        4,
+        3
+       ],
+       [
+        0,
+        3
+       ],
+       [
+        0,
+        0
+       ]
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "contract": "pois-manual",
+   "name": "draw a polygon for an existing room",
+   "valid": true,
+   "doc": {
+    "version": 1,
+    "pois": [
+     {
+      "id": "living-room",
+      "polygon": [
+       [
+        0,
+        0
+       ],
+       [
+        4,
+        0
+       ],
+       [
+        4,
+        3
+       ],
+       [
+        0,
+        3
+       ]
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "contract": "pois-manual",
+   "name": "manual polygon must not self-intersect",
+   "valid": false,
+   "error": "pois[0].polygon",
+   "doc": {
+    "version": 1,
+    "pois": [
+     {
+      "id": "living-room",
+      "polygon": [
+       [
+        0,
+        0
+       ],
+       [
+        4,
+        3
+       ],
+       [
+        4,
+        0
+       ],
+       [
+        0,
+        3
+       ]
+      ]
+     }
+    ]
+   }
+  }
+ ]
+}

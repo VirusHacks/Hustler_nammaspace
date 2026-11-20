@@ -1,0 +1,1610 @@
+{
+ "version": 1,
+ "description": "scenes/index.json contract cases (M5-A, D-M5A). 'problems' lists the problem codes a validator must report (empty = valid); 'views' give the production view (development versions removed; a venue whose active version is development removed; the default must survive); 'resolve' runs against the 'versioned' case's index with query values exactly as they arrive from a URL or deep link (strings). Shared by pytest, Vitest and Swift tests.",
+ "codes": {
+  "schema": "structure or field format (JSON Schema)",
+  "default": "default not listed",
+  "duplicate-name": "two entries share a name",
+  "active": "active version not listed",
+  "version-order": "versions not strictly increasing",
+  "path": "path is not <name>/v<N>/",
+  "venue-id": "versioned name is not a capture venue slug",
+  "partial-ack": "production partial without partialAck",
+  "production-label": "production version with a development-only label"
+ },
+ "cases": [
+  {
+   "name": "legacy-only",
+   "description": "Round 1 index: names and a default only; still valid unchanged",
+   "index": {
+    "default": "demo",
+    "scenes": [
+     {
+      "name": "demo",
+      "title": "Demo room",
+      "synthetic": true
+     },
+     {
+      "name": "legacy_room"
+     }
+    ]
+   },
+   "problems": []
+  },
+  {
+   "name": "versioned",
+   "description": "legacy entries plus one versioned venue with production and development versions",
+   "index": {
+    "default": "demo",
+    "scenes": [
+     {
+      "name": "demo",
+      "title": "Demo room",
+      "synthetic": true
+     },
+     {
+      "name": "legacy_room"
+     },
+     {
+      "name": "campus",
+      "title": "Campus",
+      "active": 2,
+      "versions": [
+       {
+        "version": 1,
+        "path": "campus/v1/",
+        "contentHash": "1111111111111111111111111111111111111111111111111111111111111111",
+        "totalBytes": 1000,
+        "channel": "production",
+        "labels": [],
+        "lineage": "campus/L1",
+        "publishedAt": "2026-11-01T00:00:00Z"
+       },
+       {
+        "version": 2,
+        "path": "campus/v2/",
+        "contentHash": "2222222222222222222222222222222222222222222222222222222222222222",
+        "totalBytes": 2000,
+        "channel": "production",
+        "labels": [],
+        "lineage": "campus/L1",
+        "publishedAt": "2026-11-02T00:00:00Z",
+        "ar": false
+       },
+       {
+        "version": 3,
+        "path": "campus/v3/",
+        "contentHash": "3333333333333333333333333333333333333333333333333333333333333333",
+        "totalBytes": 3000,
+        "channel": "development",
+        "labels": [
+         "synthetic",
+         "gate-overridden",
+         "partial"
+        ],
+        "lineage": "campus/L1",
+        "publishedAt": "2026-11-03T00:00:00Z"
+       }
+      ]
+     }
+    ]
+   },
+   "problems": []
+  },
+  {
+   "name": "default-not-listed",
+   "description": "default must name a listed scene",
+   "index": {
+    "default": "nope",
+    "scenes": [
+     {
+      "name": "demo",
+      "title": "Demo room",
+      "synthetic": true
+     },
+     {
+      "name": "legacy_room"
+     },
+     {
+      "name": "campus",
+      "title": "Campus",
+      "active": 2,
+      "versions": [
+       {
+        "version": 1,
+        "path": "campus/v1/",
+        "contentHash": "1111111111111111111111111111111111111111111111111111111111111111",
+        "totalBytes": 1000,
+        "channel": "production",
+        "labels": [],
+        "lineage": "campus/L1",
+        "publishedAt": "2026-11-01T00:00:00Z"
+       },
+       {
+        "version": 2,
+        "path": "campus/v2/",
+        "contentHash": "2222222222222222222222222222222222222222222222222222222222222222",
+        "totalBytes": 2000,
+        "channel": "production",
+        "labels": [],
+        "lineage": "campus/L1",
+        "publishedAt": "2026-11-02T00:00:00Z",
+        "ar": false
+       },
+       {
+        "version": 3,
+        "path": "campus/v3/",
+        "contentHash": "3333333333333333333333333333333333333333333333333333333333333333",
+        "totalBytes": 3000,
+        "channel": "development",
+        "labels": [
+         "synthetic",
+         "gate-overridden",
+         "partial"
+        ],
+        "lineage": "campus/L1",
+        "publishedAt": "2026-11-03T00:00:00Z"
+       }
+      ]
+     }
+    ]
+   },
+   "problems": [
+    "default"
+   ]
+  },
+  {
+   "name": "duplicate-name",
+   "description": "scene names are unique",
+   "index": {
+    "default": "demo",
+    "scenes": [
+     {
+      "name": "demo",
+      "title": "Demo room",
+      "synthetic": true
+     },
+     {
+      "name": "legacy_room"
+     },
+     {
+      "name": "campus",
+      "title": "Campus",
+      "active": 2,
+      "versions": [
+       {
+        "version": 1,
+        "path": "campus/v1/",
+        "contentHash": "1111111111111111111111111111111111111111111111111111111111111111",
+        "totalBytes": 1000,
+        "channel": "production",
+        "labels": [],
+        "lineage": "campus/L1",
+        "publishedAt": "2026-11-01T00:00:00Z"
+       },
+       {
+        "version": 2,
+        "path": "campus/v2/",
+        "contentHash": "2222222222222222222222222222222222222222222222222222222222222222",
+        "totalBytes": 2000,
+        "channel": "production",
+        "labels": [],
+        "lineage": "campus/L1",
+        "publishedAt": "2026-11-02T00:00:00Z",
+        "ar": false
+       },
+       {
+        "version": 3,
+        "path": "campus/v3/",
+        "contentHash": "3333333333333333333333333333333333333333333333333333333333333333",
+        "totalBytes": 3000,
+        "channel": "development",
+        "labels": [
+         "synthetic",
+         "gate-overridden",
+         "partial"
+        ],
+        "lineage": "campus/L1",
+        "publishedAt": "2026-11-03T00:00:00Z"
+       }
+      ]
+     },
+     {
+      "name": "demo"
+     }
+    ]
+   },
+   "problems": [
+    "duplicate-name"
+   ]
+  },
+  {
+   "name": "active-not-listed",
+   "description": "active must be one of the listed versions",
+   "index": {
+    "default": "demo",
+    "scenes": [
+     {
+      "name": "demo",
+      "title": "Demo room",
+      "synthetic": true
+     },
+     {
+      "name": "legacy_room"
+     },
+     {
+      "name": "campus",
+      "title": "Campus",
+      "active": 7,
+      "versions": [
+       {
+        "version": 1,
+        "path": "campus/v1/",
+        "contentHash": "1111111111111111111111111111111111111111111111111111111111111111",
+        "totalBytes": 1000,
+        "channel": "production",
+        "labels": [],
+        "lineage": "campus/L1",
+        "publishedAt": "2026-11-01T00:00:00Z"
+       },
+       {
+        "version": 2,
+        "path": "campus/v2/",
+        "contentHash": "2222222222222222222222222222222222222222222222222222222222222222",
+        "totalBytes": 2000,
+        "channel": "production",
+        "labels": [],
+        "lineage": "campus/L1",
+        "publishedAt": "2026-11-02T00:00:00Z",
+        "ar": false
+       },
+       {
+        "version": 3,
+        "path": "campus/v3/",
+        "contentHash": "3333333333333333333333333333333333333333333333333333333333333333",
+        "totalBytes": 3000,
+        "channel": "development",
+        "labels": [
+         "synthetic",
+         "gate-overridden",
+         "partial"
+        ],
+        "lineage": "campus/L1",
+        "publishedAt": "2026-11-03T00:00:00Z"
+       }
+      ]
+     }
+    ]
+   },
+   "problems": [
+    "active"
+   ]
+  },
+  {
+   "name": "versions-not-increasing",
+   "description": "versions are listed in strictly increasing order without duplicates",
+   "index": {
+    "default": "demo",
+    "scenes": [
+     {
+      "name": "demo",
+      "title": "Demo room",
+      "synthetic": true
+     },
+     {
+      "name": "legacy_room"
+     },
+     {
+      "name": "campus",
+      "title": "Campus",
+      "active": 2,
+      "versions": [
+       {
+        "version": 3,
+        "path": "campus/v3/",
+        "contentHash": "3333333333333333333333333333333333333333333333333333333333333333",
+        "totalBytes": 3000,
+        "channel": "development",
+        "labels": [
+         "synthetic",
+         "gate-overridden",
+         "partial"
+        ],
+        "lineage": "campus/L1",
+        "publishedAt": "2026-11-03T00:00:00Z"
+       },
+       {
+        "version": 2,
+        "path": "campus/v2/",
+        "contentHash": "2222222222222222222222222222222222222222222222222222222222222222",
+        "totalBytes": 2000,
+        "channel": "production",
+        "labels": [],
+        "lineage": "campus/L1",
+        "publishedAt": "2026-11-02T00:00:00Z",
+        "ar": false
+       },
+       {
+        "version": 1,
+        "path": "campus/v1/",
+        "contentHash": "1111111111111111111111111111111111111111111111111111111111111111",
+        "totalBytes": 1000,
+        "channel": "production",
+        "labels": [],
+        "lineage": "campus/L1",
+        "publishedAt": "2026-11-01T00:00:00Z"
+       }
+      ]
+     }
+    ]
+   },
+   "problems": [
+    "version-order"
+   ]
+  },
+  {
+   "name": "path-mismatch",
+   "description": "a version's path is exactly <name>/v<version>/ (no other folder, no traversal)",
+   "index": {
+    "default": "demo",
+    "scenes": [
+     {
+      "name": "demo",
+      "title": "Demo room",
+      "synthetic": true
+     },
+     {
+      "name": "legacy_room"
+     },
+     {
+      "name": "campus",
+      "title": "Campus",
+      "active": 2,
+      "versions": [
+       {
+        "version": 1,
+        "path": "other/v1/",
+        "contentHash": "1111111111111111111111111111111111111111111111111111111111111111",
+        "totalBytes": 1000,
+        "channel": "production",
+        "labels": [],
+        "lineage": "campus/L1",
+        "publishedAt": "2026-11-01T00:00:00Z"
+       },
+       {
+        "version": 2,
+        "path": "campus/v2/",
+        "contentHash": "2222222222222222222222222222222222222222222222222222222222222222",
+        "totalBytes": 2000,
+        "channel": "production",
+        "labels": [],
+        "lineage": "campus/L1",
+        "publishedAt": "2026-11-02T00:00:00Z",
+        "ar": false
+       },
+       {
+        "version": 3,
+        "path": "campus/v3/",
+        "contentHash": "3333333333333333333333333333333333333333333333333333333333333333",
+        "totalBytes": 3000,
+        "channel": "development",
+        "labels": [
+         "synthetic",
+         "gate-overridden",
+         "partial"
+        ],
+        "lineage": "campus/L1",
+        "publishedAt": "2026-11-03T00:00:00Z"
+       }
+      ]
+     }
+    ]
+   },
+   "problems": [
+    "path"
+   ]
+  },
+  {
+   "name": "path-traversal",
+   "description": "a path that leaves the package folder is rejected",
+   "index": {
+    "default": "demo",
+    "scenes": [
+     {
+      "name": "demo",
+      "title": "Demo room",
+      "synthetic": true
+     },
+     {
+      "name": "legacy_room"
+     },
+     {
+      "name": "campus",
+      "title": "Campus",
+      "active": 2,
+      "versions": [
+       {
+        "version": 1,
+        "path": "campus/v1/../../etc/",
+        "contentHash": "1111111111111111111111111111111111111111111111111111111111111111",
+        "totalBytes": 1000,
+        "channel": "production",
+        "labels": [],
+        "lineage": "campus/L1",
+        "publishedAt": "2026-11-01T00:00:00Z"
+       },
+       {
+        "version": 2,
+        "path": "campus/v2/",
+        "contentHash": "2222222222222222222222222222222222222222222222222222222222222222",
+        "totalBytes": 2000,
+        "channel": "production",
+        "labels": [],
+        "lineage": "campus/L1",
+        "publishedAt": "2026-11-02T00:00:00Z",
+        "ar": false
+       },
+       {
+        "version": 3,
+        "path": "campus/v3/",
+        "contentHash": "3333333333333333333333333333333333333333333333333333333333333333",
+        "totalBytes": 3000,
+        "channel": "development",
+        "labels": [
+         "synthetic",
+         "gate-overridden",
+         "partial"
+        ],
+        "lineage": "campus/L1",
+        "publishedAt": "2026-11-03T00:00:00Z"
+       }
+      ]
+     }
+    ]
+   },
+   "problems": [
+    "path"
+   ]
+  },
+  {
+   "name": "bad-hash",
+   "description": "contentHash is 64 lowercase hex characters",
+   "index": {
+    "default": "demo",
+    "scenes": [
+     {
+      "name": "demo",
+      "title": "Demo room",
+      "synthetic": true
+     },
+     {
+      "name": "legacy_room"
+     },
+     {
+      "name": "campus",
+      "title": "Campus",
+      "active": 2,
+      "versions": [
+       {
+        "version": 1,
+        "path": "campus/v1/",
+        "contentHash": "xyz",
+        "totalBytes": 1000,
+        "channel": "production",
+        "labels": [],
+        "lineage": "campus/L1",
+        "publishedAt": "2026-11-01T00:00:00Z"
+       },
+       {
+        "version": 2,
+        "path": "campus/v2/",
+        "contentHash": "2222222222222222222222222222222222222222222222222222222222222222",
+        "totalBytes": 2000,
+        "channel": "production",
+        "labels": [],
+        "lineage": "campus/L1",
+        "publishedAt": "2026-11-02T00:00:00Z",
+        "ar": false
+       },
+       {
+        "version": 3,
+        "path": "campus/v3/",
+        "contentHash": "3333333333333333333333333333333333333333333333333333333333333333",
+        "totalBytes": 3000,
+        "channel": "development",
+        "labels": [
+         "synthetic",
+         "gate-overridden",
+         "partial"
+        ],
+        "lineage": "campus/L1",
+        "publishedAt": "2026-11-03T00:00:00Z"
+       }
+      ]
+     }
+    ]
+   },
+   "problems": [
+    "schema"
+   ]
+  },
+  {
+   "name": "versioned-name-not-venue-slug",
+   "description": "versioned entries use the capture venue slug (no underscore)",
+   "index": {
+    "default": "demo",
+    "scenes": [
+     {
+      "name": "demo",
+      "title": "Demo room",
+      "synthetic": true
+     },
+     {
+      "name": "legacy_room"
+     },
+     {
+      "name": "camp_us",
+      "title": "Campus",
+      "active": 2,
+      "versions": [
+       {
+        "version": 1,
+        "path": "camp_us/v1/",
+        "contentHash": "1111111111111111111111111111111111111111111111111111111111111111",
+        "totalBytes": 1000,
+        "channel": "production",
+        "labels": [],
+        "lineage": "campus/L1",
+        "publishedAt": "2026-11-01T00:00:00Z"
+       },
+       {
+        "version": 2,
+        "path": "camp_us/v2/",
+        "contentHash": "2222222222222222222222222222222222222222222222222222222222222222",
+        "totalBytes": 2000,
+        "channel": "production",
+        "labels": [],
+        "lineage": "campus/L1",
+        "publishedAt": "2026-11-02T00:00:00Z",
+        "ar": false
+       },
+       {
+        "version": 3,
+        "path": "camp_us/v3/",
+        "contentHash": "3333333333333333333333333333333333333333333333333333333333333333",
+        "totalBytes": 3000,
+        "channel": "development",
+        "labels": [
+         "synthetic",
+         "gate-overridden",
+         "partial"
+        ],
+        "lineage": "campus/L1",
+        "publishedAt": "2026-11-03T00:00:00Z"
+       }
+      ]
+     }
+    ]
+   },
+   "problems": [
+    "venue-id"
+   ]
+  },
+  {
+   "name": "name-traversal",
+   "description": "scene names are lowercase slugs (underscore allowed for legacy names)",
+   "index": {
+    "default": "demo",
+    "scenes": [
+     {
+      "name": "demo",
+      "title": "Demo room",
+      "synthetic": true
+     },
+     {
+      "name": "legacy_room"
+     },
+     {
+      "name": "campus",
+      "title": "Campus",
+      "active": 2,
+      "versions": [
+       {
+        "version": 1,
+        "path": "campus/v1/",
+        "contentHash": "1111111111111111111111111111111111111111111111111111111111111111",
+        "totalBytes": 1000,
+        "channel": "production",
+        "labels": [],
+        "lineage": "campus/L1",
+        "publishedAt": "2026-11-01T00:00:00Z"
+       },
+       {
+        "version": 2,
+        "path": "campus/v2/",
+        "contentHash": "2222222222222222222222222222222222222222222222222222222222222222",
+        "totalBytes": 2000,
+        "channel": "production",
+        "labels": [],
+        "lineage": "campus/L1",
+        "publishedAt": "2026-11-02T00:00:00Z",
+        "ar": false
+       },
+       {
+        "version": 3,
+        "path": "campus/v3/",
+        "contentHash": "3333333333333333333333333333333333333333333333333333333333333333",
+        "totalBytes": 3000,
+        "channel": "development",
+        "labels": [
+         "synthetic",
+         "gate-overridden",
+         "partial"
+        ],
+        "lineage": "campus/L1",
+        "publishedAt": "2026-11-03T00:00:00Z"
+       }
+      ]
+     },
+     {
+      "name": "../etc"
+     }
+    ]
+   },
+   "problems": [
+    "schema"
+   ]
+  },
+  {
+   "name": "active-without-versions",
+   "description": "active and versions go together",
+   "index": {
+    "default": "demo",
+    "scenes": [
+     {
+      "name": "demo",
+      "title": "Demo room",
+      "synthetic": true
+     },
+     {
+      "name": "legacy_room"
+     },
+     {
+      "name": "campus",
+      "title": "Campus",
+      "active": 2,
+      "versions": [
+       {
+        "version": 1,
+        "path": "campus/v1/",
+        "contentHash": "1111111111111111111111111111111111111111111111111111111111111111",
+        "totalBytes": 1000,
+        "channel": "production",
+        "labels": [],
+        "lineage": "campus/L1",
+        "publishedAt": "2026-11-01T00:00:00Z"
+       },
+       {
+        "version": 2,
+        "path": "campus/v2/",
+        "contentHash": "2222222222222222222222222222222222222222222222222222222222222222",
+        "totalBytes": 2000,
+        "channel": "production",
+        "labels": [],
+        "lineage": "campus/L1",
+        "publishedAt": "2026-11-02T00:00:00Z",
+        "ar": false
+       },
+       {
+        "version": 3,
+        "path": "campus/v3/",
+        "contentHash": "3333333333333333333333333333333333333333333333333333333333333333",
+        "totalBytes": 3000,
+        "channel": "development",
+        "labels": [
+         "synthetic",
+         "gate-overridden",
+         "partial"
+        ],
+        "lineage": "campus/L1",
+        "publishedAt": "2026-11-03T00:00:00Z"
+       }
+      ]
+     },
+     {
+      "name": "lone",
+      "active": 1
+     }
+    ]
+   },
+   "problems": [
+    "schema"
+   ]
+  },
+  {
+   "name": "unknown-channel",
+   "description": "channel is production or development",
+   "index": {
+    "default": "demo",
+    "scenes": [
+     {
+      "name": "demo",
+      "title": "Demo room",
+      "synthetic": true
+     },
+     {
+      "name": "legacy_room"
+     },
+     {
+      "name": "campus",
+      "title": "Campus",
+      "active": 2,
+      "versions": [
+       {
+        "version": 1,
+        "path": "campus/v1/",
+        "contentHash": "1111111111111111111111111111111111111111111111111111111111111111",
+        "totalBytes": 1000,
+        "channel": "beta",
+        "labels": [],
+        "lineage": "campus/L1",
+        "publishedAt": "2026-11-01T00:00:00Z"
+       },
+       {
+        "version": 2,
+        "path": "campus/v2/",
+        "contentHash": "2222222222222222222222222222222222222222222222222222222222222222",
+        "totalBytes": 2000,
+        "channel": "production",
+        "labels": [],
+        "lineage": "campus/L1",
+        "publishedAt": "2026-11-02T00:00:00Z",
+        "ar": false
+       },
+       {
+        "version": 3,
+        "path": "campus/v3/",
+        "contentHash": "3333333333333333333333333333333333333333333333333333333333333333",
+        "totalBytes": 3000,
+        "channel": "development",
+        "labels": [
+         "synthetic",
+         "gate-overridden",
+         "partial"
+        ],
+        "lineage": "campus/L1",
+        "publishedAt": "2026-11-03T00:00:00Z"
+       }
+      ]
+     }
+    ]
+   },
+   "problems": [
+    "schema"
+   ]
+  },
+  {
+   "name": "unknown-label",
+   "description": "labels come from the fixed list",
+   "index": {
+    "default": "demo",
+    "scenes": [
+     {
+      "name": "demo",
+      "title": "Demo room",
+      "synthetic": true
+     },
+     {
+      "name": "legacy_room"
+     },
+     {
+      "name": "campus",
+      "title": "Campus",
+      "active": 2,
+      "versions": [
+       {
+        "version": 1,
+        "path": "campus/v1/",
+        "contentHash": "1111111111111111111111111111111111111111111111111111111111111111",
+        "totalBytes": 1000,
+        "channel": "production",
+        "labels": [
+         "shiny"
+        ],
+        "lineage": "campus/L1",
+        "publishedAt": "2026-11-01T00:00:00Z"
+       },
+       {
+        "version": 2,
+        "path": "campus/v2/",
+        "contentHash": "2222222222222222222222222222222222222222222222222222222222222222",
+        "totalBytes": 2000,
+        "channel": "production",
+        "labels": [],
+        "lineage": "campus/L1",
+        "publishedAt": "2026-11-02T00:00:00Z",
+        "ar": false
+       },
+       {
+        "version": 3,
+        "path": "campus/v3/",
+        "contentHash": "3333333333333333333333333333333333333333333333333333333333333333",
+        "totalBytes": 3000,
+        "channel": "development",
+        "labels": [
+         "synthetic",
+         "gate-overridden",
+         "partial"
+        ],
+        "lineage": "campus/L1",
+        "publishedAt": "2026-11-03T00:00:00Z"
+       }
+      ]
+     }
+    ]
+   },
+   "problems": [
+    "schema"
+   ]
+  },
+  {
+   "name": "production-partial-without-ack",
+   "description": "a production version labelled partial needs the operator's partialAck reason",
+   "index": {
+    "default": "demo",
+    "scenes": [
+     {
+      "name": "demo",
+      "title": "Demo room",
+      "synthetic": true
+     },
+     {
+      "name": "legacy_room"
+     },
+     {
+      "name": "campus",
+      "title": "Campus",
+      "active": 2,
+      "versions": [
+       {
+        "version": 1,
+        "path": "campus/v1/",
+        "contentHash": "1111111111111111111111111111111111111111111111111111111111111111",
+        "totalBytes": 1000,
+        "channel": "production",
+        "labels": [
+         "partial"
+        ],
+        "lineage": "campus/L1",
+        "publishedAt": "2026-11-01T00:00:00Z"
+       },
+       {
+        "version": 2,
+        "path": "campus/v2/",
+        "contentHash": "2222222222222222222222222222222222222222222222222222222222222222",
+        "totalBytes": 2000,
+        "channel": "production",
+        "labels": [],
+        "lineage": "campus/L1",
+        "publishedAt": "2026-11-02T00:00:00Z",
+        "ar": false
+       },
+       {
+        "version": 3,
+        "path": "campus/v3/",
+        "contentHash": "3333333333333333333333333333333333333333333333333333333333333333",
+        "totalBytes": 3000,
+        "channel": "development",
+        "labels": [
+         "synthetic",
+         "gate-overridden",
+         "partial"
+        ],
+        "lineage": "campus/L1",
+        "publishedAt": "2026-11-03T00:00:00Z"
+       }
+      ]
+     }
+    ]
+   },
+   "problems": [
+    "partial-ack"
+   ]
+  },
+  {
+   "name": "production-synthetic",
+   "description": "synthetic, gate-failed, gate-overridden and gate-unknown versions can only be development",
+   "index": {
+    "default": "demo",
+    "scenes": [
+     {
+      "name": "demo",
+      "title": "Demo room",
+      "synthetic": true
+     },
+     {
+      "name": "legacy_room"
+     },
+     {
+      "name": "campus",
+      "title": "Campus",
+      "active": 2,
+      "versions": [
+       {
+        "version": 1,
+        "path": "campus/v1/",
+        "contentHash": "1111111111111111111111111111111111111111111111111111111111111111",
+        "totalBytes": 1000,
+        "channel": "production",
+        "labels": [
+         "synthetic"
+        ],
+        "lineage": "campus/L1",
+        "publishedAt": "2026-11-01T00:00:00Z"
+       },
+       {
+        "version": 2,
+        "path": "campus/v2/",
+        "contentHash": "2222222222222222222222222222222222222222222222222222222222222222",
+        "totalBytes": 2000,
+        "channel": "production",
+        "labels": [],
+        "lineage": "campus/L1",
+        "publishedAt": "2026-11-02T00:00:00Z",
+        "ar": false
+       },
+       {
+        "version": 3,
+        "path": "campus/v3/",
+        "contentHash": "3333333333333333333333333333333333333333333333333333333333333333",
+        "totalBytes": 3000,
+        "channel": "development",
+        "labels": [
+         "synthetic",
+         "gate-overridden",
+         "partial"
+        ],
+        "lineage": "campus/L1",
+        "publishedAt": "2026-11-03T00:00:00Z"
+       }
+      ]
+     }
+    ]
+   },
+   "problems": [
+    "production-label"
+   ]
+  },
+  {
+   "name": "development-labels-ok",
+   "description": "development versions may carry any label",
+   "index": {
+    "default": "demo",
+    "scenes": [
+     {
+      "name": "demo",
+      "title": "Demo room",
+      "synthetic": true
+     },
+     {
+      "name": "legacy_room"
+     },
+     {
+      "name": "campus",
+      "title": "Campus",
+      "active": 2,
+      "versions": [
+       {
+        "version": 1,
+        "path": "campus/v1/",
+        "contentHash": "1111111111111111111111111111111111111111111111111111111111111111",
+        "totalBytes": 1000,
+        "channel": "production",
+        "labels": [],
+        "lineage": "campus/L1",
+        "publishedAt": "2026-11-01T00:00:00Z"
+       },
+       {
+        "version": 2,
+        "path": "campus/v2/",
+        "contentHash": "2222222222222222222222222222222222222222222222222222222222222222",
+        "totalBytes": 2000,
+        "channel": "production",
+        "labels": [],
+        "lineage": "campus/L1",
+        "publishedAt": "2026-11-02T00:00:00Z",
+        "ar": false
+       },
+       {
+        "version": 3,
+        "path": "campus/v3/",
+        "contentHash": "3333333333333333333333333333333333333333333333333333333333333333",
+        "totalBytes": 3000,
+        "channel": "development",
+        "labels": [
+         "synthetic",
+         "gate-failed",
+         "gate-overridden",
+         "gate-unknown",
+         "partial",
+         "coverage-unknown"
+        ],
+        "lineage": "campus/L1",
+        "publishedAt": "2026-11-03T00:00:00Z"
+       }
+      ]
+     }
+    ]
+   },
+   "problems": []
+  },
+  {
+   "name": "drift-gate-failed-in-production",
+   "description": "M6: a fired drift gate without an accepted refinement is an unresolved quality violation: development only",
+   "index": {
+    "default": "demo",
+    "scenes": [
+     {
+      "name": "demo",
+      "title": "Demo room",
+      "synthetic": true
+     },
+     {
+      "name": "legacy_room"
+     },
+     {
+      "name": "campus",
+      "title": "Campus",
+      "active": 2,
+      "versions": [
+       {
+        "version": 1,
+        "path": "campus/v1/",
+        "contentHash": "1111111111111111111111111111111111111111111111111111111111111111",
+        "totalBytes": 1000,
+        "channel": "production",
+        "labels": [],
+        "lineage": "campus/L1",
+        "publishedAt": "2026-11-01T00:00:00Z"
+       },
+       {
+        "version": 2,
+        "path": "campus/v2/",
+        "contentHash": "2222222222222222222222222222222222222222222222222222222222222222",
+        "totalBytes": 2000,
+        "channel": "production",
+        "labels": [
+         "drift-gate-failed"
+        ],
+        "lineage": "campus/L1",
+        "publishedAt": "2026-11-02T00:00:00Z",
+        "ar": false
+       },
+       {
+        "version": 3,
+        "path": "campus/v3/",
+        "contentHash": "3333333333333333333333333333333333333333333333333333333333333333",
+        "totalBytes": 3000,
+        "channel": "development",
+        "labels": [
+         "synthetic",
+         "gate-overridden",
+         "partial"
+        ],
+        "lineage": "campus/L1",
+        "publishedAt": "2026-11-03T00:00:00Z"
+       }
+      ]
+     }
+    ]
+   },
+   "problems": [
+    "production-label"
+   ]
+  },
+  {
+   "name": "drift-gate-incomplete-needs-ack",
+   "description": "M6: an incomplete (BA unmeasured / T+90 timeout) drift gate ships the ARKit-pose version only with an explicit acknowledgement",
+   "index": {
+    "default": "demo",
+    "scenes": [
+     {
+      "name": "demo",
+      "title": "Demo room",
+      "synthetic": true
+     },
+     {
+      "name": "legacy_room"
+     },
+     {
+      "name": "campus",
+      "title": "Campus",
+      "active": 2,
+      "versions": [
+       {
+        "version": 1,
+        "path": "campus/v1/",
+        "contentHash": "1111111111111111111111111111111111111111111111111111111111111111",
+        "totalBytes": 1000,
+        "channel": "production",
+        "labels": [],
+        "lineage": "campus/L1",
+        "publishedAt": "2026-11-01T00:00:00Z"
+       },
+       {
+        "version": 2,
+        "path": "campus/v2/",
+        "contentHash": "2222222222222222222222222222222222222222222222222222222222222222",
+        "totalBytes": 2000,
+        "channel": "production",
+        "labels": [
+         "drift-gate-incomplete"
+        ],
+        "lineage": "campus/L1",
+        "publishedAt": "2026-11-02T00:00:00Z",
+        "ar": false
+       },
+       {
+        "version": 3,
+        "path": "campus/v3/",
+        "contentHash": "3333333333333333333333333333333333333333333333333333333333333333",
+        "totalBytes": 3000,
+        "channel": "development",
+        "labels": [
+         "synthetic",
+         "gate-overridden",
+         "partial"
+        ],
+        "lineage": "campus/L1",
+        "publishedAt": "2026-11-03T00:00:00Z"
+       }
+      ]
+     }
+    ]
+   },
+   "problems": [
+    "partial-ack"
+   ]
+  },
+  {
+   "name": "drift-gate-incomplete-acknowledged",
+   "description": "M6: acknowledged incomplete drift gate is a valid production version",
+   "index": {
+    "default": "demo",
+    "scenes": [
+     {
+      "name": "demo",
+      "title": "Demo room",
+      "synthetic": true
+     },
+     {
+      "name": "legacy_room"
+     },
+     {
+      "name": "campus",
+      "title": "Campus",
+      "active": 2,
+      "versions": [
+       {
+        "version": 1,
+        "path": "campus/v1/",
+        "contentHash": "1111111111111111111111111111111111111111111111111111111111111111",
+        "totalBytes": 1000,
+        "channel": "production",
+        "labels": [],
+        "lineage": "campus/L1",
+        "publishedAt": "2026-11-01T00:00:00Z"
+       },
+       {
+        "version": 2,
+        "path": "campus/v2/",
+        "contentHash": "2222222222222222222222222222222222222222222222222222222222222222",
+        "totalBytes": 2000,
+        "channel": "production",
+        "labels": [
+         "drift-gate-incomplete"
+        ],
+        "lineage": "campus/L1",
+        "publishedAt": "2026-11-02T00:00:00Z",
+        "ar": false,
+        "partialAck": "T+90: refinement unavailable, ARKit poses"
+       },
+       {
+        "version": 3,
+        "path": "campus/v3/",
+        "contentHash": "3333333333333333333333333333333333333333333333333333333333333333",
+        "totalBytes": 3000,
+        "channel": "development",
+        "labels": [
+         "synthetic",
+         "gate-overridden",
+         "partial"
+        ],
+        "lineage": "campus/L1",
+        "publishedAt": "2026-11-03T00:00:00Z"
+       }
+      ]
+     }
+    ]
+   },
+   "problems": []
+  }
+ ],
+ "views": [
+  {
+   "name": "drops-development-versions",
+   "index": {
+    "default": "demo",
+    "scenes": [
+     {
+      "name": "demo",
+      "title": "Demo room",
+      "synthetic": true
+     },
+     {
+      "name": "legacy_room"
+     },
+     {
+      "name": "campus",
+      "title": "Campus",
+      "active": 2,
+      "versions": [
+       {
+        "version": 1,
+        "path": "campus/v1/",
+        "contentHash": "1111111111111111111111111111111111111111111111111111111111111111",
+        "totalBytes": 1000,
+        "channel": "production",
+        "labels": [],
+        "lineage": "campus/L1",
+        "publishedAt": "2026-11-01T00:00:00Z"
+       },
+       {
+        "version": 2,
+        "path": "campus/v2/",
+        "contentHash": "2222222222222222222222222222222222222222222222222222222222222222",
+        "totalBytes": 2000,
+        "channel": "production",
+        "labels": [],
+        "lineage": "campus/L1",
+        "publishedAt": "2026-11-02T00:00:00Z",
+        "ar": false
+       },
+       {
+        "version": 3,
+        "path": "campus/v3/",
+        "contentHash": "3333333333333333333333333333333333333333333333333333333333333333",
+        "totalBytes": 3000,
+        "channel": "development",
+        "labels": [
+         "synthetic",
+         "gate-overridden",
+         "partial"
+        ],
+        "lineage": "campus/L1",
+        "publishedAt": "2026-11-03T00:00:00Z"
+       }
+      ]
+     }
+    ]
+   },
+   "production": {
+    "default": "demo",
+    "scenes": [
+     {
+      "name": "demo",
+      "title": "Demo room",
+      "synthetic": true
+     },
+     {
+      "name": "legacy_room"
+     },
+     {
+      "name": "campus",
+      "title": "Campus",
+      "active": 2,
+      "versions": [
+       {
+        "version": 1,
+        "path": "campus/v1/",
+        "contentHash": "1111111111111111111111111111111111111111111111111111111111111111",
+        "totalBytes": 1000,
+        "channel": "production",
+        "labels": [],
+        "lineage": "campus/L1",
+        "publishedAt": "2026-11-01T00:00:00Z"
+       },
+       {
+        "version": 2,
+        "path": "campus/v2/",
+        "contentHash": "2222222222222222222222222222222222222222222222222222222222222222",
+        "totalBytes": 2000,
+        "channel": "production",
+        "labels": [],
+        "lineage": "campus/L1",
+        "publishedAt": "2026-11-02T00:00:00Z",
+        "ar": false
+       }
+      ]
+     }
+    ]
+   },
+   "dropped": [
+    "campus/v3"
+   ]
+  },
+  {
+   "name": "drops-venue-whose-active-version-is-development",
+   "index": {
+    "default": "demo",
+    "scenes": [
+     {
+      "name": "demo",
+      "title": "Demo room",
+      "synthetic": true
+     },
+     {
+      "name": "legacy_room"
+     },
+     {
+      "name": "campus",
+      "title": "Campus",
+      "active": 3,
+      "versions": [
+       {
+        "version": 1,
+        "path": "campus/v1/",
+        "contentHash": "1111111111111111111111111111111111111111111111111111111111111111",
+        "totalBytes": 1000,
+        "channel": "production",
+        "labels": [],
+        "lineage": "campus/L1",
+        "publishedAt": "2026-11-01T00:00:00Z"
+       },
+       {
+        "version": 2,
+        "path": "campus/v2/",
+        "contentHash": "2222222222222222222222222222222222222222222222222222222222222222",
+        "totalBytes": 2000,
+        "channel": "production",
+        "labels": [],
+        "lineage": "campus/L1",
+        "publishedAt": "2026-11-02T00:00:00Z",
+        "ar": false
+       },
+       {
+        "version": 3,
+        "path": "campus/v3/",
+        "contentHash": "3333333333333333333333333333333333333333333333333333333333333333",
+        "totalBytes": 3000,
+        "channel": "development",
+        "labels": [
+         "synthetic",
+         "gate-overridden",
+         "partial"
+        ],
+        "lineage": "campus/L1",
+        "publishedAt": "2026-11-03T00:00:00Z"
+       }
+      ]
+     }
+    ]
+   },
+   "production": {
+    "default": "demo",
+    "scenes": [
+     {
+      "name": "demo",
+      "title": "Demo room",
+      "synthetic": true
+     },
+     {
+      "name": "legacy_room"
+     }
+    ]
+   },
+   "dropped": [
+    "campus"
+   ]
+  },
+  {
+   "name": "default-must-survive",
+   "index": {
+    "default": "lab",
+    "scenes": [
+     {
+      "name": "demo",
+      "title": "Demo room",
+      "synthetic": true
+     },
+     {
+      "name": "legacy_room"
+     },
+     {
+      "name": "lab",
+      "active": 1,
+      "versions": [
+       {
+        "version": 1,
+        "path": "lab/v1/",
+        "contentHash": "1111111111111111111111111111111111111111111111111111111111111111",
+        "channel": "development",
+        "labels": [
+         "synthetic"
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "production": null,
+   "error": "default-not-production",
+   "dropped": [
+    "lab"
+   ]
+  },
+  {
+   "name": "legacy-unchanged",
+   "index": {
+    "default": "demo",
+    "scenes": [
+     {
+      "name": "demo",
+      "title": "Demo room",
+      "synthetic": true
+     },
+     {
+      "name": "legacy_room"
+     }
+    ]
+   },
+   "production": {
+    "default": "demo",
+    "scenes": [
+     {
+      "name": "demo",
+      "title": "Demo room",
+      "synthetic": true
+     },
+     {
+      "name": "legacy_room"
+     }
+    ]
+   },
+   "dropped": []
+  }
+ ],
+ "resolve": [
+  {
+   "query": {},
+   "expect": {
+    "name": "demo",
+    "path": "demo/",
+    "versioned": false
+   }
+  },
+  {
+   "query": {
+    "scene": "legacy_room"
+   },
+   "expect": {
+    "name": "legacy_room",
+    "path": "legacy_room/",
+    "versioned": false
+   }
+  },
+  {
+   "query": {
+    "scene": "campus"
+   },
+   "expect": {
+    "name": "campus",
+    "path": "campus/v2/",
+    "versioned": true,
+    "version": 2,
+    "active": true,
+    "contentHash": "2222222222222222222222222222222222222222222222222222222222222222",
+    "channel": "production"
+   }
+  },
+  {
+   "query": {
+    "scene": "campus",
+    "v": "1"
+   },
+   "expect": {
+    "name": "campus",
+    "path": "campus/v1/",
+    "versioned": true,
+    "version": 1,
+    "active": false,
+    "contentHash": "1111111111111111111111111111111111111111111111111111111111111111",
+    "channel": "production"
+   }
+  },
+  {
+   "query": {
+    "scene": "campus",
+    "v": "3"
+   },
+   "expect": {
+    "name": "campus",
+    "path": "campus/v3/",
+    "versioned": true,
+    "version": 3,
+    "active": false,
+    "contentHash": "3333333333333333333333333333333333333333333333333333333333333333",
+    "channel": "development"
+   }
+  },
+  {
+   "query": {
+    "scene": "campus",
+    "v": "9"
+   },
+   "expect": {
+    "error": "unknown-version"
+   }
+  },
+  {
+   "query": {
+    "scene": "campus",
+    "v": "01"
+   },
+   "expect": {
+    "error": "invalid-version"
+   }
+  },
+  {
+   "query": {
+    "scene": "campus",
+    "v": "1a"
+   },
+   "expect": {
+    "error": "invalid-version"
+   }
+  },
+  {
+   "query": {
+    "scene": "campus",
+    "v": ""
+   },
+   "expect": {
+    "error": "invalid-version"
+   }
+  },
+  {
+   "query": {
+    "scene": "nope"
+   },
+   "expect": {
+    "error": "unknown-scene"
+   }
+  },
+  {
+   "query": {
+    "scene": "../campus"
+   },
+   "expect": {
+    "error": "invalid-scene"
+   }
+  },
+  {
+   "query": {
+    "scene": "Campus"
+   },
+   "expect": {
+    "error": "invalid-scene"
+   }
+  },
+  {
+   "query": {
+    "scene": "demo",
+    "v": "1"
+   },
+   "expect": {
+    "error": "not-versioned"
+   }
+  }
+ ]
+}

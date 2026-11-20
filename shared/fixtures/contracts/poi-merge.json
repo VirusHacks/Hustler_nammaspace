@@ -1,0 +1,1032 @@
+{
+ "version": 1,
+ "description": "POI merge precedence (docs/decisions/M0-CONTRACTS.md, D-POI): start from the generated pois.json; apply pois.manual.json entries in file order. deleted: true removes the id (and keeps removing it on later rebuilds); otherwise a known id gets the supplied top-level fields replaced (id never changes, nested objects replaced whole); an unknown id is an addition and needs label and position. Output: surviving generated POIs in generated order, then additions in manual order. Any contract violation in either file, or an incomplete addition, makes the merge invalid. Error paths are prefixed generated: or manual:.",
+ "scenarios": [
+  {
+   "name": "override-fields",
+   "description": "Supplied fields replace the generated values; unsupplied fields are kept. Nested objects (view) are replaced whole.",
+   "generated": {
+    "version": 1,
+    "pois": [
+     {
+      "id": "main-hall",
+      "label": "Main hall",
+      "category": "room",
+      "position": [
+       1.0,
+       1.2,
+       -2.0
+      ],
+      "approach": {
+       "x": 1.0,
+       "z": -1.5
+      },
+      "view": {
+       "position": [
+        1.0,
+        1.4,
+        -0.5
+       ],
+       "quaternion": [
+        0,
+        0,
+        0,
+        1
+       ]
+      },
+      "source": "capture",
+      "keyframeId": "kf_0003"
+     },
+     {
+      "id": "exit-1",
+      "label": "Exit",
+      "category": "exit",
+      "position": [
+       4.0,
+       1.0,
+       0.5
+      ],
+      "source": "capture"
+     }
+    ]
+   },
+   "manual": {
+    "version": 1,
+    "pois": [
+     {
+      "id": "main-hall",
+      "label": "Main Hall (Block A)",
+      "view": {
+       "position": [
+        0,
+        1.5,
+        0
+       ],
+       "quaternion": [
+        0,
+        0.7071068,
+        0,
+        0.7071068
+       ]
+      }
+     }
+    ]
+   },
+   "expected": {
+    "valid": true,
+    "merged": {
+     "version": 1,
+     "pois": [
+      {
+       "id": "main-hall",
+       "label": "Main Hall (Block A)",
+       "category": "room",
+       "position": [
+        1.0,
+        1.2,
+        -2.0
+       ],
+       "approach": {
+        "x": 1.0,
+        "z": -1.5
+       },
+       "view": {
+        "position": [
+         0,
+         1.5,
+         0
+        ],
+        "quaternion": [
+         0,
+         0.7071068,
+         0,
+         0.7071068
+        ]
+       },
+       "source": "capture",
+       "keyframeId": "kf_0003"
+      },
+      {
+       "id": "exit-1",
+       "label": "Exit",
+       "category": "exit",
+       "position": [
+        4.0,
+        1.0,
+        0.5
+       ],
+       "source": "capture"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "delete",
+   "description": "deleted: true removes the POI.",
+   "generated": {
+    "version": 1,
+    "pois": [
+     {
+      "id": "main-hall",
+      "label": "Main hall",
+      "category": "room",
+      "position": [
+       1.0,
+       1.2,
+       -2.0
+      ],
+      "approach": {
+       "x": 1.0,
+       "z": -1.5
+      },
+      "view": {
+       "position": [
+        1.0,
+        1.4,
+        -0.5
+       ],
+       "quaternion": [
+        0,
+        0,
+        0,
+        1
+       ]
+      },
+      "source": "capture",
+      "keyframeId": "kf_0003"
+     },
+     {
+      "id": "exit-1",
+      "label": "Exit",
+      "category": "exit",
+      "position": [
+       4.0,
+       1.0,
+       0.5
+      ],
+      "source": "capture"
+     }
+    ]
+   },
+   "manual": {
+    "version": 1,
+    "pois": [
+     {
+      "id": "exit-1",
+      "deleted": true
+     }
+    ]
+   },
+   "expected": {
+    "valid": true,
+    "merged": {
+     "version": 1,
+     "pois": [
+      {
+       "id": "main-hall",
+       "label": "Main hall",
+       "category": "room",
+       "position": [
+        1.0,
+        1.2,
+        -2.0
+       ],
+       "approach": {
+        "x": 1.0,
+        "z": -1.5
+       },
+       "view": {
+        "position": [
+         1.0,
+         1.4,
+         -0.5
+        ],
+        "quaternion": [
+         0,
+         0,
+         0,
+         1
+        ]
+       },
+       "source": "capture",
+       "keyframeId": "kf_0003"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "delete-survives-rebuild",
+   "description": "A later rebuild generates exit-1 again (moved); the persistent tombstone keeps it deleted.",
+   "generated": {
+    "version": 1,
+    "pois": [
+     {
+      "id": "exit-1",
+      "label": "Exit",
+      "category": "exit",
+      "position": [
+       4.2,
+       1.0,
+       0.6
+      ],
+      "source": "capture"
+     },
+     {
+      "id": "main-hall",
+      "label": "Main hall",
+      "category": "room",
+      "position": [
+       1.0,
+       1.2,
+       -2.0
+      ],
+      "approach": {
+       "x": 1.0,
+       "z": -1.5
+      },
+      "view": {
+       "position": [
+        1.0,
+        1.4,
+        -0.5
+       ],
+       "quaternion": [
+        0,
+        0,
+        0,
+        1
+       ]
+      },
+      "source": "capture",
+      "keyframeId": "kf_0003"
+     }
+    ]
+   },
+   "manual": {
+    "version": 1,
+    "pois": [
+     {
+      "id": "exit-1",
+      "deleted": true
+     }
+    ]
+   },
+   "expected": {
+    "valid": true,
+    "merged": {
+     "version": 1,
+     "pois": [
+      {
+       "id": "main-hall",
+       "label": "Main hall",
+       "category": "room",
+       "position": [
+        1.0,
+        1.2,
+        -2.0
+       ],
+       "approach": {
+        "x": 1.0,
+        "z": -1.5
+       },
+       "view": {
+        "position": [
+         1.0,
+         1.4,
+         -0.5
+        ],
+        "quaternion": [
+         0,
+         0,
+         0,
+         1
+        ]
+       },
+       "source": "capture",
+       "keyframeId": "kf_0003"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "delete-wins-over-fields",
+   "description": "An entry that sets deleted: true and other fields deletes the POI.",
+   "generated": {
+    "version": 1,
+    "pois": [
+     {
+      "id": "main-hall",
+      "label": "Main hall",
+      "category": "room",
+      "position": [
+       1.0,
+       1.2,
+       -2.0
+      ],
+      "approach": {
+       "x": 1.0,
+       "z": -1.5
+      },
+      "view": {
+       "position": [
+        1.0,
+        1.4,
+        -0.5
+       ],
+       "quaternion": [
+        0,
+        0,
+        0,
+        1
+       ]
+      },
+      "source": "capture",
+      "keyframeId": "kf_0003"
+     },
+     {
+      "id": "exit-1",
+      "label": "Exit",
+      "category": "exit",
+      "position": [
+       4.0,
+       1.0,
+       0.5
+      ],
+      "source": "capture"
+     }
+    ]
+   },
+   "manual": {
+    "version": 1,
+    "pois": [
+     {
+      "id": "exit-1",
+      "label": "Main exit",
+      "deleted": true
+     }
+    ]
+   },
+   "expected": {
+    "valid": true,
+    "merged": {
+     "version": 1,
+     "pois": [
+      {
+       "id": "main-hall",
+       "label": "Main hall",
+       "category": "room",
+       "position": [
+        1.0,
+        1.2,
+        -2.0
+       ],
+       "approach": {
+        "x": 1.0,
+        "z": -1.5
+       },
+       "view": {
+        "position": [
+         1.0,
+         1.4,
+         -0.5
+        ],
+        "quaternion": [
+         0,
+         0,
+         0,
+         1
+        ]
+       },
+       "source": "capture",
+       "keyframeId": "kf_0003"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "delete-unknown-id",
+   "description": "A tombstone for an id that is not generated is a no-op (it will suppress that id if it appears later).",
+   "generated": {
+    "version": 1,
+    "pois": [
+     {
+      "id": "main-hall",
+      "label": "Main hall",
+      "category": "room",
+      "position": [
+       1.0,
+       1.2,
+       -2.0
+      ],
+      "approach": {
+       "x": 1.0,
+       "z": -1.5
+      },
+      "view": {
+       "position": [
+        1.0,
+        1.4,
+        -0.5
+       ],
+       "quaternion": [
+        0,
+        0,
+        0,
+        1
+       ]
+      },
+      "source": "capture",
+      "keyframeId": "kf_0003"
+     }
+    ]
+   },
+   "manual": {
+    "version": 1,
+    "pois": [
+     {
+      "id": "old-kiosk",
+      "deleted": true
+     }
+    ]
+   },
+   "expected": {
+    "valid": true,
+    "merged": {
+     "version": 1,
+     "pois": [
+      {
+       "id": "main-hall",
+       "label": "Main hall",
+       "category": "room",
+       "position": [
+        1.0,
+        1.2,
+        -2.0
+       ],
+       "approach": {
+        "x": 1.0,
+        "z": -1.5
+       },
+       "view": {
+        "position": [
+         1.0,
+         1.4,
+         -0.5
+        ],
+        "quaternion": [
+         0,
+         0,
+         0,
+         1
+        ]
+       },
+       "source": "capture",
+       "keyframeId": "kf_0003"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "add",
+   "description": "A manual entry with a new id adds a POI; additions follow the generated POIs, in manual-file order.",
+   "generated": {
+    "version": 1,
+    "pois": [
+     {
+      "id": "main-hall",
+      "label": "Main hall",
+      "category": "room",
+      "position": [
+       1.0,
+       1.2,
+       -2.0
+      ],
+      "approach": {
+       "x": 1.0,
+       "z": -1.5
+      },
+      "view": {
+       "position": [
+        1.0,
+        1.4,
+        -0.5
+       ],
+       "quaternion": [
+        0,
+        0,
+        0,
+        1
+       ]
+      },
+      "source": "capture",
+      "keyframeId": "kf_0003"
+     },
+     {
+      "id": "exit-1",
+      "label": "Exit",
+      "category": "exit",
+      "position": [
+       4.0,
+       1.0,
+       0.5
+      ],
+      "source": "capture"
+     }
+    ]
+   },
+   "manual": {
+    "version": 1,
+    "pois": [
+     {
+      "id": "new-cafe",
+      "label": "Cafe",
+      "position": [
+       3.0,
+       1.0,
+       1.0
+      ],
+      "category": "food",
+      "source": "manual"
+     },
+     {
+      "id": "atm",
+      "label": "ATM",
+      "position": [
+       0.5,
+       1.0,
+       2.0
+      ]
+     }
+    ]
+   },
+   "expected": {
+    "valid": true,
+    "merged": {
+     "version": 1,
+     "pois": [
+      {
+       "id": "main-hall",
+       "label": "Main hall",
+       "category": "room",
+       "position": [
+        1.0,
+        1.2,
+        -2.0
+       ],
+       "approach": {
+        "x": 1.0,
+        "z": -1.5
+       },
+       "view": {
+        "position": [
+         1.0,
+         1.4,
+         -0.5
+        ],
+        "quaternion": [
+         0,
+         0,
+         0,
+         1
+        ]
+       },
+       "source": "capture",
+       "keyframeId": "kf_0003"
+      },
+      {
+       "id": "exit-1",
+       "label": "Exit",
+       "category": "exit",
+       "position": [
+        4.0,
+        1.0,
+        0.5
+       ],
+       "source": "capture"
+      },
+      {
+       "id": "new-cafe",
+       "label": "Cafe",
+       "position": [
+        3.0,
+        1.0,
+        1.0
+       ],
+       "category": "food",
+       "source": "manual"
+      },
+      {
+       "id": "atm",
+       "label": "ATM",
+       "position": [
+        0.5,
+        1.0,
+        2.0
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "stable-ids-across-rebuild",
+   "description": "The rebuild changes generated order and positions; ids and manual overrides carry over unchanged.",
+   "generated": {
+    "version": 1,
+    "pois": [
+     {
+      "id": "help-desk",
+      "label": "Help desk",
+      "position": [
+       2.0,
+       1.0,
+       1.0
+      ],
+      "source": "suggested"
+     },
+     {
+      "id": "main-hall",
+      "label": "Main hall",
+      "category": "room",
+      "position": [
+       1.05,
+       1.2,
+       -2.02
+      ],
+      "approach": {
+       "x": 1.0,
+       "z": -1.5
+      },
+      "view": {
+       "position": [
+        1.0,
+        1.4,
+        -0.5
+       ],
+       "quaternion": [
+        0,
+        0,
+        0,
+        1
+       ]
+      },
+      "source": "capture",
+      "keyframeId": "kf_0003"
+     },
+     {
+      "id": "exit-1",
+      "label": "Exit",
+      "category": "exit",
+      "position": [
+       4.0,
+       1.0,
+       0.5
+      ],
+      "source": "capture"
+     }
+    ]
+   },
+   "manual": {
+    "version": 1,
+    "pois": [
+     {
+      "id": "main-hall",
+      "label": "Main Hall (Block A)"
+     }
+    ]
+   },
+   "expected": {
+    "valid": true,
+    "merged": {
+     "version": 1,
+     "pois": [
+      {
+       "id": "help-desk",
+       "label": "Help desk",
+       "position": [
+        2.0,
+        1.0,
+        1.0
+       ],
+       "source": "suggested"
+      },
+      {
+       "id": "main-hall",
+       "label": "Main Hall (Block A)",
+       "category": "room",
+       "position": [
+        1.05,
+        1.2,
+        -2.02
+       ],
+       "approach": {
+        "x": 1.0,
+        "z": -1.5
+       },
+       "view": {
+        "position": [
+         1.0,
+         1.4,
+         -0.5
+        ],
+        "quaternion": [
+         0,
+         0,
+         0,
+         1
+        ]
+       },
+       "source": "capture",
+       "keyframeId": "kf_0003"
+      },
+      {
+       "id": "exit-1",
+       "label": "Exit",
+       "category": "exit",
+       "position": [
+        4.0,
+        1.0,
+        0.5
+       ],
+       "source": "capture"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "add-incomplete",
+   "description": "An addition (unknown id) without position is invalid.",
+   "generated": {
+    "version": 1,
+    "pois": [
+     {
+      "id": "main-hall",
+      "label": "Main hall",
+      "category": "room",
+      "position": [
+       1.0,
+       1.2,
+       -2.0
+      ],
+      "approach": {
+       "x": 1.0,
+       "z": -1.5
+      },
+      "view": {
+       "position": [
+        1.0,
+        1.4,
+        -0.5
+       ],
+       "quaternion": [
+        0,
+        0,
+        0,
+        1
+       ]
+      },
+      "source": "capture",
+      "keyframeId": "kf_0003"
+     }
+    ]
+   },
+   "manual": {
+    "version": 1,
+    "pois": [
+     {
+      "id": "new-cafe",
+      "label": "Cafe"
+     }
+    ]
+   },
+   "expected": {
+    "valid": false,
+    "error": "manual:pois[0].position"
+   }
+  },
+  {
+   "name": "add-without-label",
+   "description": "An addition without label is invalid.",
+   "generated": {
+    "version": 1,
+    "pois": [
+     {
+      "id": "main-hall",
+      "label": "Main hall",
+      "category": "room",
+      "position": [
+       1.0,
+       1.2,
+       -2.0
+      ],
+      "approach": {
+       "x": 1.0,
+       "z": -1.5
+      },
+      "view": {
+       "position": [
+        1.0,
+        1.4,
+        -0.5
+       ],
+       "quaternion": [
+        0,
+        0,
+        0,
+        1
+       ]
+      },
+      "source": "capture",
+      "keyframeId": "kf_0003"
+     }
+    ]
+   },
+   "manual": {
+    "version": 1,
+    "pois": [
+     {
+      "id": "new-cafe",
+      "position": [
+       0,
+       0,
+       0
+      ]
+     }
+    ]
+   },
+   "expected": {
+    "valid": false,
+    "error": "manual:pois[0].label"
+   }
+  },
+  {
+   "name": "duplicate-manual-id",
+   "description": "Two manual entries for one id are invalid.",
+   "generated": {
+    "version": 1,
+    "pois": [
+     {
+      "id": "main-hall",
+      "label": "Main hall",
+      "category": "room",
+      "position": [
+       1.0,
+       1.2,
+       -2.0
+      ],
+      "approach": {
+       "x": 1.0,
+       "z": -1.5
+      },
+      "view": {
+       "position": [
+        1.0,
+        1.4,
+        -0.5
+       ],
+       "quaternion": [
+        0,
+        0,
+        0,
+        1
+       ]
+      },
+      "source": "capture",
+      "keyframeId": "kf_0003"
+     }
+    ]
+   },
+   "manual": {
+    "version": 1,
+    "pois": [
+     {
+      "id": "main-hall",
+      "label": "A"
+     },
+     {
+      "id": "main-hall",
+      "deleted": true
+     }
+    ]
+   },
+   "expected": {
+    "valid": false,
+    "error": "manual:pois[1].id"
+   }
+  },
+  {
+   "name": "duplicate-generated-id",
+   "description": "Duplicate ids in the generated list are invalid.",
+   "generated": {
+    "version": 1,
+    "pois": [
+     {
+      "id": "main-hall",
+      "label": "Main hall",
+      "category": "room",
+      "position": [
+       1.0,
+       1.2,
+       -2.0
+      ],
+      "approach": {
+       "x": 1.0,
+       "z": -1.5
+      },
+      "view": {
+       "position": [
+        1.0,
+        1.4,
+        -0.5
+       ],
+       "quaternion": [
+        0,
+        0,
+        0,
+        1
+       ]
+      },
+      "source": "capture",
+      "keyframeId": "kf_0003"
+     },
+     {
+      "id": "main-hall",
+      "label": "Exit",
+      "category": "exit",
+      "position": [
+       4.0,
+       1.0,
+       0.5
+      ],
+      "source": "capture"
+     }
+    ]
+   },
+   "manual": {
+    "version": 1,
+    "pois": []
+   },
+   "expected": {
+    "valid": false,
+    "error": "generated:pois[1].id"
+   }
+  },
+  {
+   "name": "invalid-manual-record",
+   "description": "A malformed manual record (bad slug) is invalid.",
+   "generated": {
+    "version": 1,
+    "pois": [
+     {
+      "id": "main-hall",
+      "label": "Main hall",
+      "category": "room",
+      "position": [
+       1.0,
+       1.2,
+       -2.0
+      ],
+      "approach": {
+       "x": 1.0,
+       "z": -1.5
+      },
+      "view": {
+       "position": [
+        1.0,
+        1.4,
+        -0.5
+       ],
+       "quaternion": [
+        0,
+        0,
+        0,
+        1
+       ]
+      },
+      "source": "capture",
+      "keyframeId": "kf_0003"
+     }
+    ]
+   },
+   "manual": {
+    "version": 1,
+    "pois": [
+     {
+      "id": "Main Hall",
+      "label": "x"
+     }
+    ]
+   },
+   "expected": {
+    "valid": false,
+    "error": "manual:pois[0].id"
+   }
+  }
+ ]
+}

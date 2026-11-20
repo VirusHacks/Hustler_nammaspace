@@ -1,0 +1,165 @@
+{
+ "version": 1,
+ "description": "Pinned grid bounding box (docs/decisions/M0-CONTRACTS.md, D-GRID): the scene.json grid block (cellSize, originX, originZ, width, height) IS the bounding box. A rebuild in the same scene lineage must reproduce all five values exactly (copied, never recomputed); any difference is an incompatible bounding-box change, reported per field in this order. url is not part of the bounds.",
+ "cases": [
+  {
+   "name": "identical bounds (rebuild of the same lineage)",
+   "previous": {
+    "url": "grid.png",
+    "cellSize": 0.05,
+    "originX": -14.215374247234495,
+    "originZ": -12.326573435660707,
+    "width": 331,
+    "height": 274
+   },
+   "current": {
+    "url": "grid.png",
+    "cellSize": 0.05,
+    "originX": -14.215374247234495,
+    "originZ": -12.326573435660707,
+    "width": 331,
+    "height": 274
+   },
+   "compatible": true,
+   "errors": []
+  },
+  {
+   "name": "file name change only",
+   "previous": {
+    "url": "grid.png",
+    "cellSize": 0.05,
+    "originX": -14.215374247234495,
+    "originZ": -12.326573435660707,
+    "width": 331,
+    "height": 274
+   },
+   "current": {
+    "url": "grid-v2.png",
+    "cellSize": 0.05,
+    "originX": -14.215374247234495,
+    "originZ": -12.326573435660707,
+    "width": 331,
+    "height": 274
+   },
+   "compatible": true,
+   "errors": []
+  },
+  {
+   "name": "origin shifted by one cell",
+   "previous": {
+    "url": "grid.png",
+    "cellSize": 0.05,
+    "originX": -14.215374247234495,
+    "originZ": -12.326573435660707,
+    "width": 331,
+    "height": 274
+   },
+   "current": {
+    "url": "grid.png",
+    "cellSize": 0.05,
+    "originX": -14.165374247234494,
+    "originZ": -12.326573435660707,
+    "width": 331,
+    "height": 274
+   },
+   "compatible": false,
+   "errors": [
+    "grid.originX"
+   ]
+  },
+  {
+   "name": "origin recomputed with float noise",
+   "previous": {
+    "url": "grid.png",
+    "cellSize": 0.05,
+    "originX": -14.215374247234495,
+    "originZ": -12.326573435660707,
+    "width": 331,
+    "height": 274
+   },
+   "current": {
+    "url": "grid.png",
+    "cellSize": 0.05,
+    "originX": -14.215374247234495,
+    "originZ": -12.326573435659707,
+    "width": 331,
+    "height": 274
+   },
+   "compatible": false,
+   "errors": [
+    "grid.originZ"
+   ]
+  },
+  {
+   "name": "grid grown by one column",
+   "previous": {
+    "url": "grid.png",
+    "cellSize": 0.05,
+    "originX": -14.215374247234495,
+    "originZ": -12.326573435660707,
+    "width": 331,
+    "height": 274
+   },
+   "current": {
+    "url": "grid.png",
+    "cellSize": 0.05,
+    "originX": -14.215374247234495,
+    "originZ": -12.326573435660707,
+    "width": 332,
+    "height": 274
+   },
+   "compatible": false,
+   "errors": [
+    "grid.width"
+   ]
+  },
+  {
+   "name": "grid shrunk in z",
+   "previous": {
+    "url": "grid.png",
+    "cellSize": 0.05,
+    "originX": -14.215374247234495,
+    "originZ": -12.326573435660707,
+    "width": 331,
+    "height": 274
+   },
+   "current": {
+    "url": "grid.png",
+    "cellSize": 0.05,
+    "originX": -14.215374247234495,
+    "originZ": -12.326573435660707,
+    "width": 331,
+    "height": 270
+   },
+   "compatible": false,
+   "errors": [
+    "grid.height"
+   ]
+  },
+  {
+   "name": "cell size changed",
+   "previous": {
+    "url": "grid.png",
+    "cellSize": 0.05,
+    "originX": -14.215374247234495,
+    "originZ": -12.326573435660707,
+    "width": 331,
+    "height": 274
+   },
+   "current": {
+    "url": "grid.png",
+    "cellSize": 0.1,
+    "originX": -14.215374247234495,
+    "originZ": -12.326573435660707,
+    "width": 166,
+    "height": 137
+   },
+   "compatible": false,
+   "errors": [
+    "grid.cellSize",
+    "grid.width",
+    "grid.height"
+   ]
+  }
+ ]
+}
