@@ -1,0 +1,82 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://namma.space/schemas/frame.schema.json",
+  "title": "frames.jsonl record (one keyframe)",
+  "description": "One line of frames.jsonl. transform = ARKit camera.transform (camera -> ARKit world; camera +X right, +Y up, looks down -Z), column-major. intrinsics = [fx, fy, cx, cy] in image pixels for THIS frame. Layout approved in docs/decisions/M0-CONTRACTS.md (D-CAP). The pixel-corner origin of the intrinsics is PROVISIONAL until verified on device in M2 (D-CAP-P).",
+  "type": "object",
+  "required": [
+    "id",
+    "t",
+    "image",
+    "width",
+    "height",
+    "intrinsics",
+    "transform",
+    "tracking",
+    "segment"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^kf_[0-9]{4,}$"
+    },
+    "t": {
+      "type": "number",
+      "description": "ARFrame.timestamp, seconds"
+    },
+    "image": {
+      "type": "string"
+    },
+    "depth": {
+      "type": "string"
+    },
+    "confidence": {
+      "type": "string"
+    },
+    "width": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "height": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "intrinsics": {
+      "type": "array",
+      "items": {
+        "type": "number",
+        "exclusiveMinimum": 0
+      },
+      "minItems": 4,
+      "maxItems": 4
+    },
+    "transform": {
+      "type": "array",
+      "items": {
+        "type": "number"
+      },
+      "minItems": 16,
+      "maxItems": 16,
+      "description": "4x4 matrix, column-major (three.js Matrix4.fromArray order); translation at indices 12, 13, 14"
+    },
+    "tracking": {
+      "enum": [
+        "normal",
+        "limited",
+        "notAvailable"
+      ]
+    },
+    "trackingReason": {
+      "enum": [
+        "initializing",
+        "excessiveMotion",
+        "insufficientFeatures",
+        "relocalizing"
+      ]
+    },
+    "segment": {
+      "type": "integer",
+      "minimum": 0
+    }
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://namma.space/schemas/marker-observation.schema.json",
+  "title": "markers.jsonl record",
+  "description": "One observation of a printed marker (ARImageAnchor). worldFromMarker: marker -> ARKit world, column-major; the image lies in the marker's x-z plane, +y is the normal out of the print, +x = image right, +z = image down. Corners in marker coordinates: TL (-w/2,0,-h/2), TR (+w/2,0,-h/2), BR (+w/2,0,+h/2), BL (-w/2,0,+h/2). Record layout approved; corner order and axes are PROVISIONAL until verified against real ARKit output in M2 (docs/decisions/M0-CONTRACTS.md, D-CAP-P).",
+  "type": "object",
+  "required": [
+    "markerId",
+    "frameId",
+    "t",
+    "size",
+    "worldFromMarker"
+  ],
+  "properties": {
+    "markerId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "frameId": {
+      "type": "string"
+    },
+    "t": {
+      "type": "number"
+    },
+    "size": {
+      "type": "array",
+      "items": {
+        "type": "number",
+        "exclusiveMinimum": 0
+      },
+      "minItems": 2,
+      "maxItems": 2,
+      "description": "[width, height] metres, measured print"
+    },
+    "worldFromMarker": {
+      "type": "array",
+      "items": {
+        "type": "number"
+      },
+      "minItems": 16,
+      "maxItems": 16,
+      "description": "4x4 matrix, column-major (three.js Matrix4.fromArray order); translation at indices 12, 13, 14"
+    }
+  }
+}

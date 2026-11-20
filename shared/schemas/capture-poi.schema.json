@@ -1,0 +1,42 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://namma.space/schemas/capture-poi.schema.json",
+  "title": "pois.jsonl record (Drop POI)",
+  "description": "Keyframe-anchored POI dropped during capture (Architecture 5.6): offsetCam = depth ray-hit at the image centre in that keyframe's ARKit camera coordinates (metres), so it follows any pose correction.",
+  "type": "object",
+  "required": [
+    "id",
+    "label",
+    "keyframeId",
+    "offsetCam"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+      "maxLength": 64,
+      "description": "Stable POI identifier: lowercase slug. Never reused for a different place."
+    },
+    "label": {
+      "type": "string",
+      "minLength": 1
+    },
+    "keyframeId": {
+      "type": "string"
+    },
+    "offsetCam": {
+      "type": "array",
+      "items": {
+        "type": "number"
+      },
+      "minItems": 3,
+      "maxItems": 3
+    },
+    "t": {
+      "type": "number"
+    },
+    "category": {
+      "type": "string"
+    }
+  }
+}

@@ -1,0 +1,174 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://namma.space/schemas/bundle-manifest.schema.json",
+  "title": "Capture zone bundle manifest.json",
+  "description": "Written by the iOS app (Capture/BundleWriter.swift). Lists every file in the bundle with its size and sha256; validation checks counts, byte lengths, checksums and cross-references. Field layout approved in docs/decisions/M0-CONTRACTS.md (D-CAP). Synthetic fixtures must set synthetic: true; device-only artefacts are never fabricated (list them in omitted).",
+  "type": "object",
+  "required": [
+    "format",
+    "version",
+    "synthetic",
+    "zone",
+    "createdAt",
+    "image",
+    "depth",
+    "counts",
+    "files"
+  ],
+  "properties": {
+    "format": {
+      "const": "namma-capture-bundle"
+    },
+    "version": {
+      "const": 1
+    },
+    "synthetic": {
+      "type": "boolean",
+      "description": "true only for generated test fixtures, never for device captures"
+    },
+    "venue": {
+      "type": "string"
+    },
+    "zone": {
+      "type": "string",
+      "pattern": "^zone-[0-9]+$"
+    },
+    "createdAt": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "device": {
+      "type": "object",
+      "properties": {
+        "model": {
+          "type": "string"
+        },
+        "os": {
+          "type": "string"
+        },
+        "app": {
+          "type": "string"
+        }
+      }
+    },
+    "image": {
+      "type": "object",
+      "required": [
+        "width",
+        "height",
+        "orientation"
+      ],
+      "properties": {
+        "width": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "height": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "orientation": {
+          "const": "landscape-native",
+          "description": "Images stay in the sensor's native landscape orientation whatever the device orientation"
+        }
+      }
+    },
+    "depth": {
+      "type": "object",
+      "required": [
+        "width",
+        "height",
+        "format",
+        "confidenceFormat"
+      ],
+      "properties": {
+        "width": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "height": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "format": {
+          "const": "f32le-metres",
+          "description": "Raw little-endian float32, row-major, z-depth in metres (ARKit sceneDepth)"
+        },
+        "confidenceFormat": {
+          "const": "u8-arkit",
+          "description": "Raw uint8, row-major, ARConfidenceLevel 0 low, 1 medium, 2 high"
+        }
+      }
+    },
+    "counts": {
+      "type": "object",
+      "required": [
+        "keyframes",
+        "markerObservations",
+        "pois"
+      ],
+      "properties": {
+        "keyframes": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "markerObservations": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "pois": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "segments": {
+          "type": "integer",
+          "minimum": 1
+        }
+      }
+    },
+    "files": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "path",
+          "bytes",
+          "sha256"
+        ],
+        "properties": {
+          "path": {
+            "type": "string",
+            "minLength": 1
+          },
+          "bytes": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "sha256": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          }
+        }
+      }
+    },
+    "omitted": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "path",
+          "reason"
+        ],
+        "properties": {
+          "path": {
+            "type": "string"
+          },
+          "reason": {
+            "type": "string"
+          }
+        }
+      },
+      "description": "Bundle files deliberately absent (e.g. device-only artefacts in a synthetic fixture)"
+    }
+  }
+}
