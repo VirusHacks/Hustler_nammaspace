@@ -1,0 +1,157 @@
+{
+  "format": "namma-capture-bundle",
+  "version": 1,
+  "synthetic": true,
+  "venue": "synthetic-room",
+  "zone": "zone-1",
+  "createdAt": "2026-11-29T00:00:00Z",
+  "device": {
+    "model": "synthetic (shared/fixtures/arkit/generate.py)",
+    "os": "n/a",
+    "app": "n/a"
+  },
+  "image": {
+    "width": 1920,
+    "height": 1440,
+    "orientation": "landscape-native"
+  },
+  "depth": {
+    "width": 256,
+    "height": 192,
+    "format": "f32le-metres",
+    "confidenceFormat": "u8-arkit"
+  },
+  "counts": {
+    "keyframes": 6,
+    "markerObservations": 5,
+    "pois": 2,
+    "segments": 2
+  },
+  "files": [
+    {
+      "path": "capture_log.csv",
+      "bytes": 798,
+      "sha256": "f6114c3cd203e16da78c6cb51408dd843b548b0d64bfae683ff2f269823f383c"
+    },
+    {
+      "path": "depth/kf_0000.conf",
+      "bytes": 49152,
+      "sha256": "44695c836acf54857b7858cdc06a02527b1b923d5a19874e51fccdcc6fa29620"
+    },
+    {
+      "path": "depth/kf_0000.f32",
+      "bytes": 196608,
+      "sha256": "8af02dccad1e74f00b0546a34d97e9a7b388b0102f48e4af4e0018238f8dca27"
+    },
+    {
+      "path": "depth/kf_0001.conf",
+      "bytes": 49152,
+      "sha256": "6f34d51c8bcca065aa4668cfe1acf3bf33dba6d50ee61dc0ea3f6e3c3198c0cb"
+    },
+    {
+      "path": "depth/kf_0001.f32",
+      "bytes": 196608,
+      "sha256": "5b2e732c6efe54919cc9ac84105fa36839eafadb82799f56b342640752519c0b"
+    },
+    {
+      "path": "depth/kf_0002.conf",
+      "bytes": 49152,
+      "sha256": "66c67472d7ebb444fadb20b7db7bdbb81dba38e6c630681b69990aa24147f1b9"
+    },
+    {
+      "path": "depth/kf_0002.f32",
+      "bytes": 196608,
+      "sha256": "ba9851a39919f16307f834e0852c70b3a6d9221384f1b81366b90fbabbce0f9d"
+    },
+    {
+      "path": "depth/kf_0003.conf",
+      "bytes": 49152,
+      "sha256": "93ae5fcdfa3c65824643016e62ec54c371e82d7b84093ac37cb7314e78d810da"
+    },
+    {
+      "path": "depth/kf_0003.f32",
+      "bytes": 196608,
+      "sha256": "eb804032e00fe387f2b6efc3ec0698cd36bd0064bd2ae27bcd2fd9612c5bbfb6"
+    },
+    {
+      "path": "depth/kf_0004.conf",
+      "bytes": 49152,
+      "sha256": "cf7c51e96e4f5193bffdedaa15cb5433a42e11130ab5a6d692adb7ed2911768c"
+    },
+    {
+      "path": "depth/kf_0004.f32",
+      "bytes": 196608,
+      "sha256": "ccf400bf4da09ef1694b4fa72271a520a2243a30f20f7cb7fe392f815c9f38b6"
+    },
+    {
+      "path": "depth/kf_0005.conf",
+      "bytes": 49152,
+      "sha256": "ec06f8e9b5dac4b6ce173cfa92ec480a2dbf0e8c72dc8028d7fb42ca68752689"
+    },
+    {
+      "path": "depth/kf_0005.f32",
+      "bytes": 196608,
+      "sha256": "05975486fa716e204e5ef1ff982f09c8780bf46a86d11198021db92aa17b2127"
+    },
+    {
+      "path": "frames.jsonl",
+      "bytes": 2956,
+      "sha256": "f6e1da566357bdf6fa1ba24f533748b0aea897a4c086ef6148de85cca59bb46a"
+    },
+    {
+      "path": "keyframes/kf_0000.jpg",
+      "bytes": 88340,
+      "sha256": "dcc6d8cb38898dad907a00d1695835dba3801052ae28181b0659bfdef440795e"
+    },
+    {
+      "path": "keyframes/kf_0001.jpg",
+      "bytes": 76049,
+      "sha256": "a993135fcc0c03d5e96d67bc80c18e3c8e429f8bcdf0fafe215dc10e355d7f39"
+    },
+    {
+      "path": "keyframes/kf_0002.jpg",
+      "bytes": 78207,
+      "sha256": "c058a44672cb9ad5cdfcb3531b1fffb83bbd4d0247bd97121531e6d2e7e27138"
+    },
+    {
+      "path": "keyframes/kf_0003.jpg",
+      "bytes": 73143,
+      "sha256": "61399267c2301cd30c9b35a7c4e1021b475b151dcbbce168ca0f709c12669beb"
+    },
+    {
+      "path": "keyframes/kf_0004.jpg",
+      "bytes": 69235,
+      "sha256": "3aa8f75a5eb392a777e0dc7e10231134ddbd132e37475f52109ef0a26bd24afe"
+    },
+    {
+      "path": "keyframes/kf_0005.jpg",
+      "bytes": 80654,
+      "sha256": "b08d63af6ca6f2b938e227146de0a1099e1ccfff8a69566252759514b77d4c29"
+    },
+    {
+      "path": "markers.jsonl",
+      "bytes": 914,
+      "sha256": "1c8cd27180889a5b67a67077ff92ff52ac2a53c90e93a0171c2ac5af4cb602e6"
+    },
+    {
+      "path": "mesh.ply",
+      "bytes": 469,
+      "sha256": "2a25cd090a1553140cdefbee6d20c9e8b54e08cccbb8d23789f93b39efb0a2c3"
+    },
+    {
+      "path": "pois.jsonl",
+      "bytes": 321,
+      "sha256": "e4c2845d00feb54fae2769f713ab9f46b9bdf9e46e5d6cd40bbd3ca943bf74d7"
+    }
+  ],
+  "omitted": [
+    {
+      "path": "worldmap.arworldmap",
+      "reason": "device-only: an ARWorldMap can only be serialised by ARKit on a device"
+    },
+    {
+      "path": "video.mov",
+      "reason": "device-only: raw HEVC video is recorded by AVAssetWriter on the device"
+    }
+  ]
+}

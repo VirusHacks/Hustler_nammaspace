@@ -1,0 +1,19 @@
+t,event,frameId,tracking,detail
+1831.908333,session_start,,normal,synthetic fixture; not captured on a device
+1832.408333,keyframe,kf_0000,normal,
+1832.408333,marker,kf_0000,normal,M1
+1832.608333,poi,kf_0000,normal,main-whiteboard
+1833.141333,keyframe,kf_0001,normal,
+1833.875333,keyframe,kf_0002,normal,
+1833.875333,marker,kf_0002,normal,M2
+1834.075333,poi,kf_0002,normal,notice-board
+1834.808333,keyframe,kf_0003,normal,
+1834.808333,marker,kf_0003,normal,M2
+1835.298333,tracking_change,kf_0004,limited,excessiveMotion
+1835.308333,keyframe,kf_0004,limited,
+1835.308333,marker,kf_0004,limited,M3
+1837.031333,tracking_change,kf_0005,normal,
+1837.036333,segment_start,kf_0005,normal,segment 1
+1837.041333,keyframe,kf_0005,normal,
+1837.041333,marker,kf_0005,normal,M1
+1837.541333,session_end,,normal,
