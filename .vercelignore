@@ -1,0 +1,28 @@
+# Uploaded by `vercel` from the repo root: only what the viewer build needs.
+.env*
+# Local-only scenes we may not redistribute (see docs/REFERENCES.md, "Data sources")
+viewer/public/scenes/drjohnson
+viewer/public/scenes/ikea
+viewer/public/scenes/store
+viewer/public/scenes/sample
+viewer/node_modules
+viewer/dist
+data
+work
+work-*
+scenes-*
+tools
+videos
+docs/screens
+docs/assets
+capture-ios
+pipeline
+scripts
+test
+.venv
+pipeline/.venv
+viewer/public/scenes/house
+scenes/*.zip
+target
+capture-ios/.build
+**/__pycache__

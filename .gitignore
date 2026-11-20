@@ -1,0 +1,39 @@
+# Local capture inputs and pipeline intermediates (large; never committed)
+data/*
+!data/README.md
+work/
+/work-*/
+/scenes-*/
+/tools/
+target/
+videos/
+
+# Python / JS / Swift build output
+node_modules/
+viewer/dist/
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+capture-ios/.build/
+capture-ios/.swiftpm/
+*.xcuserstate
+xcuserdata/
+DerivedData/
+
+# Scene package zips (scenes/<venue>/v<N>/ folders are committed; the zips are transfer copies)
+scenes/*.zip
+
+# OS / tooling
+.DS_Store
+*.db
+.superpowers/
+.vercel/
+.env*
+
+# Scenes we may not redistribute: local-only (see docs/REFERENCES.md, "Data sources")
+viewer/public/scenes/drjohnson/
+viewer/public/scenes/ikea/
+viewer/public/scenes/store/
+viewer/public/scenes/house/
+viewer/public/scenes/sample/
