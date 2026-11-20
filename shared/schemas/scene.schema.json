@@ -1,0 +1,319 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://namma.space/schemas/scene.schema.json",
+  "title": "scene.json (version 1)",
+  "description": "Contract between the pipeline, the web viewer and the iOS app. Stays at version 1: new keys are optional, unknown keys are allowed so old and new readers keep working. Scene world: Y-up, metres, floor y = 0 at the spawn.",
+  "type": "object",
+  "required": [
+    "version",
+    "splat",
+    "spawn"
+  ],
+  "properties": {
+    "version": {
+      "const": 1
+    },
+    "units": {
+      "type": "string"
+    },
+    "name": {
+      "type": "string"
+    },
+    "eyeHeight": {
+      "type": "number",
+      "default": 1.6
+    },
+    "splat": {
+      "type": "object",
+      "required": [
+        "url",
+        "matrix"
+      ],
+      "properties": {
+        "url": {
+          "type": "string",
+          "minLength": 1
+        },
+        "mobileUrl": {
+          "type": "string"
+        },
+        "matrix": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          },
+          "minItems": 16,
+          "maxItems": 16,
+          "description": "4x4 matrix, column-major (three.js Matrix4.fromArray order); translation at indices 12, 13, 14"
+        }
+      }
+    },
+    "spawn": {
+      "type": "object",
+      "required": [
+        "x",
+        "z",
+        "yaw"
+      ],
+      "properties": {
+        "x": {
+          "type": "number"
+        },
+        "z": {
+          "type": "number"
+        },
+        "yaw": {
+          "type": "number"
+        }
+      }
+    },
+    "scale": {
+      "type": "object"
+    },
+    "grid": {
+      "type": "object",
+      "description": "Navigation grid metadata (scene.json 'grid'). grid.png: 8-bit grayscale, value > 127 = walkable, else blocked; unknown space is blocked. Pixel (col,row) centre at x = originX + (col+0.5)*cellSize, z = originZ + (row+0.5)*cellSize. The pipeline writes cellSize 0.05. The grid block is also the pinned bounding box: rebuilds in the same scene lineage must keep cellSize, originX, originZ, width and height exactly (docs/decisions/M0-CONTRACTS.md, D-GRID).",
+      "required": [
+        "url",
+        "cellSize",
+        "originX",
+        "originZ",
+        "width",
+        "height"
+      ],
+      "properties": {
+        "url": {
+          "type": "string",
+          "minLength": 1
+        },
+        "cellSize": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "default": 0.05
+        },
+        "originX": {
+          "type": "number"
+        },
+        "originZ": {
+          "type": "number"
+        },
+        "width": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "height": {
+          "type": "integer",
+          "minimum": 1
+        }
+      }
+    },
+    "views": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "image",
+          "position",
+          "quaternion",
+          "fovY",
+          "aspect"
+        ],
+        "properties": {
+          "image": {
+            "type": "string"
+          },
+          "position": {
+            "type": "array",
+            "items": {
+              "type": "number"
+            },
+            "minItems": 3,
+            "maxItems": 3
+          },
+          "quaternion": {
+            "type": "array",
+            "items": {
+              "type": "number"
+            },
+            "minItems": 4,
+            "maxItems": 4
+          },
+          "fovY": {
+            "type": "number"
+          },
+          "aspect": {
+            "type": "number"
+          }
+        }
+      }
+    },
+    "tour": {
+      "type": "object",
+      "required": [
+        "url"
+      ],
+      "properties": {
+        "url": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "layout": {
+      "type": "object",
+      "required": [
+        "url"
+      ],
+      "properties": {
+        "url": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "plan": {
+      "type": "object",
+      "required": [
+        "url"
+      ],
+      "properties": {
+        "url": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "height": {
+      "type": "object",
+      "description": "Height metadata (scene.json 'height'). height.png: separate 8-bit grayscale file with the grid's width, height and origin; floor height of cell = origin + value * step (metres, scene world y). No no-data value: heights apply only where grid.png is walkable (docs/decisions/M0-CONTRACTS.md, D-HEIGHT).",
+      "required": [
+        "url",
+        "origin",
+        "step"
+      ],
+      "properties": {
+        "url": {
+          "type": "string",
+          "minLength": 1
+        },
+        "origin": {
+          "type": "number"
+        },
+        "step": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "default": 0.02
+        }
+      }
+    },
+    "pois": {
+      "type": "object",
+      "required": [
+        "url"
+      ],
+      "properties": {
+        "url": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "edits": {
+      "type": "object",
+      "required": [
+        "url"
+      ],
+      "properties": {
+        "url": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "nav": {
+      "type": "object",
+      "description": "Navigation parameters (all optional; defaults from Architecture v1.1 section 5.5/5.7).",
+      "properties": {
+        "agentRadius": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "default": 0.25
+        },
+        "clearance": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "default": 0.3
+        },
+        "maxRise": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "default": 0.18
+        },
+        "riseWindow": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "default": 0.3
+        }
+      }
+    },
+    "ar": {
+      "type": "object",
+      "properties": {
+        "zones": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "worldMap",
+              "worldFromArkit"
+            ],
+            "properties": {
+              "worldMap": {
+                "type": "string",
+                "minLength": 1
+              },
+              "worldFromArkit": {
+                "type": "array",
+                "items": {
+                  "type": "number"
+                },
+                "minItems": 16,
+                "maxItems": 16,
+                "description": "4x4 matrix, column-major (three.js Matrix4.fromArray order); translation at indices 12, 13, 14"
+              }
+            }
+          }
+        },
+        "markers": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "quality": {
+      "type": "object",
+      "properties": {
+        "psnr": {
+          "type": "number"
+        },
+        "ssim": {
+          "type": "number"
+        },
+        "lpips": {
+          "type": "number"
+        },
+        "tapeErrPct": {
+          "type": "number"
+        },
+        "seamResidualM": {
+          "type": "number"
+        }
+      }
+    }
+  },
+  "dependentRequired": {
+    "height": [
+      "grid"
+    ]
+  }
+}

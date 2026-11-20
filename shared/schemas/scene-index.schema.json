@@ -1,0 +1,64 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://namma.space/schemas/scene-index.schema.json",
+  "title": "scenes/index.json (static scene distribution)",
+  "description": "The one published scene list (served at <site>/scenes/index.json). Legacy entries (no 'versions') load <name>/scene.json exactly as before. Versioned entries (M5-A) point at immutable package folders <name>/v<N>/; 'active' is the rollback pointer. Semantic rules every platform enforces beyond this schema: names unique, default listed, versions strictly increasing and unique, active listed, path = '<name>/v<N>/', versioned names are capture venue slugs. See docs/decisions/M0-CONTRACTS.md, D-M5A.",
+  "type": "object",
+  "required": ["default", "scenes"],
+  "properties": {
+    "default": { "type": "string", "description": "scene a bare viewer URL opens" },
+    "scenes": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/$defs/scene" }
+    }
+  },
+  "$defs": {
+    "scene": {
+      "type": "object",
+      "required": ["name"],
+      "properties": {
+        "name": { "type": "string", "pattern": "^[a-z0-9]+([-_][a-z0-9]+)*$", "maxLength": 64 },
+        "title": { "type": "string" },
+        "synthetic": { "type": "boolean", "description": "legacy entry: generated (not captured) content" },
+        "active": { "type": "integer", "minimum": 1, "description": "versioned entry: the version a bare ?scene=<name> opens" },
+        "versions": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/version" } },
+        "history": { "type": "array", "items": { "$ref": "#/$defs/event" } }
+      },
+      "dependentRequired": { "versions": ["active"], "active": ["versions"] }
+    },
+    "version": {
+      "type": "object",
+      "required": ["version", "path", "contentHash", "channel", "labels"],
+      "properties": {
+        "version": { "type": "integer", "minimum": 1 },
+        "path": { "type": "string", "description": "package folder relative to scenes/: exactly '<name>/v<version>/'" },
+        "contentHash": { "type": "string", "pattern": "^[0-9a-f]{64}$", "description": "build.json contentHash" },
+        "totalBytes": { "type": "integer", "minimum": 0 },
+        "channel": { "enum": ["production", "development"] },
+        "labels": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": { "enum": ["synthetic", "gate-failed", "gate-overridden", "gate-unknown", "partial", "coverage-unknown", "drift-gate-failed", "drift-gate-incomplete"] }
+        },
+        "lineage": { "type": "string" },
+        "publishedAt": { "type": "string", "format": "date-time" },
+        "partialAck": { "type": "string", "minLength": 1, "description": "operator's reason for publishing a partial capture to production" },
+        "coverage": { "type": "object" },
+        "ar": { "type": "boolean", "description": "scene.json has an ar block (world maps); absent = no AR metadata" }
+      }
+    },
+    "event": {
+      "type": "object",
+      "required": ["action", "at"],
+      "properties": {
+        "action": { "enum": ["publish", "rollback", "activate"] },
+        "at": { "type": "string", "format": "date-time" },
+        "version": { "type": "integer" },
+        "from": { "type": ["integer", "null"] },
+        "to": { "type": "integer" },
+        "reason": { "type": "string" }
+      }
+    }
+  }
+}

@@ -1,0 +1,132 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://namma.space/schemas/edits.schema.json",
+  "title": "edits.json (spatial edits)",
+  "description": "Spatial edits applied by the grid stage, never hand-painted. Shapes reuse the existing capture.json blocker format (namma.grid.rasterize_blockers). Scene world metres (x, z).",
+  "type": "object",
+  "required": [
+    "version"
+  ],
+  "properties": {
+    "version": {
+      "const": 1
+    },
+    "blockers": {
+      "type": "array",
+      "items": {
+        "oneOf": [
+          {
+            "type": "object",
+            "required": [
+              "rect"
+            ],
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "note": {
+                "type": "string"
+              },
+              "rect": {
+                "type": "array",
+                "items": {
+                  "type": "number"
+                },
+                "minItems": 4,
+                "maxItems": 4,
+                "description": "[x0, z0, x1, z1], scene world metres, x0 <= x1 and z0 <= z1"
+              }
+            }
+          },
+          {
+            "type": "object",
+            "required": [
+              "line"
+            ],
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "note": {
+                "type": "string"
+              },
+              "line": {
+                "type": "array",
+                "items": {
+                  "type": "array",
+                  "items": {
+                    "type": "number"
+                  },
+                  "minItems": 2,
+                  "maxItems": 2
+                },
+                "minItems": 2,
+                "maxItems": 2
+              },
+              "width": {
+                "type": "number",
+                "exclusiveMinimum": 0,
+                "default": 0.1
+              }
+            }
+          }
+        ]
+      },
+      "description": "Force cells blocked (glass, mirrors, ropes)"
+    },
+    "clears": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "rect"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "note": {
+            "type": "string"
+          },
+          "rect": {
+            "type": "array",
+            "items": {
+              "type": "number"
+            },
+            "minItems": 4,
+            "maxItems": 4,
+            "description": "[x0, z0, x1, z1], scene world metres, x0 <= x1 and z0 <= z1"
+          }
+        }
+      },
+      "description": "Force cells walkable (people or bags captured as obstacles)"
+    },
+    "stairs": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "rect"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "note": {
+            "type": "string"
+          },
+          "rect": {
+            "type": "array",
+            "items": {
+              "type": "number"
+            },
+            "minItems": 4,
+            "maxItems": 4,
+            "description": "[x0, z0, x1, z1], scene world metres, x0 <= x1 and z0 <= z1"
+          }
+        }
+      },
+      "description": "Stair areas: the only places where stair-sized rises are allowed"
+    }
+  }
+}

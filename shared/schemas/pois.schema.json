@@ -1,0 +1,129 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://namma.space/schemas/pois.schema.json",
+  "title": "pois.json (scene package)",
+  "description": "Built POI list. IDs are unique, stable slugs that never change across rebuilds; label is the primary searchable name, aliases/category/room are searchable metadata (docs/decisions/M0-CONTRACTS.md, D-POI).",
+  "type": "object",
+  "required": [
+    "version",
+    "pois"
+  ],
+  "properties": {
+    "version": {
+      "const": 1
+    },
+    "pois": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "label",
+          "position"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+            "maxLength": 64,
+            "description": "Stable POI identifier: lowercase slug. Never reused for a different place."
+          },
+          "label": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Display name; also the 'name' searched by the viewer"
+          },
+          "aliases": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "category": {
+            "type": "string"
+          },
+          "room": {
+            "type": "string"
+          },
+          "position": {
+            "type": "array",
+            "items": {
+              "type": "number"
+            },
+            "minItems": 3,
+            "maxItems": 3,
+            "description": "Scene world [x, y, z] metres"
+          },
+          "approach": {
+            "type": "object",
+            "required": [
+              "x",
+              "z"
+            ],
+            "properties": {
+              "x": {
+                "type": "number"
+              },
+              "z": {
+                "type": "number"
+              }
+            },
+            "description": "Reachable floor point with clearance >= nav.clearance (filled at build)"
+          },
+          "view": {
+            "type": "object",
+            "required": [
+              "position",
+              "quaternion"
+            ],
+            "properties": {
+              "position": {
+                "type": "array",
+                "items": {
+                  "type": "number"
+                },
+                "minItems": 3,
+                "maxItems": 3
+              },
+              "quaternion": {
+                "type": "array",
+                "items": {
+                  "type": "number"
+                },
+                "minItems": 4,
+                "maxItems": 4,
+                "description": "three.js order [x, y, z, w]"
+              }
+            }
+          },
+          "source": {
+            "enum": [
+              "capture",
+              "manual",
+              "suggested"
+            ]
+          },
+          "keyframeId": {
+            "type": "string"
+          },
+          "zone": {
+            "type": "string"
+          },
+          "polygon": {
+            "type": "array",
+            "minItems": 3,
+            "items": {
+              "type": "array",
+              "items": {
+                "type": "number"
+              },
+              "minItems": 2,
+              "maxItems": 2
+            },
+            "description": "Room/zone outline [[x, z], ...] in scene-world metres: >= 3 vertices, simple (no self-intersection), no repeated closing vertex. Only on records whose category is room or zone (docs/decisions/M0-CONTRACTS.md, D-ROOM). Semantic only: never an obstacle."
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,57 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://namma.space/schemas/grid.schema.json",
+  "title": "grid.json (occupancy grid, derived from grid.png)",
+  "description": "Existing format written by namma.grid.grid_to_json. Encoding rle-rowmajor: row 0 = smallest z, col 0 = smallest x; run lengths alternate blocked, walkable, ... starting with blocked (first run may be 0); sum(runs) = width*height.",
+  "type": "object",
+  "required": [
+    "version",
+    "cellSize",
+    "originX",
+    "originZ",
+    "width",
+    "height",
+    "encoding",
+    "runs"
+  ],
+  "properties": {
+    "version": {
+      "const": 1
+    },
+    "frame": {
+      "type": "string"
+    },
+    "cellSize": {
+      "type": "number",
+      "exclusiveMinimum": 0
+    },
+    "originX": {
+      "type": "number"
+    },
+    "originZ": {
+      "type": "number"
+    },
+    "width": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "height": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "walkableCells": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "encoding": {
+      "const": "rle-rowmajor"
+    },
+    "runs": {
+      "type": "array",
+      "items": {
+        "type": "integer",
+        "minimum": 0
+      }
+    }
+  }
+}
