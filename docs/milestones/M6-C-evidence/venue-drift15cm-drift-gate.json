@@ -1,0 +1,363 @@
+{
+ "version": 1,
+ "decision": {
+  "gate": {
+   "signals": {
+    "markerResidualM": 0.00208,
+    "baDeltaP90M": null,
+    "seamResidualM": 0.14266
+   },
+   "limits": {
+    "markerResidualM": 0.08,
+    "baDeltaP90M": 0.08,
+    "seamResidualM": 0.05
+   },
+   "fired": [
+    "seamResidualM"
+   ],
+   "unmeasured": [
+    "baDeltaP90M"
+   ]
+  },
+  "refinementStatus": "rejected",
+  "final": "arkit-registered",
+  "fired": true,
+  "status": "fired-fallback",
+  "reason": "gate fired (seamResidualM) but refinement is rejected: Sim(3) scale 1.0227 from model_aligner is outside 1 +- 0.01 [A 5.2]: rejected (scale is never corrected); the registered ARKit poses ship"
+ },
+ "before": {
+  "markerResidualMedianM": 0.00208,
+  "markerResidualObservations": 15,
+  "seamResidualM": 0.14266,
+  "seams": [
+   {
+    "units": [
+     "zone-1/s0",
+     "zone-2/s0"
+    ],
+    "residualM": 0.14266,
+    "measure": "p90 keyframe residual",
+    "keyframes": 29,
+    "worstKeyframe": "zone-1/kf_0001",
+    "worstKeyframeM": 0.14266,
+    "cloudMedianM": 0.05746,
+    "byOrientation": {
+     "walls": 0.05746,
+     "floors": 0.0
+    },
+    "overlapPoints": 11786,
+    "overlapAreaM2": 36.0
+   },
+   {
+    "units": [
+     "zone-1/s0",
+     "zone-3/s0"
+    ],
+    "residualM": 0.0004,
+    "measure": "p90 keyframe residual",
+    "keyframes": 15,
+    "worstKeyframe": "zone-3/kf_0001",
+    "worstKeyframeM": 0.00113,
+    "cloudMedianM": 0.00013,
+    "byOrientation": {
+     "walls": 0.00013,
+     "floors": 7e-05
+    },
+    "overlapPoints": 5884,
+    "overlapAreaM2": 19.31
+   },
+   {
+    "units": [
+     "zone-2/s0",
+     "zone-3/s0"
+    ],
+    "residualM": 0.05702,
+    "measure": "p90 keyframe residual",
+    "keyframes": 29,
+    "worstKeyframe": "zone-2/kf_0001",
+    "worstKeyframeM": 0.1428,
+    "cloudMedianM": 0.0006,
+    "byOrientation": {
+     "walls": 0.0006,
+     "floors": 7e-05
+    },
+    "overlapPoints": 14964,
+    "overlapAreaM2": 36.88
+   }
+  ]
+ },
+ "after": null,
+ "refinement": {
+  "version": 1,
+  "basePoseSet": "arkit-registered-15f79807261f0f3f",
+  "config": {
+   "priorStdM": 0.05,
+   "spatialMaxDistanceM": 6.0,
+   "spatialMaxNeighbours": 30,
+   "alignmentMaxErrorM": 0.2,
+   "maxScaleDeviation": 0.01,
+   "markerWorsenToleranceM": 0.002,
+   "seamWorsenToleranceM": 0.002
+  },
+  "started": 1796066417.539155,
+  "deadline": 1796071804.121,
+  "capabilities": {
+   "available": true,
+   "version": "4.2.1",
+   "spatialMatcher": true,
+   "triangulatorFixesPoses": true,
+   "bundleAdjusterPriorOptions": [],
+   "bundleAdjusterGaugeOptions": [
+    "BundleAdjustment.constant_rig_from_world_rotation"
+   ],
+   "modelAlignerReferenceImages": true,
+   "posePriorMapper": true,
+   "priorConstrainedBundleAdjustment": false,
+   "summary": "COLMAP 4.2.1: bundle_adjuster has NO pose-prior term: the ARKit poses only initialise it, model_aligner fixes the gauge afterwards; spatial_matcher uses the database priors for pair selection; pose_prior_mapper has position priors (not in the approved sequence)"
+  },
+  "method": "colmap",
+  "stats": {
+   "pairs": 776,
+   "inlierMatches": 46600,
+   "triangulatedPoints": 3388,
+   "refinedImages": 47,
+   "images": 47,
+   "baCostPx": {
+    "initial": 0.68506,
+    "final": 0.550173
+   },
+   "sim3": {
+    "scale": 1.0227014656849085,
+    "q": [
+     0.9999949756831416,
+     0.002889481607424769,
+     0.0008103592510492904,
+     0.001021186759512697
+    ],
+    "t": [
+     -0.16300861969263014,
+     -0.024155654215718466,
+     -0.014664632261198018
+    ]
+   }
+  },
+  "note": "BA initialised from the registered ARKit poses; COLMAP 4.2.1: bundle_adjuster has NO pose-prior term: the ARKit poses only initialise it, model_aligner fixes the gauge afterwards; spatial_matcher uses the database priors for pair selection; pose_prior_mapper has position priors (not in the approved sequence)",
+  "deltas": {
+   "translationM": {
+    "p50": 0.03798,
+    "p90": 0.10436,
+    "max": 1.35072
+   },
+   "rotationDeg": {
+    "p50": 0.66086,
+    "p90": 1.18402,
+    "max": 1.4973
+   },
+   "perKeyframe": {
+    "zone-1/kf_0000": [
+     0.16544,
+     0.3633
+    ],
+    "zone-1/kf_0001": [
+     0.3766,
+     0.6609
+    ],
+    "zone-1/kf_0002": [
+     0.08967,
+     0.5326
+    ],
+    "zone-1/kf_0003": [
+     0.04543,
+     0.5528
+    ],
+    "zone-1/kf_0004": [
+     0.03291,
+     1.0565
+    ],
+    "zone-1/kf_0005": [
+     0.09603,
+     0.5907
+    ],
+    "zone-1/kf_0006": [
+     0.04271,
+     0.3936
+    ],
+    "zone-1/kf_0007": [
+     0.11687,
+     0.5878
+    ],
+    "zone-1/kf_0008": [
+     0.03164,
+     0.7671
+    ],
+    "zone-1/kf_0009": [
+     0.02917,
+     0.53
+    ],
+    "zone-1/kf_0010": [
+     0.03173,
+     1.3813
+    ],
+    "zone-1/kf_0011": [
+     0.0526,
+     0.919
+    ],
+    "zone-1/kf_0012": [
+     0.04686,
+     0.6694
+    ],
+    "zone-1/kf_0013": [
+     0.07937,
+     0.5262
+    ],
+    "zone-1/kf_0014": [
+     0.04009,
+     0.5981
+    ],
+    "zone-1/kf_0015": [
+     0.02883,
+     0.5333
+    ],
+    "zone-2/kf_0000": [
+     0.05215,
+     0.6032
+    ],
+    "zone-2/kf_0001": [
+     0.02771,
+     0.6267
+    ],
+    "zone-2/kf_0002": [
+     0.04248,
+     1.1223
+    ],
+    "zone-2/kf_0003": [
+     0.03043,
+     0.7255
+    ],
+    "zone-2/kf_0004": [
+     0.04154,
+     0.6431
+    ],
+    "zone-2/kf_0005": [
+     0.07522,
+     1.0821
+    ],
+    "zone-2/kf_0006": [
+     0.03887,
+     0.4951
+    ],
+    "zone-2/kf_0007": [
+     0.04172,
+     1.4973
+    ],
+    "zone-2/kf_0008": [
+     0.03217,
+     1.1998
+    ],
+    "zone-2/kf_0009": [
+     0.02017,
+     0.3849
+    ],
+    "zone-2/kf_0010": [
+     0.01685,
+     0.5088
+    ],
+    "zone-2/kf_0011": [
+     0.03176,
+     0.8898
+    ],
+    "zone-2/kf_0012": [
+     0.03612,
+     1.4708
+    ],
+    "zone-2/kf_0013": [
+     0.0321,
+     1.1735
+    ],
+    "zone-2/kf_0014": [
+     0.00694,
+     0.6697
+    ],
+    "zone-2/kf_0015": [
+     0.03582,
+     0.8189
+    ],
+    "zone-2/kf_0016": [
+     0.01145,
+     0.4423
+    ],
+    "zone-3/kf_0000": [
+     0.01221,
+     0.9285
+    ],
+    "zone-3/kf_0001": [
+     0.0153,
+     0.5578
+    ],
+    "zone-3/kf_0002": [
+     0.03798,
+     0.8474
+    ],
+    "zone-3/kf_0003": [
+     0.03819,
+     0.6272
+    ],
+    "zone-3/kf_0004": [
+     0.01816,
+     0.3674
+    ],
+    "zone-3/kf_0005": [
+     0.01641,
+     0.8013
+    ],
+    "zone-3/kf_0006": [
+     0.02463,
+     0.6131
+    ],
+    "zone-3/kf_0007": [
+     0.03759,
+     0.5387
+    ],
+    "zone-3/kf_0008": [
+     0.04993,
+     1.3652
+    ],
+    "zone-3/kf_0009": [
+     0.03044,
+     0.682
+    ],
+    "zone-3/kf_0010": [
+     0.05576,
+     0.4866
+    ],
+    "zone-3/kf_0011": [
+     0.08326,
+     0.8029
+    ],
+    "zone-3/kf_0012": [
+     0.25952,
+     0.7523
+    ],
+    "zone-3/kf_0013": [
+     1.35072,
+     0.8816
+    ]
+   }
+  },
+  "status": "rejected",
+  "reason": "Sim(3) scale 1.0227 from model_aligner is outside 1 +- 0.01 [A 5.2]: rejected (scale is never corrected)",
+  "problems": [
+   "Sim(3) scale 1.0227 from model_aligner is outside 1 +- 0.01 [A 5.2]: rejected (scale is never corrected)"
+  ],
+  "finished": 1796066428.3722801
+ },
+ "registeredPoseSet": "arkit-registered-15f79807261f0f3f",
+ "finalPoseSet": "arkit-registered-15f79807261f0f3f",
+ "registrationSignals": {
+  "markerResidualMedianM": 0.00208,
+  "markerResidualObservations": 15,
+  "seamResidualM": 0.14266,
+  "seamsMeasured": 3,
+  "definition": "refine.signals_for_poses (per-keyframe poses; the drift gate's own)"
+ }
+}

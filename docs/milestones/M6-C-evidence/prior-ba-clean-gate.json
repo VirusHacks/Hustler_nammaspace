@@ -1,0 +1,432 @@
+{
+ "version": 1,
+ "decision": {
+  "gate": {
+   "signals": {
+    "markerResidualM": 0.00094,
+    "baDeltaP90M": 0.05864,
+    "seamResidualM": 0.00118
+   },
+   "limits": {
+    "markerResidualM": 0.08,
+    "baDeltaP90M": 0.08,
+    "seamResidualM": 0.05
+   },
+   "fired": [],
+   "unmeasured": []
+  },
+  "refinementStatus": "ok",
+  "final": "arkit-registered",
+  "fired": false,
+  "status": "not-fired",
+  "reason": "no signal exceeds its limit: registered ARKit poses kept"
+ },
+ "before": {
+  "markerResidualMedianM": 0.00094,
+  "markerResidualObservations": 15,
+  "seamResidualM": 0.00118,
+  "seams": [
+   {
+    "units": [
+     "zone-1/s0",
+     "zone-2/s0"
+    ],
+    "residualM": 0.00029,
+    "measure": "p90 keyframe residual",
+    "keyframes": 29,
+    "worstKeyframe": "zone-2/kf_0008",
+    "worstKeyframeM": 0.00136,
+    "cloudMedianM": 0.00014,
+    "byOrientation": {
+     "walls": 0.00014,
+     "floors": 3e-05
+    },
+    "overlapPoints": 13741,
+    "overlapAreaM2": 36.69
+   },
+   {
+    "units": [
+     "zone-1/s0",
+     "zone-3/s0"
+    ],
+    "residualM": 0.00036,
+    "measure": "p90 keyframe residual",
+    "keyframes": 14,
+    "worstKeyframe": "zone-3/kf_0001",
+    "worstKeyframeM": 0.00126,
+    "cloudMedianM": 0.00019,
+    "byOrientation": {
+     "walls": 0.00019,
+     "floors": 3e-05
+    },
+    "overlapPoints": 5863,
+    "overlapAreaM2": 19.38
+   },
+   {
+    "units": [
+     "zone-2/s0",
+     "zone-3/s0"
+    ],
+    "residualM": 0.00118,
+    "measure": "p90 keyframe residual",
+    "keyframes": 30,
+    "worstKeyframe": "zone-2/kf_0003",
+    "worstKeyframeM": 0.03294,
+    "cloudMedianM": 5e-05,
+    "byOrientation": {
+     "walls": 5e-05,
+     "floors": 0.0
+    },
+    "overlapPoints": 14149,
+    "overlapAreaM2": 36.75
+   }
+  ]
+ },
+ "after": {
+  "markerResidualMedianM": 0.04197,
+  "markerResidualObservations": 15,
+  "seamResidualM": 0.02639,
+  "seams": [
+   {
+    "units": [
+     "zone-1/s0",
+     "zone-2/s0"
+    ],
+    "residualM": 0.02639,
+    "measure": "p90 keyframe residual",
+    "keyframes": 29,
+    "worstKeyframe": "zone-1/kf_0001",
+    "worstKeyframeM": 0.08091,
+    "cloudMedianM": 0.01541,
+    "byOrientation": {
+     "walls": 0.01541,
+     "floors": 0.00409
+    },
+    "overlapPoints": 16218,
+    "overlapAreaM2": 36.56
+   },
+   {
+    "units": [
+     "zone-1/s0",
+     "zone-3/s0"
+    ],
+    "residualM": 0.02618,
+    "measure": "p90 keyframe residual",
+    "keyframes": 15,
+    "worstKeyframe": "zone-1/kf_0012",
+    "worstKeyframeM": 0.03958,
+    "cloudMedianM": 0.00909,
+    "byOrientation": {
+     "walls": 0.00909,
+     "floors": 0.00397
+    },
+    "overlapPoints": 6154,
+    "overlapAreaM2": 19.56
+   },
+   {
+    "units": [
+     "zone-2/s0",
+     "zone-3/s0"
+    ],
+    "residualM": 0.0201,
+    "measure": "p90 keyframe residual",
+    "keyframes": 30,
+    "worstKeyframe": "zone-3/kf_0013",
+    "worstKeyframeM": 0.05429,
+    "cloudMedianM": 0.00875,
+    "byOrientation": {
+     "walls": 0.00875,
+     "floors": 0.0052
+    },
+    "overlapPoints": 15258,
+    "overlapAreaM2": 36.94
+   }
+  ]
+ },
+ "refinement": {
+  "version": 1,
+  "basePoseSet": "arkit-registered-a77ce15a315ff700",
+  "config": {
+   "priorStdM": 0.05,
+   "backend": "auto",
+   "spatialMaxDistanceM": 6.0,
+   "spatialMaxNeighbours": 30,
+   "alignmentMaxErrorM": 0.2,
+   "maxScaleDeviation": 0.01,
+   "markerWorsenToleranceM": 0.002,
+   "seamWorsenToleranceM": 0.002
+  },
+  "started": 1796067848.777878,
+  "deadline": null,
+  "capabilities": {
+   "available": true,
+   "version": "4.2.1",
+   "spatialMatcher": true,
+   "triangulatorFixesPoses": true,
+   "bundleAdjusterPriorOptions": [],
+   "bundleAdjusterGaugeOptions": [
+    "BundleAdjustment.constant_rig_from_world_rotation"
+   ],
+   "modelAlignerReferenceImages": true,
+   "posePriorMapper": true,
+   "pycolmapPriorBundleAdjuster": true,
+   "pycolmap": "pycolmap 4.2.1",
+   "priorConstrainedBundleAdjustment": true,
+   "summary": "COLMAP 4.2.1: the CLI bundle_adjuster has NO pose-prior term; bundle adjustment runs PRIOR-CONSTRAINED through pycolmap 4.2.1 create_pose_prior_bundle_adjuster (per-image position priors with covariance; the priors fix the gauge); spatial_matcher uses the database priors for pair selection; pose_prior_mapper has position priors (not in the approved sequence)"
+  },
+  "method": "colmap-prior-ba",
+  "stats": {
+   "pairs": 776,
+   "inlierMatches": 46641,
+   "triangulatedPoints": 3354,
+   "refinedImages": 47,
+   "images": 47,
+   "bundleAdjustment": {
+    "backend": "pycolmap 4.2.1 create_pose_prior_bundle_adjuster",
+    "priors": 47,
+    "priorStdM": 0.05,
+    "observations": 7666,
+    "residualBlocks": 7713,
+    "priorResidualBlocks": 47,
+    "termination": "NO_CONVERGENCE",
+    "costPx": {
+     "initialRms": 0.9153039949390502,
+     "finalRms": 0.7207223968202925
+    }
+   },
+   "baCostPx": {
+    "initial": 0.9153039949390502,
+    "final": 0.7207223968202925
+   },
+   "sim3": {
+    "scale": 1.000413470622237,
+    "q": [
+     0.9999997517024473,
+     -0.0007004709266418572,
+     7.175184850450685e-05,
+     2.8057033204719196e-05
+    ],
+    "t": [
+     -0.003751115373550995,
+     0.0026263146142133233,
+     0.0029767767348442553
+    ]
+   }
+  },
+  "constrained": true,
+  "note": "prior-constrained BA (position priors = registered ARKit camera centres); COLMAP 4.2.1: the CLI bundle_adjuster has NO pose-prior term; bundle adjustment runs PRIOR-CONSTRAINED through pycolmap 4.2.1 create_pose_prior_bundle_adjuster (per-image position priors with covariance; the priors fix the gauge); spatial_matcher uses the database priors for pair selection; pose_prior_mapper has position priors (not in the approved sequence)",
+  "deltas": {
+   "translationM": {
+    "p50": 0.02485,
+    "p90": 0.05864,
+    "max": 0.0879
+   },
+   "rotationDeg": {
+    "p50": 0.53983,
+    "p90": 1.20809,
+    "max": 2.4349
+   },
+   "perKeyframe": {
+    "zone-1/kf_0000": [
+     0.01901,
+     0.7296
+    ],
+    "zone-1/kf_0001": [
+     0.03451,
+     0.7647
+    ],
+    "zone-1/kf_0002": [
+     0.05841,
+     0.4849
+    ],
+    "zone-1/kf_0003": [
+     0.02693,
+     0.4977
+    ],
+    "zone-1/kf_0004": [
+     0.04211,
+     0.8144
+    ],
+    "zone-1/kf_0005": [
+     0.05899,
+     0.4766
+    ],
+    "zone-1/kf_0006": [
+     0.0879,
+     0.9778
+    ],
+    "zone-1/kf_0007": [
+     0.05948,
+     0.5131
+    ],
+    "zone-1/kf_0008": [
+     0.01808,
+     0.4029
+    ],
+    "zone-1/kf_0009": [
+     0.01072,
+     0.5398
+    ],
+    "zone-1/kf_0010": [
+     0.01034,
+     0.7442
+    ],
+    "zone-1/kf_0011": [
+     0.03746,
+     0.9058
+    ],
+    "zone-1/kf_0012": [
+     0.05747,
+     1.2294
+    ],
+    "zone-1/kf_0013": [
+     0.00364,
+     0.306
+    ],
+    "zone-1/kf_0014": [
+     0.04338,
+     0.4095
+    ],
+    "zone-1/kf_0015": [
+     0.02517,
+     0.461
+    ],
+    "zone-2/kf_0000": [
+     0.03457,
+     0.5174
+    ],
+    "zone-2/kf_0001": [
+     0.01544,
+     0.8145
+    ],
+    "zone-2/kf_0002": [
+     0.01845,
+     0.7874
+    ],
+    "zone-2/kf_0003": [
+     0.02485,
+     0.3585
+    ],
+    "zone-2/kf_0004": [
+     0.02603,
+     0.4707
+    ],
+    "zone-2/kf_0005": [
+     0.06494,
+     0.4835
+    ],
+    "zone-2/kf_0006": [
+     0.00592,
+     0.3627
+    ],
+    "zone-2/kf_0007": [
+     0.03137,
+     1.2934
+    ],
+    "zone-2/kf_0008": [
+     0.03131,
+     1.2321
+    ],
+    "zone-2/kf_0009": [
+     0.01262,
+     0.1868
+    ],
+    "zone-2/kf_0010": [
+     0.01208,
+     0.2698
+    ],
+    "zone-2/kf_0011": [
+     0.02992,
+     0.8193
+    ],
+    "zone-2/kf_0012": [
+     0.06454,
+     0.9289
+    ],
+    "zone-2/kf_0013": [
+     0.02321,
+     1.1939
+    ],
+    "zone-2/kf_0014": [
+     0.04381,
+     0.7131
+    ],
+    "zone-2/kf_0015": [
+     0.00845,
+     0.6772
+    ],
+    "zone-2/kf_0016": [
+     0.01447,
+     0.3143
+    ],
+    "zone-3/kf_0000": [
+     0.01093,
+     0.7392
+    ],
+    "zone-3/kf_0001": [
+     0.00942,
+     0.5628
+    ],
+    "zone-3/kf_0002": [
+     0.02842,
+     0.4506
+    ],
+    "zone-3/kf_0003": [
+     0.04762,
+     0.6127
+    ],
+    "zone-3/kf_0004": [
+     0.00555,
+     0.1658
+    ],
+    "zone-3/kf_0005": [
+     0.01978,
+     0.271
+    ],
+    "zone-3/kf_0006": [
+     0.01581,
+     0.3469
+    ],
+    "zone-3/kf_0007": [
+     0.00973,
+     0.2061
+    ],
+    "zone-3/kf_0008": [
+     0.02447,
+     1.2763
+    ],
+    "zone-3/kf_0009": [
+     0.03625,
+     0.7628
+    ],
+    "zone-3/kf_0010": [
+     0.02046,
+     0.1103
+    ],
+    "zone-3/kf_0011": [
+     0.02737,
+     0.7279
+    ],
+    "zone-3/kf_0012": [
+     0.0039,
+     0.4512
+    ],
+    "zone-3/kf_0013": [
+     0.0197,
+     2.4349
+    ]
+   }
+  },
+  "status": "ok",
+  "finished": 1796067857.853754
+ },
+ "registeredPoseSet": "arkit-registered-a77ce15a315ff700",
+ "finalPoseSet": "arkit-registered-a77ce15a315ff700",
+ "registrationSignals": {
+  "markerResidualMedianM": 0.00094,
+  "markerResidualObservations": 15,
+  "seamResidualM": 0.00118,
+  "seamsMeasured": 3,
+  "definition": "refine.signals_for_poses (per-keyframe poses; the drift gate's own)"
+ }
+}

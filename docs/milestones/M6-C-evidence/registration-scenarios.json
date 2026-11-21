@@ -1,0 +1,847 @@
+{
+ "clean": {
+  "units": {
+   "zone-1/s0": {
+    "status": "reference",
+    "via": null,
+    "reason": "venue frame V (reference zone, reference segment)",
+    "errMmDeg": [
+     0.0,
+     0.0
+    ],
+    "markerOnlyErrMmDeg": [
+     0.0,
+     0.0
+    ]
+   },
+   "zone-2/s0": {
+    "status": "registered",
+    "via": "markers + ICP",
+    "reason": null,
+    "errMmDeg": [
+     2.119,
+     0.0041
+    ],
+    "markerOnlyErrMmDeg": [
+     0.0,
+     0.0
+    ],
+    "icp": {
+     "accepted": true,
+     "overlapExtentM": 6.828,
+     "reason": null,
+     "correctionM": 0.00212,
+     "conditioning": 0.02647,
+     "freeSpace": 0.00028
+    }
+   },
+   "zone-3/s0": {
+    "status": "registered",
+    "via": "markers + ICP",
+    "reason": null,
+    "errMmDeg": [
+     2.451,
+     0.0033
+    ],
+    "markerOnlyErrMmDeg": [
+     0.0,
+     0.0
+    ],
+    "icp": {
+     "accepted": true,
+     "overlapExtentM": 7.708,
+     "reason": null,
+     "correctionM": 0.00245,
+     "conditioning": 0.07331,
+     "freeSpace": 0.00042
+    }
+   }
+  },
+  "signals": {
+   "markerResidualMedianM": 0.00094,
+   "seamResidualM": 0.00118,
+   "seamsMeasured": 3
+  },
+  "gateFires": [],
+  "loops": [
+   {
+    "edge": [
+     "zone-1/s0",
+     "zone-3/s0"
+    ],
+    "translationM": 0.0,
+    "rotationDeg": 0.0
+   }
+  ],
+  "rejected": [],
+  "dropped": [],
+  "conflicts": []
+ },
+ "marker-noise-1cm": {
+  "units": {
+   "zone-1/s0": {
+    "status": "reference",
+    "via": null,
+    "reason": "venue frame V (reference zone, reference segment)",
+    "errMmDeg": [
+     0.0,
+     0.0
+    ],
+    "markerOnlyErrMmDeg": [
+     0.0,
+     0.0
+    ]
+   },
+   "zone-2/s0": {
+    "status": "registered",
+    "via": "markers + ICP",
+    "reason": null,
+    "errMmDeg": [
+     2.119,
+     0.0041
+    ],
+    "markerOnlyErrMmDeg": [
+     10.051,
+     0.0923
+    ],
+    "icp": {
+     "accepted": true,
+     "overlapExtentM": 6.822,
+     "reason": null,
+     "correctionM": 0.00975,
+     "conditioning": 0.0268,
+     "freeSpace": 0.00028
+    }
+   },
+   "zone-3/s0": {
+    "status": "registered",
+    "via": "markers + ICP",
+    "reason": null,
+    "errMmDeg": [
+     2.451,
+     0.0033
+    ],
+    "markerOnlyErrMmDeg": [
+     5.04,
+     0.2371
+    ],
+    "icp": {
+     "accepted": true,
+     "overlapExtentM": 7.705,
+     "reason": null,
+     "correctionM": 0.00686,
+     "conditioning": 0.07291,
+     "freeSpace": 0.00042
+    }
+   }
+  },
+  "signals": {
+   "markerResidualMedianM": 0.01795,
+   "seamResidualM": 0.00043,
+   "seamsMeasured": 3
+  },
+  "gateFires": [],
+  "loops": [
+   {
+    "edge": [
+     "zone-2/s0",
+     "zone-3/s0"
+    ],
+    "translationM": 0.02597,
+    "rotationDeg": 0.2415
+   }
+  ],
+  "rejected": [],
+  "dropped": [],
+  "conflicts": []
+ },
+ "segment-jump": {
+  "units": {
+   "zone-1/s0": {
+    "status": "reference",
+    "via": null,
+    "reason": "venue frame V (reference zone, reference segment)",
+    "errMmDeg": [
+     0.0,
+     0.0
+    ],
+    "markerOnlyErrMmDeg": [
+     0.0,
+     0.0
+    ]
+   },
+   "zone-2/s0": {
+    "status": "registered",
+    "via": "markers + ICP",
+    "reason": null,
+    "errMmDeg": [
+     0.878,
+     0.0026
+    ],
+    "markerOnlyErrMmDeg": [
+     0.0,
+     0.0
+    ],
+    "icp": {
+     "accepted": true,
+     "overlapExtentM": 6.596,
+     "reason": null,
+     "correctionM": 0.00088,
+     "conditioning": 0.0362,
+     "freeSpace": 0.0003
+    }
+   },
+   "zone-2/s1": {
+    "status": "registered",
+    "via": "markers + ICP",
+    "reason": null,
+    "errMmDeg": [
+     1.933,
+     0.0179
+    ],
+    "markerOnlyErrMmDeg": [
+     0.0,
+     0.0
+    ],
+    "icp": {
+     "accepted": true,
+     "overlapExtentM": 7.911,
+     "reason": null,
+     "correctionM": 0.00193,
+     "conditioning": 0.06163,
+     "freeSpace": 0.00043
+    }
+   },
+   "zone-3/s0": {
+    "status": "registered",
+    "via": "markers + ICP",
+    "reason": null,
+    "errMmDeg": [
+     1.854,
+     0.02
+    ],
+    "markerOnlyErrMmDeg": [
+     0.0,
+     0.0
+    ],
+    "icp": {
+     "accepted": true,
+     "overlapExtentM": 4.099,
+     "reason": null,
+     "correctionM": 0.00185,
+     "conditioning": 0.03955,
+     "freeSpace": 0.00042
+    }
+   }
+  },
+  "signals": {
+   "markerResidualMedianM": 0.00072,
+   "seamResidualM": 0.00073,
+   "seamsMeasured": 6
+  },
+  "gateFires": [],
+  "loops": [
+   {
+    "edge": [
+     "zone-2/s0",
+     "zone-3/s0"
+    ],
+    "translationM": 0.0,
+    "rotationDeg": 0.0
+   }
+  ],
+  "rejected": [],
+  "dropped": [],
+  "conflicts": []
+ },
+ "drift-15cm-step": {
+  "units": {
+   "zone-1/s0": {
+    "status": "reference",
+    "via": null,
+    "reason": "venue frame V (reference zone, reference segment)",
+    "errMmDeg": [
+     0.0,
+     0.0
+    ],
+    "markerOnlyErrMmDeg": [
+     0.0,
+     0.0
+    ]
+   },
+   "zone-2/s0": {
+    "status": "registered",
+    "via": "markers only",
+    "reason": null,
+    "errMmDeg": [
+     150.0,
+     0.0
+    ],
+    "markerOnlyErrMmDeg": [
+     150.0,
+     0.0
+    ],
+    "icp": {
+     "accepted": false,
+     "overlapExtentM": 7.292,
+     "reason": "worse: the seam residual would grow 0.0016 -> 0.0048 m",
+     "correctionM": 0.01282,
+     "conditioning": 0.04944,
+     "freeSpace": 0.00394
+    }
+   },
+   "zone-3/s0": {
+    "status": "registered",
+    "via": "markers + ICP",
+    "reason": null,
+    "errMmDeg": [
+     1.537,
+     0.0088
+    ],
+    "markerOnlyErrMmDeg": [
+     0.0,
+     0.0
+    ],
+    "icp": {
+     "accepted": true,
+     "overlapExtentM": 4.099,
+     "reason": null,
+     "correctionM": 0.00154,
+     "conditioning": 0.04184,
+     "freeSpace": 0.00404
+    }
+   }
+  },
+  "signals": {
+   "markerResidualMedianM": 0.00208,
+   "seamResidualM": 0.14266,
+   "seamsMeasured": 3
+  },
+  "gateFires": [
+   "seamResidualM"
+  ],
+  "loops": [],
+  "rejected": [
+   [
+    "zone-1/s0",
+    "zone-2/s0",
+    [
+     "scale: Sim(3) diagnostic scale 0.9806 is outside 1 +- 0.01 (rejected; scale is never corrected)",
+     "residual: markers disagree by up to 0.075 m after the fit (> 0.05 m): inconsistent marker observations"
+    ]
+   ]
+  ],
+  "dropped": [],
+  "conflicts": []
+ },
+ "drift-15cm-linear": {
+  "units": {
+   "zone-1/s0": {
+    "status": "reference",
+    "via": null,
+    "reason": "venue frame V (reference zone, reference segment)",
+    "errMmDeg": [
+     0.0,
+     0.0
+    ],
+    "markerOnlyErrMmDeg": [
+     0.0,
+     0.0
+    ]
+   },
+   "zone-2/s0": {
+    "status": "registered",
+    "via": "markers + ICP",
+    "reason": null,
+    "errMmDeg": [
+     22.447,
+     0.3829
+    ],
+    "markerOnlyErrMmDeg": [
+     33.288,
+     0.1069
+    ],
+    "icp": {
+     "accepted": true,
+     "overlapExtentM": 6.73,
+     "reason": null,
+     "correctionM": 0.03284,
+     "conditioning": 0.02917,
+     "freeSpace": 0.00931
+    }
+   },
+   "zone-3/s0": {
+    "status": "registered",
+    "via": "markers + ICP",
+    "reason": null,
+    "errMmDeg": [
+     12.376,
+     0.9347
+    ],
+    "markerOnlyErrMmDeg": [
+     23.897,
+     0.3182
+    ],
+    "icp": {
+     "accepted": true,
+     "overlapExtentM": 7.708,
+     "reason": null,
+     "correctionM": 0.02655,
+     "conditioning": 0.07562,
+     "freeSpace": 0.00977
+    }
+   }
+  },
+  "signals": {
+   "markerResidualMedianM": 0.03495,
+   "seamResidualM": 0.04855,
+   "seamsMeasured": 3
+  },
+  "gateFires": [],
+  "loops": [
+   {
+    "edge": [
+     "zone-2/s0",
+     "zone-3/s0"
+    ],
+    "translationM": 0.04733,
+    "rotationDeg": 0.4468
+   }
+  ],
+  "rejected": [],
+  "dropped": [],
+  "conflicts": []
+ },
+ "zone3-no-markers": {
+  "units": {
+   "zone-1/s0": {
+    "status": "reference",
+    "via": null,
+    "reason": "venue frame V (reference zone, reference segment)",
+    "errMmDeg": [
+     0.0,
+     0.0
+    ],
+    "markerOnlyErrMmDeg": [
+     0.0,
+     0.0
+    ]
+   },
+   "zone-2/s0": {
+    "status": "registered",
+    "via": "markers + ICP",
+    "reason": null,
+    "errMmDeg": [
+     2.119,
+     0.0041
+    ],
+    "markerOnlyErrMmDeg": [
+     0.0,
+     0.0
+    ],
+    "icp": {
+     "accepted": true,
+     "overlapExtentM": 6.828,
+     "reason": null,
+     "correctionM": 0.00212,
+     "conditioning": 0.02647,
+     "freeSpace": 0.00019
+    }
+   },
+   "zone-3/s0": {
+    "status": "unresolved",
+    "via": null,
+    "reason": "no marker observation in this unit: it cannot be registered"
+   }
+  },
+  "signals": {
+   "markerResidualMedianM": 0.00187,
+   "seamResidualM": 0.00029,
+   "seamsMeasured": 1
+  },
+  "gateFires": [],
+  "loops": [],
+  "rejected": [],
+  "dropped": [],
+  "conflicts": []
+ },
+ "zone3-disconnected": {
+  "units": {
+   "zone-1/s0": {
+    "status": "reference",
+    "via": null,
+    "reason": "venue frame V (reference zone, reference segment)",
+    "errMmDeg": [
+     0.0,
+     0.0
+    ],
+    "markerOnlyErrMmDeg": [
+     0.0,
+     0.0
+    ]
+   },
+   "zone-2/s0": {
+    "status": "registered",
+    "via": "markers + ICP",
+    "reason": null,
+    "errMmDeg": [
+     2.119,
+     0.0041
+    ],
+    "markerOnlyErrMmDeg": [
+     0.0,
+     0.0
+    ],
+    "icp": {
+     "accepted": true,
+     "overlapExtentM": 6.828,
+     "reason": null,
+     "correctionM": 0.00212,
+     "conditioning": 0.02647,
+     "freeSpace": 0.00019
+    }
+   },
+   "zone-3/s0": {
+    "status": "unresolved",
+    "via": null,
+    "reason": "shares no marker with any other unit: disconnected from the venue frame"
+   }
+  },
+  "signals": {
+   "markerResidualMedianM": 0.00187,
+   "seamResidualM": 0.00029,
+   "seamsMeasured": 1
+  },
+  "gateFires": [],
+  "loops": [],
+  "rejected": [],
+  "dropped": [],
+  "conflicts": []
+ },
+ "wrong-id": {
+  "units": {
+   "zone-1/s0": {
+    "status": "reference",
+    "via": null,
+    "reason": "venue frame V (reference zone, reference segment)",
+    "errMmDeg": [
+     0.0,
+     0.0
+    ],
+    "markerOnlyErrMmDeg": [
+     0.0,
+     0.0
+    ]
+   },
+   "zone-2/s0": {
+    "status": "registered",
+    "via": "markers + ICP",
+    "reason": null,
+    "errMmDeg": [
+     2.119,
+     0.0041
+    ],
+    "markerOnlyErrMmDeg": [
+     0.0,
+     0.0
+    ],
+    "icp": {
+     "accepted": true,
+     "overlapExtentM": 6.828,
+     "reason": null,
+     "correctionM": 0.00212,
+     "conditioning": 0.02647,
+     "freeSpace": 0.00028
+    }
+   },
+   "zone-3/s0": {
+    "status": "registered",
+    "via": "markers + ICP",
+    "reason": null,
+    "errMmDeg": [
+     2.451,
+     0.0033
+    ],
+    "markerOnlyErrMmDeg": [
+     0.0,
+     0.0
+    ],
+    "icp": {
+     "accepted": true,
+     "overlapExtentM": 7.708,
+     "reason": null,
+     "correctionM": 0.00245,
+     "conditioning": 0.07331,
+     "freeSpace": 0.00042
+    }
+   }
+  },
+  "signals": {
+   "markerResidualMedianM": 0.00141,
+   "seamResidualM": 0.00118,
+   "seamsMeasured": 3
+  },
+  "gateFires": [],
+  "loops": [],
+  "rejected": [
+   [
+    "zone-1/s0",
+    "zone-3/s0",
+    [
+     "scale: Sim(3) diagnostic scale 1.5236 is outside 1 +- 0.01 (rejected; scale is never corrected)",
+     "residual: markers disagree by up to 1.427 m after the fit (> 0.05 m): inconsistent marker observations"
+    ]
+   ]
+  ],
+  "dropped": [],
+  "conflicts": [
+   "namma-marker-A in zone-3/s0 lies 7.50 m from the other units' observations of it (moved marker or wrong id): removed from registration"
+  ]
+ },
+ "swapped-ids-2-markers": {
+  "units": {
+   "zone-1/s0": {
+    "status": "reference",
+    "via": null,
+    "reason": "venue frame V (reference zone, reference segment)",
+    "errMmDeg": [
+     0.0,
+     0.0
+    ],
+    "markerOnlyErrMmDeg": [
+     0.0,
+     0.0
+    ]
+   },
+   "zone-2/s0": {
+    "status": "unresolved",
+    "via": null,
+    "reason": "LiDAR geometry contradicts the marker registration: 8.1 % of its points (1615 of 19868) lie in space other units observed as empty (limit 5 %): a wrong or swapped marker id, or a moved marker",
+    "icp": {
+     "accepted": false,
+     "overlapExtentM": 7.778,
+     "reason": "ambiguous geometry: the overlap does not constrain x (conditioning 0.00191 < 0.02)",
+     "correctionM": null,
+     "conditioning": 0.00191,
+     "freeSpace": 0.08129
+    }
+   }
+  },
+  "signals": {
+   "markerResidualMedianM": null,
+   "seamResidualM": null,
+   "seamsMeasured": 0
+  },
+  "gateFires": [],
+  "loops": [],
+  "rejected": [],
+  "dropped": [],
+  "conflicts": []
+ },
+ "scale-1.03": {
+  "units": {
+   "zone-1/s0": {
+    "status": "reference",
+    "via": null,
+    "reason": "venue frame V (reference zone, reference segment)",
+    "errMmDeg": [
+     0.0,
+     0.0
+    ],
+    "markerOnlyErrMmDeg": [
+     0.0,
+     0.0
+    ]
+   },
+   "zone-2/s0": {
+    "status": "registered",
+    "via": "markers + ICP",
+    "reason": null,
+    "errMmDeg": [
+     2.119,
+     0.0041
+    ],
+    "markerOnlyErrMmDeg": [
+     0.0,
+     0.0
+    ],
+    "icp": {
+     "accepted": true,
+     "overlapExtentM": 6.828,
+     "reason": null,
+     "correctionM": 0.00212,
+     "conditioning": 0.02647,
+     "freeSpace": 0.01921
+    }
+   },
+   "zone-3/s0": {
+    "status": "registered",
+    "via": "markers + ICP",
+    "reason": null,
+    "errMmDeg": [
+     12.058,
+     0.0044
+    ],
+    "markerOnlyErrMmDeg": [
+     48.553,
+     0.0
+    ],
+    "icp": {
+     "accepted": true,
+     "overlapExtentM": 7.427,
+     "reason": null,
+     "correctionM": 0.04824,
+     "conditioning": 0.05015,
+     "freeSpace": 0.02678
+    }
+   }
+  },
+  "signals": {
+   "markerResidualMedianM": 0.03216,
+   "seamResidualM": 0.05432,
+   "seamsMeasured": 3
+  },
+  "gateFires": [
+   "seamResidualM"
+  ],
+  "loops": [],
+  "rejected": [
+   [
+    "zone-2/s0",
+    "zone-3/s0",
+    [
+     "scale: Sim(3) diagnostic scale 0.9708 is outside 1 +- 0.01 (rejected; scale is never corrected)",
+     "residual: markers disagree by up to 0.108 m after the fit (> 0.05 m): inconsistent marker observations"
+    ]
+   ]
+  ],
+  "dropped": [],
+  "conflicts": []
+ },
+ "small-overlap": {
+  "units": {
+   "zone-1/s0": {
+    "status": "reference",
+    "via": null,
+    "reason": "venue frame V (reference zone, reference segment)",
+    "errMmDeg": [
+     0.0,
+     0.0
+    ],
+    "markerOnlyErrMmDeg": [
+     0.0,
+     0.0
+    ]
+   },
+   "zone-2/s0": {
+    "status": "registered",
+    "via": "markers only",
+    "reason": null,
+    "errMmDeg": [
+     0.0,
+     0.0
+    ],
+    "markerOnlyErrMmDeg": [
+     0.0,
+     0.0
+    ],
+    "icp": {
+     "accepted": false,
+     "overlapExtentM": 0.0,
+     "reason": "insufficient overlap: measured 0.00 m along the seam with 0 overlapping points (need >= 3.0 m, >= 300 points); ambiguous geometry: the overlap does not constrain None (conditioning 0.0 < 0.02)",
+     "correctionM": null,
+     "conditioning": 0.0,
+     "freeSpace": null
+    }
+   }
+  },
+  "signals": {
+   "markerResidualMedianM": 0.0,
+   "seamResidualM": null,
+   "seamsMeasured": 0
+  },
+  "gateFires": [],
+  "loops": [],
+  "rejected": [],
+  "dropped": [],
+  "conflicts": []
+ },
+ "featureless": {
+  "units": {
+   "zone-1/s0": {
+    "status": "reference",
+    "via": null,
+    "reason": "venue frame V (reference zone, reference segment)",
+    "errMmDeg": [
+     0.0,
+     0.0
+    ],
+    "markerOnlyErrMmDeg": [
+     0.0,
+     0.0
+    ]
+   },
+   "zone-2/s0": {
+    "status": "registered",
+    "via": "markers only",
+    "reason": null,
+    "errMmDeg": [
+     0.0,
+     0.0
+    ],
+    "markerOnlyErrMmDeg": [
+     0.0,
+     0.0
+    ],
+    "icp": {
+     "accepted": false,
+     "overlapExtentM": 7.199,
+     "reason": "ambiguous geometry: the overlap does not constrain x (conditioning 0.00043 < 0.02)",
+     "correctionM": null,
+     "conditioning": 0.00043,
+     "freeSpace": 0.0
+    }
+   },
+   "zone-3/s0": {
+    "status": "registered",
+    "via": "markers + ICP",
+    "reason": null,
+    "errMmDeg": [
+     1.068,
+     0.0013
+    ],
+    "markerOnlyErrMmDeg": [
+     0.0,
+     0.0
+    ],
+    "icp": {
+     "accepted": true,
+     "overlapExtentM": 7.72,
+     "reason": null,
+     "correctionM": 0.00107,
+     "conditioning": 0.03232,
+     "freeSpace": 0.0
+    }
+   }
+  },
+  "signals": {
+   "markerResidualMedianM": 0.00069,
+   "seamResidualM": 6e-05,
+   "seamsMeasured": 3
+  },
+  "gateFires": [],
+  "loops": [
+   {
+    "edge": [
+     "zone-1/s0",
+     "zone-3/s0"
+    ],
+    "translationM": 0.0,
+    "rotationDeg": 0.0
+   }
+  ],
+  "rejected": [],
+  "dropped": [],
+  "conflicts": []
+ }
+}
