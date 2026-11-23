@@ -1,0 +1,26 @@
+{
+  "name": "namma-space-viewer",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "test": "vitest run",
+    "typecheck": "tsc -p jsconfig.json",
+    "edit": "vite --mode edit"
+  },
+  "dependencies": {
+    "@sparkjsdev/spark": "2.3.1",
+    "fuse.js": "7.5.0",
+    "three": "0.180.0"
+  },
+  "devDependencies": {
+    "@types/node": "24.19.2",
+    "@types/three": "0.180.0",
+    "typescript": "5.9.3",
+    "vite": "7.3.7",
+    "vitest": "4.0.18"
+  }
+}

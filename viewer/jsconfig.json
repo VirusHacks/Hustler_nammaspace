@@ -1,0 +1,45 @@
+{
+  "compilerOptions": {
+    "checkJs": true,
+    "allowJs": true,
+    "noEmit": true,
+    "strict": true,
+    "target": "ES2022",
+    "module": "ESNext",
+    "moduleResolution": "Bundler",
+    "lib": [
+      "ES2023",
+      "DOM"
+    ],
+    "skipLibCheck": true
+  },
+  "include": [
+    "src/core/contracts.js",
+    "src/core/scene-config.js",
+    "src/core/scene-index.js",
+    "src/ui/ar-handoff.js",
+    "src/ui/build-info.js",
+    "build/scene-packages.js",
+    "src/core/navigation.js",
+    "src/core/scene-data.js",
+    "src/core/spatial.js",
+    "src/nav/clearance.js",
+    "src/nav/astar.js",
+    "src/nav/height.js",
+    "src/nav/smooth.js",
+    "src/nav/route.js",
+    "src/nav/pois.js",
+    "src/nav/search.js",
+    "src/controls/autowalk.js",
+    "src/controls/fly-to.js",
+    "src/rendering/route-view.js",
+    "src/rendering/room-view.js",
+    "src/ui/poi-labels.js",
+    "src/ui/info-card.js",
+    "src/ui/search-bar.js",
+    "src/ui/nav-hud.js",
+    "src/editor/editor-state.js",
+    "src/editor/editor-ui.js",
+    "src/editor/save-server.js"
+  ]
+}
