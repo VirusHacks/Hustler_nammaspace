@@ -1,0 +1,58 @@
+{
+ "version": 1,
+ "venue": "tiny-room",
+ "sceneVersion": 1,
+ "contentHash": "97764c52266a23778860b8fbc2cb70aa7ccdab52da1d1cb69ef271987da45b0c",
+ "files": [
+  {
+   "path": "pois.json",
+   "bytes": 312,
+   "sha256": "57043017cc930cbd169c4ec703c821011c0a21b729d830d69e48c10f308a2792"
+  },
+  {
+   "path": "pois.manual.json",
+   "bytes": 207,
+   "sha256": "48fdcefb681cabc666c5af8b4345a5517d5cca4aa5b34f9e8f89ca798152dc28"
+  },
+  {
+   "path": "scene.json",
+   "bytes": 334,
+   "sha256": "a44a069b62055b8c6014942e65bcf3e5041f3c462a65dde18e8eae9b1041a41c"
+  },
+  {
+   "path": "splat-mobile.spz",
+   "bytes": 35,
+   "sha256": "fadede98b9dd4cdfa574c4c45abcd64120aac9ba5b300ebe0e739c46425b1499"
+  },
+  {
+   "path": "splat.spz",
+   "bytes": 59,
+   "sha256": "65053cb861efe4981414f87f6511034d99188f66c03b79a645601c9b973ad321"
+  },
+  {
+   "path": "views/note.txt",
+   "bytes": 47,
+   "sha256": "2ecb8b101bf04ae786dbff3fbc7480df3d3cf276d6a9f58b58fcacb9f6b60084"
+  }
+ ],
+ "totalBytes": 994,
+ "budgets": {
+  "maxFileBytes": 100000000,
+  "maxMobileSplatBytes": 15000000,
+  "largestFile": "scene.json",
+  "splatBytes": 59,
+  "mobileSplatBytes": 35
+ },
+ "lineage": {
+  "id": "tiny-room/L1",
+  "parent": null,
+  "gridPinned": false
+ },
+ "provenance": {
+  "input": {
+   "type": "synthetic-test-fixture",
+   "synthetic": true
+  },
+  "note": "shared/fixtures/packages: SYNTHETIC test package for the app's ZIP import and verification tests"
+ }
+}

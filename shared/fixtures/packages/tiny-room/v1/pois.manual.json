@@ -1,0 +1,19 @@
+{
+ "version": 1,
+ "pois": [
+  {
+   "id": "old-sign",
+   "deleted": true
+  },
+  {
+   "id": "exit-door",
+   "label": "Exit door",
+   "position": [
+    2.0,
+    1.0,
+    0.5
+   ],
+   "source": "manual"
+  }
+ ]
+}

@@ -1,0 +1,1 @@
+nested file: checks sub-folders in the archive

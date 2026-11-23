@@ -1,0 +1,35 @@
+{
+ "version": 1,
+ "units": "meters",
+ "name": "tiny-room",
+ "splat": {
+  "url": "splat.spz",
+  "mobileUrl": "splat-mobile.spz",
+  "matrix": [
+   1,
+   0,
+   0,
+   0,
+   0,
+   1,
+   0,
+   0,
+   0,
+   0,
+   1,
+   0,
+   0,
+   0,
+   0,
+   1
+  ]
+ },
+ "spawn": {
+  "x": 0.0,
+  "z": 0.0,
+  "yaw": 0.0
+ },
+ "pois": {
+  "url": "pois.json"
+ }
+}

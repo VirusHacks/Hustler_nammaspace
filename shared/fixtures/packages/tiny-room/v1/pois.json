@@ -1,0 +1,26 @@
+{
+ "version": 1,
+ "pois": [
+  {
+   "id": "front-desk",
+   "label": "Front desk",
+   "position": [
+    1.0,
+    1.0,
+    -2.0
+   ],
+   "category": "desk",
+   "source": "capture"
+  },
+  {
+   "id": "old-sign",
+   "label": "Old sign",
+   "position": [
+    0.0,
+    1.5,
+    -1.0
+   ],
+   "source": "capture"
+  }
+ ]
+}
