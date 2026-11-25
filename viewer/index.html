@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover" />
+    <title>Namma Space</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="./src/styles/style.css" />
+    <link rel="stylesheet" href="./src/styles/navigation.css" />
+  </head>
+  <body>
+    <div id="app"></div>
+
+    <div id="loading" class="overlay">
+      <div class="card">
+        <h1>Namma Space</h1>
+        <p>Loading 3D space… <span id="loading-pct">0%</span></p>
+        <div class="bar"><div id="loading-bar"></div></div>
+        <p id="loading-detail" class="loading-detail"></p>
+        <p id="loading-bytes" class="loading-detail"></p>
+      </div>
+    </div>
+
+    <div id="help" class="overlay hidden">
+      <div class="card">
+        <h1>Namma Space</h1>
+        <p class="lead desktop-only">Drag to look · click the floor to walk there</p>
+        <p class="lead touch-only">Drag to look · use the joystick · tap the floor to walk</p>
+        <table class="touch-only">
+          <tr><td>Drag</td><td>Look around</td></tr>
+          <tr><td>Bottom-left thumb</td><td>Joystick: walk, push further to go faster</td></tr>
+          <tr><td>Tap floor</td><td>Walk there</td></tr>
+          <tr><td>Toolbar ▶</td><td>Guided tour</td></tr>
+          <tr><td>Search box</td><td>Find a place, then “Go here” for a walking route</td></tr>
+        </table>
+        <table class="desktop-only">
+          <tr><td>Drag</td><td>Look around</td></tr>
+          <tr><td>Click floor</td><td>Walk there</td></tr>
+          <tr><td>Scroll / swipe</td><td>Step forward or back</td></tr>
+          <tr><td><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> / arrows</td><td>Walk (<kbd>Shift</kbd> faster)</td></tr>
+          <tr><td><kbd>T</kbd></td><td>Guided tour</td></tr>
+          <tr><td><kbd>O</kbd> · <kbd>P</kbd> · <kbd>M</kbd></td><td>Outline · floor plan · minimap</td></tr>
+          <tr><td><kbd>V</kbd></td><td>Compare the twin with real photos (<kbd>←</kbd> <kbd>→</kbd> next, <kbd>Esc</kbd> done)</td></tr>
+          <tr><td><kbd>G</kbd></td><td>Game mode (mouse capture, <kbd>Esc</kbd> to leave)</td></tr>
+          <tr><td><kbd>F</kbd></td><td>Fly (<kbd>Space</kbd> up, <kbd>C</kbd> down)</td></tr>
+          <tr><td><kbd>R</kbd> · <kbd>B</kbd> · <kbd>H</kbd></td><td>Back to start · head bob · help</td></tr>
+          <tr><td><kbd>/</kbd></td><td>Search places and rooms (<kbd>↑</kbd> <kbd>↓</kbd> <kbd>Enter</kbd>)</td></tr>
+          <tr><td><kbd>L</kbd> · <kbd>N</kbd></td><td>Place labels · room outlines (click a room)</td></tr>
+          <tr><td><kbd>Esc</kbd></td><td>Close a card or end the route</td></tr>
+        </table>
+      </div>
+    </div>
+
+    <div id="error" class="overlay hidden">
+      <div class="card">
+        <h1>Could not load</h1>
+        <p id="error-msg"></p>
+        <p id="error-hint" class="hidden"></p>
+        <p id="error-links-title" class="hidden">Available scenes:</p>
+        <ul id="error-links"></ul>
+        <button type="button" id="error-retry" class="hidden">Try again</button>
+      </div>
+    </div>
+    <div id="toolbar" role="toolbar" aria-label="Viewer tools"></div>
+    <div id="compare" class="hidden" role="dialog" aria-label="Photo versus 3D twin">
+      <img id="compare-photo" alt="Real capture photo" />
+      <div id="compare-divider"></div>
+      <div class="compare-bar">
+        <button type="button" class="prev" aria-label="Previous view">‹</button>
+        <span id="compare-caption"></span>
+        <button type="button" class="next" aria-label="Next view">›</button>
+        <button type="button" class="done">Done</button>
+      </div>
+    </div>
+    <div id="plan" class="hidden" role="dialog" aria-label="Floor plan">
+      <div class="sheet">
+        <div id="plan-svg"></div>
+        <p class="plan-hint">Click the floor to go there · <kbd>P</kbd> or <kbd>Esc</kbd> to close</p>
+        <button type="button" class="close" aria-label="Close floor plan">×</button>
+      </div>
+    </div>
+    <div id="poi-labels" aria-label="Places"></div>
+    <div id="search" role="search">
+      <svg class="search-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>
+      <input id="search-input" type="search" placeholder="Search places" autocomplete="off" spellcheck="false"
+        role="combobox" aria-label="Search places and rooms" aria-autocomplete="list" aria-controls="search-results" aria-expanded="false" />
+      <ul id="search-results" class="hidden" role="listbox" aria-label="Search results"></ul>
+    </div>
+    <div id="info-card" class="hidden" role="dialog" aria-modal="false"></div>
+    <div id="nav-hud" class="hidden" aria-live="polite"></div>
+    <div id="fade" aria-hidden="true"></div>
+    <div id="editor" class="hidden"></div>
+    <div id="toast" class="hidden" role="status" aria-live="polite"></div>
+    <div id="info" class="hidden" role="status" aria-live="polite"></div>
+    <div id="reticle" class="hidden"></div>
+    <canvas id="minimap" width="200" height="200"></canvas>
+    <div id="joystick-hint"></div>
+    <div id="joystick" class="hidden"><div id="joystick-thumb"></div></div>
+    <div id="debug" class="hidden"></div>
+    <div id="build-info" class="hidden" aria-label="Scene version"></div>
+
+    <script type="module" src="./src/core/main.js"></script>
+  </body>
+</html>

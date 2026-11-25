@@ -1,0 +1,102 @@
+:root {
+  --bg: #0e0f12;
+  --card: rgba(18, 20, 26, 0.88);
+  --text: #eef0f4;
+  --muted: #9aa1ad;
+  --accent: #4f9cf9;
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; overflow: hidden; background: var(--bg); color: var(--text);
+  font: 15px/1.45 system-ui, -apple-system, "Segoe UI", sans-serif; overscroll-behavior: none;
+  -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; -webkit-tap-highlight-color: transparent; }
+#app, #app canvas { position: fixed; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; }
+
+.overlay { position: fixed; inset: 0; display: grid; place-items: center; z-index: 10; padding: 16px; }
+.overlay.hidden, .hidden { display: none !important; }
+.card { background: var(--card); border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 14px;
+  padding: 24px 28px; max-width: 420px; width: 100%; backdrop-filter: blur(6px); }
+.card h1 { margin: 0 0 8px; font-size: 20px; }
+.card .lead { color: var(--accent); margin: 0 0 14px; }
+.card p { margin: 0 0 12px; color: var(--muted); }
+.card table { width: 100%; border-collapse: collapse; }
+.card td { padding: 5px 0; color: var(--muted); }
+.card td:first-child { color: var(--text); white-space: nowrap; padding-right: 16px; }
+#error-links { margin: 0; padding-left: 20px; }
+#error-links a { color: var(--accent); }
+kbd { display: inline-block; min-width: 22px; padding: 1px 6px; margin-right: 3px; border-radius: 5px;
+  border: 1px solid rgba(255, 255, 255, 0.25); font: 12px/18px ui-monospace, monospace; text-align: center; }
+.bar { height: 6px; border-radius: 3px; background: rgba(255, 255, 255, 0.1); overflow: hidden; }
+#loading { transition: opacity 0.35s; }
+#loading.fade { opacity: 0; }
+#loading-bar { height: 100%; width: 0; background: var(--accent); transition: width 0.15s; }
+#help { cursor: pointer; }
+
+#minimap { position: fixed; right: calc(16px + env(safe-area-inset-right)); bottom: calc(16px + env(safe-area-inset-bottom)); width: 200px; height: 200px; z-index: 5;
+  border-radius: 10px; opacity: 0.85; background: rgba(0, 0, 0, 0.5); pointer-events: none; }
+#debug { position: fixed; left: 12px; top: 12px; z-index: 5; padding: 6px 10px; border-radius: 6px;
+  background: rgba(0, 0, 0, 0.6); font: 12px/1.4 ui-monospace, monospace; pointer-events: none; }
+
+/* Touch joystick: appears under the thumb; a dashed hint marks its zone on touch screens. */
+#joystick { position: fixed; z-index: 6; width: 120px; height: 120px; margin: -60px 0 0 -60px; border-radius: 50%;
+  border: 2px solid rgba(255, 255, 255, 0.35); background: rgba(0, 0, 0, 0.25); pointer-events: none; }
+#joystick-thumb { position: absolute; left: 50%; top: 50%; width: 52px; height: 52px; border-radius: 50%;
+  background: rgba(79, 156, 249, 0.85); transform: translate(-50%, -50%); }
+#joystick-hint { display: none; }
+@media (pointer: coarse) {
+  #joystick-hint { display: block; position: fixed; z-index: 4; pointer-events: none; width: 96px; height: 96px;
+    left: calc(28px + env(safe-area-inset-left)); bottom: calc(28px + env(safe-area-inset-bottom));
+    border-radius: 50%; border: 2px dashed rgba(255, 255, 255, 0.3); }
+  #minimap { width: 140px; height: 140px; }
+}
+
+/* Help card: touch or keyboard instructions. */
+body.touch .desktop-only, body:not(.touch) .touch-only { display: none; }
+
+/* Toolbar (top-right), toast and object info (bottom-centre), game-mode reticle. */
+#toolbar { position: fixed; z-index: 7; top: calc(12px + env(safe-area-inset-top)); right: calc(12px + env(safe-area-inset-right));
+  display: flex; gap: 6px; padding: 6px; border-radius: 12px; background: var(--card); border: 1px solid rgba(255, 255, 255, 0.08); }
+.tool { width: 38px; height: 38px; display: grid; place-items: center; padding: 0; border: 0; border-radius: 8px;
+  background: transparent; color: var(--text); cursor: pointer; }
+.tool:hover { background: rgba(255, 255, 255, 0.08); }
+.tool:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+.tool.active { background: var(--accent); color: #fff; }
+.tool svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+#toast, #info { position: fixed; z-index: 8; left: 50%; transform: translateX(-50%); max-width: calc(100% - 32px);
+  padding: 10px 16px; border-radius: 10px; background: var(--card); border: 1px solid rgba(255, 255, 255, 0.08);
+  font-size: 14px; text-align: center; pointer-events: none; }
+#toast { top: calc(64px + env(safe-area-inset-top)); }
+#info { bottom: calc(24px + env(safe-area-inset-bottom)); color: var(--accent); }
+#reticle { position: fixed; z-index: 5; left: 50%; top: 50%; width: 6px; height: 6px; margin: -3px 0 0 -3px;
+  border-radius: 50%; background: rgba(255, 255, 255, 0.85); box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.5); pointer-events: none; }
+@media (max-width: 480px) {
+  #toolbar { gap: 2px; padding: 4px; }
+  .tool { width: 34px; height: 34px; }
+  #debug { top: calc(64px + env(safe-area-inset-top)); }
+}
+
+/* Floor plan overlay: the measured plan.svg with a live marker. */
+#plan { position: fixed; inset: 0; z-index: 9; display: grid; place-items: center; padding: 16px;
+  background: rgba(14, 15, 18, 0.86); }
+#plan .sheet { position: relative; width: min(96vw, 1100px); height: min(86vh, 800px); padding: 12px 12px 36px;
+  border-radius: 12px; background: #fff; color: #2b2f36; }
+#plan-svg, #plan-svg svg { width: 100%; height: 100%; display: block; }
+#plan-svg svg { cursor: crosshair; }
+#plan .plan-hint { position: absolute; left: 0; right: 0; bottom: 8px; margin: 0; text-align: center; font-size: 13px; color: #5b6270; }
+#plan .plan-hint kbd { border-color: rgba(0, 0, 0, 0.25); }
+#plan .close { position: absolute; top: 6px; right: 8px; width: 32px; height: 32px; border: 0; border-radius: 8px;
+  background: rgba(0, 0, 0, 0.06); font-size: 20px; cursor: pointer; color: #2b2f36; }
+.you circle { fill: #e5484d; stroke: #fff; stroke-width: 0.05; }
+.you line { stroke: #e5484d; stroke-width: 0.07; stroke-linecap: round; }
+
+/* Photo-vs-twin: real photo on the left of the divider, our render on the right. Drag anywhere to move it. */
+#compare { position: fixed; inset: 0; z-index: 8; cursor: ew-resize; touch-action: none; }
+#compare-photo { position: absolute; pointer-events: none; }
+#compare-divider { position: absolute; top: 0; bottom: 0; width: 2px; margin-left: -1px; background: #fff;
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.35); pointer-events: none; }
+.compare-bar { position: absolute; left: 50%; bottom: calc(20px + env(safe-area-inset-bottom)); transform: translateX(-50%);
+  display: flex; align-items: center; gap: 8px; padding: 6px 10px; border-radius: 10px; background: var(--card);
+  border: 1px solid rgba(255, 255, 255, 0.08); white-space: nowrap; cursor: default; font-size: 14px; }
+.compare-bar button { height: 32px; min-width: 32px; padding: 0 10px; border: 0; border-radius: 8px; cursor: pointer;
+  background: rgba(255, 255, 255, 0.1); color: var(--text); font-size: 16px; }
+.compare-bar .done { background: var(--accent); font-size: 14px; }

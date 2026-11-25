@@ -1,0 +1,146 @@
+/* M1 navigation UI: search, place labels, place card, navigation HUD, editor. Reuses the tokens in style.css. */
+:root {
+  --line: rgba(255, 255, 255, 0.1);
+  --room: #ffc857;
+  --radius: 12px;
+  --shadow: 0 6px 24px rgba(0, 0, 0, 0.35);
+}
+
+/* Search (top-left, compact; expands while focused) */
+#search { position: fixed; z-index: 7; top: calc(12px + env(safe-area-inset-top)); left: calc(12px + env(safe-area-inset-left));
+  width: min(300px, calc(100vw - 24px - env(safe-area-inset-left) - env(safe-area-inset-right))); }
+#search-input { width: 100%; box-sizing: border-box; height: 42px; padding: 0 12px 0 38px; border-radius: var(--radius);
+  border: 1px solid var(--line); background: var(--card); color: var(--text); font: inherit; font-size: 15px;
+  box-shadow: var(--shadow); -webkit-appearance: none; appearance: none; }
+#search-input::placeholder { color: var(--muted); }
+#search-input:focus { outline: 2px solid var(--accent); outline-offset: 0; }
+#search-input::-webkit-search-cancel-button { filter: invert(1); opacity: 0.6; }
+.search-icon { position: absolute; left: 12px; top: 12px; width: 18px; height: 18px; fill: none; stroke: var(--muted); stroke-width: 2; stroke-linecap: round; pointer-events: none; }
+#search-results { list-style: none; margin: 6px 0 0; padding: 6px; border-radius: var(--radius); background: var(--card);
+  border: 1px solid var(--line); box-shadow: var(--shadow); max-height: min(50vh, 360px); overflow-y: auto; }
+#search-results li { display: flex; align-items: center; gap: 10px; padding: 8px 10px; border-radius: 8px; cursor: pointer; min-height: 32px; }
+#search-results li.active, #search-results li:hover { background: rgba(79, 156, 249, 0.22); }
+#search-results li.empty { color: var(--muted); cursor: default; background: none; }
+#search-results .text { display: flex; flex-direction: column; min-width: 0; }
+#search-results .label { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+#search-results .sub { color: var(--muted); font-size: 12px; }
+#search-results .kind { flex: none; width: 8px; height: 8px; border-radius: 50%; background: var(--accent); }
+#search-results .kind.room { background: var(--room); border-radius: 2px; }
+
+/* Spatial labels */
+#poi-labels { position: fixed; inset: 0; z-index: 4; pointer-events: none; overflow: hidden; }
+.poi-label { position: absolute; left: 0; top: 0; pointer-events: auto; display: none; padding: 4px 9px; border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.16); background: rgba(14, 15, 18, 0.72); color: var(--text); font: inherit;
+  font-size: 12.5px; line-height: 16px; white-space: nowrap; cursor: pointer; transition: opacity 0.15s; backdrop-filter: blur(4px); }
+.poi-label::after { content: ""; position: absolute; left: 50%; bottom: -5px; width: 2px; height: 5px; margin-left: -1px; background: rgba(255, 255, 255, 0.5); }
+.poi-label.room { background: rgba(40, 32, 10, 0.72); border-color: rgba(255, 200, 87, 0.5); color: var(--room); font-weight: 600; letter-spacing: 0.02em; }
+.poi-label.room::after { display: none; }
+.poi-label:hover, .poi-label:focus-visible { border-color: var(--accent); outline: none; }
+.poi-label.selected { background: var(--accent); border-color: var(--accent); color: #fff; }
+
+/* Place card: side card on desktop, bottom sheet on phones */
+#info-card { position: fixed; z-index: 8; left: calc(12px + env(safe-area-inset-left)); top: calc(64px + env(safe-area-inset-top));
+  width: min(300px, calc(100vw - 24px)); padding: 14px 16px; border-radius: var(--radius); background: var(--card);
+  border: 1px solid var(--line); box-shadow: var(--shadow); }
+#info-card .card-head { display: flex; justify-content: space-between; gap: 8px; align-items: flex-start; }
+#info-card h2 { margin: 0; font-size: 17px; font-weight: 600; }
+#info-card .sub { margin: 2px 0 0; color: var(--muted); font-size: 13px; }
+#info-card .aliases, #info-card .note { margin: 8px 0 0; color: var(--muted); font-size: 12.5px; }
+.card-actions { margin-top: 12px; display: flex; gap: 8px; }
+.icon-btn { flex: none; width: 30px; height: 30px; border: 0; border-radius: 8px; background: transparent; color: var(--muted); font-size: 20px; line-height: 1; cursor: pointer; }
+.icon-btn:hover { background: rgba(255, 255, 255, 0.08); color: var(--text); }
+#info-card button.primary, #nav-hud button, #editor button { height: 36px; padding: 0 14px; border-radius: 9px; border: 1px solid var(--line);
+  background: rgba(255, 255, 255, 0.06); color: var(--text); font: inherit; font-size: 14px; cursor: pointer; }
+#info-card button.primary, #nav-hud button.primary, #editor button.primary { background: var(--accent); border-color: var(--accent); color: #fff; font-weight: 600; }
+#info-card button:disabled { opacity: 0.5; cursor: not-allowed; background: rgba(255, 255, 255, 0.06); border-color: var(--line); color: var(--muted); }
+#info-card button:focus-visible, #nav-hud button:focus-visible, #editor button:focus-visible, .icon-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+
+/* Navigation HUD (bottom centre, above the minimap row) */
+#nav-hud { position: fixed; z-index: 8; left: 50%; transform: translateX(-50%); bottom: calc(16px + env(safe-area-inset-bottom));
+  width: min(420px, calc(100vw - 260px)); min-width: 280px; padding: 12px 14px; border-radius: var(--radius); background: var(--card);
+  border: 1px solid var(--line); box-shadow: var(--shadow); }
+#nav-hud.arrived { border-color: rgba(80, 200, 120, 0.6); }
+#nav-hud.problem { border-color: rgba(229, 72, 77, 0.6); }
+.hud-row { display: flex; justify-content: space-between; gap: 10px; align-items: baseline; }
+.hud-dest { font-weight: 600; font-size: 15px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.hud-status { color: var(--muted); font-size: 12.5px; white-space: nowrap; }
+.hud-main { margin-top: 4px; font-size: 20px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.hud-next { margin-top: 2px; color: var(--accent); font-size: 14px; }
+.hud-actions { margin-top: 10px; display: flex; gap: 8px; justify-content: flex-end; }
+
+#fade { position: fixed; inset: 0; z-index: 9; background: #0e0f12; opacity: 0; pointer-events: none; }
+
+/* Editor panel (?edit, development only) */
+#editor { position: fixed; z-index: 8; left: calc(12px + env(safe-area-inset-left)); bottom: calc(16px + env(safe-area-inset-bottom));
+  width: 300px; max-height: calc(100vh - 140px); overflow-y: auto; padding: 12px 14px; border-radius: var(--radius); background: var(--card);
+  border: 1px solid rgba(255, 200, 87, 0.45); box-shadow: var(--shadow); font-size: 13.5px; }
+#editor h2 { margin: 0 0 8px; font-size: 14px; color: var(--room); letter-spacing: 0.04em; text-transform: uppercase; }
+#editor .tools { display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px; }
+#editor .tools button { height: 32px; padding: 0 8px; font-size: 13px; }
+#editor .tools button.active { background: var(--room); border-color: var(--room); color: #1a1406; font-weight: 600; }
+#editor .hint { margin: 8px 0; color: var(--muted); }
+#editor label { display: block; margin-top: 8px; color: var(--muted); font-size: 12px; }
+#editor input, #editor select { width: 100%; box-sizing: border-box; height: 32px; margin-top: 3px; padding: 0 8px; border-radius: 7px;
+  border: 1px solid var(--line); background: rgba(0, 0, 0, 0.3); color: var(--text); font: inherit; }
+#editor .row { display: flex; gap: 6px; margin-top: 8px; flex-wrap: wrap; }
+#editor .status { margin-top: 10px; padding: 8px; border-radius: 8px; background: rgba(255, 255, 255, 0.05); }
+#editor .status.dirty { color: var(--room); }
+#editor .status.error { color: #ff8a8e; }
+#editor .status.ok { color: #7bdc9b; }
+#editor ul.list { list-style: none; margin: 6px 0 0; padding: 0; max-height: 120px; overflow-y: auto; }
+#editor ul.list li { display: flex; justify-content: space-between; gap: 6px; padding: 3px 0; color: var(--muted); }
+
+/* Phones */
+@media (max-width: 640px), (pointer: coarse) {
+  #search { width: calc(100vw - 24px - env(safe-area-inset-left) - env(safe-area-inset-right)); top: calc(62px + env(safe-area-inset-top)); }
+  /* Card under the search box, clear of the joystick corner (the HUD replaces it once a route starts). */
+  #info-card { left: 8px; right: 8px; width: auto; top: calc(112px + env(safe-area-inset-top)); }
+  /* Hints at the bottom centre, above the joystick zone, so they never cover search results. */
+  #toast { top: auto; bottom: calc(168px + env(safe-area-inset-bottom)); }
+  #nav-hud { width: auto; min-width: 0; left: 8px; right: 8px; transform: none; top: calc(112px + env(safe-area-inset-top)); bottom: auto; padding: 10px 12px; }
+  .hud-main { font-size: 17px; }
+  #editor { display: none; } /* the editor is a desktop development tool */
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .poi-label { transition: none; }
+}
+#editor ul.list .icon-btn { width: 24px; height: 24px; padding: 0; border: 0; background: transparent; color: var(--muted); font-size: 16px; }
+#editor ul.list .icon-btn:hover { color: var(--text); background: rgba(255, 255, 255, 0.08); }
+
+/* M5-A: scene version footer, scene/version picker, loading detail, error actions, AR handoff */
+.loading-detail { margin: 8px 0 0 !important; font-size: 12.5px; min-height: 1em; }
+#error-retry { margin-top: 14px; height: 38px; padding: 0 16px; border-radius: 9px; border: 1px solid var(--accent);
+  background: var(--accent); color: #fff; font-weight: 600; font-size: 14px; cursor: pointer; }
+#error-retry:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+#build-info { position: fixed; z-index: 6; left: calc(12px + env(safe-area-inset-left)); bottom: calc(10px + env(safe-area-inset-bottom));
+  max-width: min(560px, calc(100% - 260px)); font-size: 12px; }
+#build-info .build-line { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; padding: 5px 9px; border-radius: 8px;
+  background: var(--card); border: 1px solid rgba(255, 255, 255, 0.08); color: var(--muted); font: inherit; text-align: left; cursor: pointer; }
+#build-info .build-line:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+#build-info .build-text { font-variant-numeric: tabular-nums; }
+.badge { display: inline-block; padding: 1px 7px; border-radius: 999px; font-size: 11px; font-weight: 600; line-height: 16px; }
+.badge.warn { background: #f5b84a; color: #1b1406; }
+.badge.info { background: rgba(79, 156, 249, 0.2); color: #b8d6ff; }
+#scene-menu { position: absolute; left: 0; bottom: calc(100% + 6px); min-width: 240px; max-height: 50vh; overflow: auto; padding: 8px;
+  border-radius: 12px; background: var(--card); border: 1px solid rgba(255, 255, 255, 0.1); }
+#scene-menu .scene-item { padding: 6px 6px; border-radius: 8px; }
+#scene-menu .scene-item.current { background: rgba(79, 156, 249, 0.12); }
+#scene-menu a { color: var(--text); text-decoration: none; }
+#scene-menu a:hover, #scene-menu a:focus-visible { color: var(--accent); }
+#scene-menu .versions { display: flex; flex-wrap: wrap; gap: 4px 10px; margin-top: 4px; }
+#scene-menu .versions a { color: var(--muted); }
+#scene-menu .versions a[aria-current="true"] { color: var(--accent); font-weight: 600; }
+#scene-menu .older { margin: 0 0 8px; color: var(--muted); }
+#scene-menu .older a { color: var(--accent); }
+#info-card .ar-link { display: inline-flex; align-items: center; height: 36px; padding: 0 14px; border-radius: 9px; border: 1px solid var(--accent);
+  color: var(--accent); text-decoration: none; font-weight: 600; font-size: 14px; }
+#info-card .ar-link:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+#info-card .ar-note { margin: 8px 0 0; color: var(--muted); font-size: 12px; }
+#scene-menu .labels { display: flex; flex-wrap: wrap; gap: 4px; margin: 0 0 8px; }
+/* phones: one compact line under the search box (toolbar row, then search, then this); all labels are in the menu */
+body.touch #build-info { left: calc(12px + env(safe-area-inset-left)); bottom: auto; top: calc(112px + env(safe-area-inset-top)); max-width: calc(100% - 24px); font-size: 11px; }
+body.touch #build-info .build-line { flex-wrap: nowrap; max-width: 100%; overflow: hidden; white-space: nowrap; }
+body.touch #build-info .build-text { overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+body.touch #build-info .build-line .badge:not(:first-of-type) { display: none; }
+body.touch #scene-menu { bottom: auto; top: calc(100% + 6px); max-width: calc(100vw - 24px); }
