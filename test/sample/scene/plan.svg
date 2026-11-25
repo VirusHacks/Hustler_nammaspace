@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-1.1 -1.1 7.2 6.2">
+<style>
+.floor { fill: #f3efe6; }
+.wall { fill: #2b2f36; }
+.object polygon { fill: rgba(79, 156, 249, 0.18); stroke: #2f7de1; stroke-width: 0.03; }
+.object text, .scale text { font: 0.16px system-ui, sans-serif; fill: #1f4f8f; }
+.object text { text-anchor: middle; dominant-baseline: middle; }
+.scale line { stroke: #2b2f36; stroke-width: 0.04; }
+.scale text { fill: #2b2f36; }
+.title { font: 600 0.22px system-ui, sans-serif; fill: #2b2f36; }
+</style>
+<rect class="floor" x="0.3" y="0.05" width="4.45" height="1.45"/>
+<rect class="floor" x="0.15" y="0.1" width="0.15" height="3.85"/>
+<rect class="floor" x="4.75" y="0.1" width="0.15" height="3.85"/>
+<rect class="floor" x="0.1" y="0.15" width="0.05" height="3.75"/>
+<rect class="floor" x="4.9" y="0.15" width="0.05" height="3.75"/>
+<rect class="floor" x="0.05" y="0.3" width="0.05" height="3.45"/>
+<rect class="floor" x="4.95" y="0.3" width="0.05" height="3.45"/>
+<rect class="floor" x="0.3" y="1.5" width="1.7" height="2.5"/>
+<rect class="floor" x="3.05" y="1.5" width="1.7" height="2.5"/>
+<rect class="floor" x="3" y="2.5" width="0.05" height="1.5"/>
+<rect class="floor" x="2" y="2.55" width="1" height="1.45"/>
+<rect class="wall" x="0" y="0" width="5.05" height="0.05"/>
+<rect class="wall" x="0" y="0.05" width="0.05" height="4"/>
+<rect class="wall" x="5" y="0.05" width="0.05" height="3.95"/>
+<rect class="wall" x="0.05" y="4" width="4.95" height="0.05"/>
+<g class="object" data-id="o1"><polygon points="2,2.55 2,1.5 3.05,1.5 3.05,2.55"/><text x="2.525" y="2.025">o1</text></g>
+<g class="scale"><line x1="-0.5" y1="4.83" x2="0.5" y2="4.83"/><text x="0.6" y="4.89">1 m</text></g>
+<text class="title" x="-0.5" y="-0.74">Demo room · walkable 18.4 m² · floor spans 5.0 × 4.0 m</text>
+</svg>

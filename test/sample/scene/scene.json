@@ -1,0 +1,49 @@
+{
+  "version": 1,
+  "units": "meters",
+  "eyeHeight": 1.4,
+  "name": "demo",
+  "splat": {
+    "url": "splat.ply",
+    "matrix": [
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ]
+  },
+  "grid": {
+    "url": "grid.png",
+    "cellSize": 0.05,
+    "originX": -0.5,
+    "originZ": -0.5,
+    "width": 120,
+    "height": 100
+  },
+  "layout": {
+    "url": "layout.json"
+  },
+  "tour": {
+    "url": "tour.json"
+  },
+  "plan": {
+    "url": "plan.svg"
+  },
+  "spawn": {
+    "x": 1.0,
+    "z": 1.0,
+    "yaw": -2.158798930342464
+  }
+}

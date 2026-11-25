@@ -1,0 +1,101 @@
+{
+ "version": 1,
+ "pois": [
+  {
+   "id": "demo-room",
+   "label": "Demo room",
+   "category": "room",
+   "aliases": [
+    "room"
+   ],
+   "position": [
+    2.5,
+    2.2,
+    3.4
+   ],
+   "polygon": [
+    [
+     0,
+     0
+    ],
+    [
+     5,
+     0
+    ],
+    [
+     5,
+     4
+    ],
+    [
+     0,
+     4
+    ]
+   ],
+   "source": "manual"
+  },
+  {
+   "id": "red-box",
+   "label": "Red box",
+   "category": "object",
+   "aliases": [
+    "box",
+    "cube"
+   ],
+   "room": "demo-room",
+   "position": [
+    2.5,
+    0.75,
+    2.0
+   ],
+   "source": "manual"
+  },
+  {
+   "id": "beige-wall",
+   "label": "Beige wall",
+   "category": "wall",
+   "room": "demo-room",
+   "position": [
+    2.5,
+    1.3,
+    0.0
+   ],
+   "source": "manual"
+  },
+  {
+   "id": "blue-wall",
+   "label": "Blue wall",
+   "category": "wall",
+   "room": "demo-room",
+   "position": [
+    2.5,
+    1.3,
+    4.0
+   ],
+   "source": "manual"
+  },
+  {
+   "id": "green-wall",
+   "label": "Green wall",
+   "category": "wall",
+   "room": "demo-room",
+   "position": [
+    0.0,
+    1.3,
+    2.0
+   ],
+   "source": "manual"
+  },
+  {
+   "id": "pink-wall",
+   "label": "Pink wall",
+   "category": "wall",
+   "room": "demo-room",
+   "position": [
+    5.0,
+    1.3,
+    2.0
+   ],
+   "source": "manual"
+  }
+ ]
+}
