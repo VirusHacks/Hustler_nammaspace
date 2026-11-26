@@ -1,0 +1,331 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		AA00000000000000000B1001 /* NammaCore in Frameworks */ = {isa = PBXBuildFile; productRef = AA00000000000000000C1001 /* NammaCore */; };
+		AA00000000000000000B1002 /* NammaDiagnostics in Frameworks */ = {isa = PBXBuildFile; productRef = AA00000000000000000C1002 /* NammaDiagnostics */; };
+		AA00000000000000000B1003 /* NammaCaptureEngine in Frameworks */ = {isa = PBXBuildFile; productRef = AA00000000000000000C1003 /* NammaCaptureEngine */; };
+		AA00000000000000000B1004 /* NammaLibrary in Frameworks */ = {isa = PBXBuildFile; productRef = AA00000000000000000C1004 /* NammaLibrary */; };
+		AA00000000000000000B1005 /* NammaNavigation in Frameworks */ = {isa = PBXBuildFile; productRef = AA00000000000000000C1005 /* NammaNavigation */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		AA00000000000000000D1001 /* NammaCapture.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = NammaCapture.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		AA00000000000000000D1002 /* NammaCapture/Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = NammaCapture/Info.plist; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFileSystemSynchronizedRootGroup section */
+		AA00000000000000000E1001 /* NammaCapture/App */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = NammaCapture/App;
+			sourceTree = "<group>";
+		};
+		AA00000000000000000E1002 /* NammaCapture/Diagnostics/Device */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = NammaCapture/Diagnostics/Device;
+			sourceTree = "<group>";
+		};
+		AA00000000000000000E1003 /* NammaCapture/UI */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = NammaCapture/UI;
+			sourceTree = "<group>";
+		};
+		AA00000000000000000E1004 /* NammaCapture/Resources */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = NammaCapture/Resources;
+			sourceTree = "<group>";
+		};
+/* End PBXFileSystemSynchronizedRootGroup section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		AA00000000000000000F1001 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				AA00000000000000000B1001 /* NammaCore in Frameworks */,
+				AA00000000000000000B1002 /* NammaDiagnostics in Frameworks */,
+				AA00000000000000000B1003 /* NammaCaptureEngine in Frameworks */,
+				AA00000000000000000B1004 /* NammaLibrary in Frameworks */,
+				AA00000000000000000B1005 /* NammaNavigation in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		AA00000000000000000006A1 = {
+			isa = PBXGroup;
+			children = (
+				AA00000000000000000E1001 /* NammaCapture/App */,
+				AA00000000000000000E1002 /* NammaCapture/Diagnostics/Device */,
+				AA00000000000000000E1003 /* NammaCapture/UI */,
+				AA00000000000000000E1004 /* NammaCapture/Resources */,
+				AA00000000000000000D1002 /* NammaCapture/Info.plist */,
+				AA00000000000000000006A2 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		AA00000000000000000006A2 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				AA00000000000000000D1001 /* NammaCapture.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		AA00000000000000000A1001 /* NammaCapture */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = AA0000000000000000081002 /* Build configuration list for PBXNativeTarget "NammaCapture" */;
+			buildPhases = (
+				AA0000000000000000041001 /* Sources */,
+				AA00000000000000000F1001 /* Frameworks */,
+				AA0000000000000000051001 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			fileSystemSynchronizedGroups = (
+				AA00000000000000000E1001 /* NammaCapture/App */,
+				AA00000000000000000E1002 /* NammaCapture/Diagnostics/Device */,
+				AA00000000000000000E1003 /* NammaCapture/UI */,
+				AA00000000000000000E1004 /* NammaCapture/Resources */,
+			);
+			name = NammaCapture;
+			packageProductDependencies = (
+				AA00000000000000000C1001 /* NammaCore */,
+				AA00000000000000000C1002 /* NammaDiagnostics */,
+				AA00000000000000000C1003 /* NammaCaptureEngine */,
+				AA00000000000000000C1004 /* NammaLibrary */,
+				AA00000000000000000C1005 /* NammaNavigation */,
+			);
+			productName = NammaCapture;
+			productReference = AA00000000000000000D1001 /* NammaCapture.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		AA0000000000000000071001 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 2630;
+				LastUpgradeCheck = 2630;
+				TargetAttributes = {
+					AA00000000000000000A1001 = {
+						CreatedOnToolsVersion = 26.3;
+					};
+				};
+			};
+			buildConfigurationList = AA0000000000000000081001 /* Build configuration list for PBXProject "NammaCapture" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+			);
+			mainGroup = AA00000000000000000006A1;
+			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				AA0000000000000000091001 /* XCLocalSwiftPackageReference "." */,
+			);
+			preferredProjectObjectVersion = 77;
+			productRefGroup = AA00000000000000000006A2 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				AA00000000000000000A1001 /* NammaCapture */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		AA0000000000000000051001 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		AA0000000000000000041001 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		AA0000000000000000031001 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				ONLY_ACTIVE_ARCH = YES;
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+			};
+			name = Debug;
+		};
+		AA0000000000000000031002 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		AA0000000000000000031003 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 3;
+				DEVELOPMENT_TEAM = 33LB3DU38Q;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = NammaCapture/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = "Namma Capture";
+				INFOPLIST_KEY_ITSAppUsesNonExemptEncryption = NO;
+				INFOPLIST_KEY_LSSupportsOpeningDocumentsInPlace = YES;
+				INFOPLIST_KEY_NSCameraUsageDescription = "Namma Capture uses the camera, LiDAR depth and motion tracking to scan a venue and to guide you to a destination in AR. Images stay on this phone until you export them.";
+				INFOPLIST_KEY_NSLocalNetworkUsageDescription = "Namma Capture downloads scene packages from the Namma Space viewer running on a computer on this network (offline demo over a hotspot).";
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 0.2;
+				PRODUCT_BUNDLE_IDENTIFIER = space.namma.NammaCaptureDiagnostics;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		AA0000000000000000031004 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 3;
+				DEVELOPMENT_TEAM = 33LB3DU38Q;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = NammaCapture/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = "Namma Capture";
+				INFOPLIST_KEY_ITSAppUsesNonExemptEncryption = NO;
+				INFOPLIST_KEY_LSSupportsOpeningDocumentsInPlace = YES;
+				INFOPLIST_KEY_NSCameraUsageDescription = "Namma Capture uses the camera, LiDAR depth and motion tracking to scan a venue and to guide you to a destination in AR. Images stay on this phone until you export them.";
+				INFOPLIST_KEY_NSLocalNetworkUsageDescription = "Namma Capture downloads scene packages from the Namma Space viewer running on a computer on this network (offline demo over a hotspot).";
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 0.2;
+				PRODUCT_BUNDLE_IDENTIFIER = space.namma.NammaCaptureDiagnostics;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		AA0000000000000000081001 /* Build configuration list for PBXProject "NammaCapture" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				AA0000000000000000031001 /* Debug */,
+				AA0000000000000000031002 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		AA0000000000000000081002 /* Build configuration list for PBXNativeTarget "NammaCapture" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				AA0000000000000000031003 /* Debug */,
+				AA0000000000000000031004 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+
+/* Begin XCLocalSwiftPackageReference section */
+		AA0000000000000000091001 /* XCLocalSwiftPackageReference "." */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = .;
+		};
+/* End XCLocalSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		AA00000000000000000C1001 /* NammaCore */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = NammaCore;
+		};
+		AA00000000000000000C1002 /* NammaDiagnostics */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = NammaDiagnostics;
+		};
+		AA00000000000000000C1003 /* NammaCaptureEngine */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = NammaCaptureEngine;
+		};
+		AA00000000000000000C1004 /* NammaLibrary */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = NammaLibrary;
+		};
+		AA00000000000000000C1005 /* NammaNavigation */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = NammaNavigation;
+		};
+/* End XCSwiftPackageProductDependency section */
+	};
+	rootObject = AA0000000000000000071001 /* Project object */;
+}
