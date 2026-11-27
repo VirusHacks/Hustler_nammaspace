@@ -1,0 +1,19 @@
+{
+  "_help": "Copy to data/<scene>/capture.json next to the video and fill it in on site. Field guide: docs/SOP.md, section 'The capture.json file'. Keys starting with _ are ignored.",
+  "version": 1,
+  "scene": "home",
+  "date": "2026-11-01",
+  "device": "iPhone 15, main camera 0.5x",
+  "orientation": "landscape",
+  "video": "video.mov",
+  "cameraHeight": 1.35,
+  "measurements": [
+    { "id": "living-length", "description": "living room, wall to wall, along the window wall, at 1 m height", "metres": 4.32 },
+    { "id": "living-width", "description": "living room, wall to wall, from the TV wall to the sofa wall", "metres": 3.65 },
+    { "id": "bedroom-door", "description": "bedroom door, inside of the frame, at handle height", "metres": 0.81 }
+  ],
+  "overheadSegments": [[48, 66], [131, 150]],
+  "blockers": [],
+  "scaleCorrection": false,
+  "notes": "Big mirror on the bedroom wardrobe (covered with a sheet). Glass balcony door in the living room. Lights on, blinds half closed."
+}
