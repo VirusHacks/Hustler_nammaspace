@@ -1,0 +1,62 @@
+{
+  "arProblems" : [
+    "No ARWorldMap in this package: world-map relocalisation is unavailable"
+  ],
+  "contentHash" : "61597a6f449ee1c9d0d78a9a4f27c160cd0cee2537f8cecf004f6b2da01a4e94",
+  "destinations" : 3,
+  "hasAR" : true,
+  "importSeconds" : 0.074960947036743164,
+  "labels" : [
+    "synthetic",
+    "gate-failed",
+    "gate-overridden"
+  ],
+  "relocalisation" : {
+    "alignmentErrorMax" : 6.2803698347351007e-16,
+    "confidence" : 3,
+    "guidedWalkArrived" : true,
+    "markersInPackage" : 7,
+    "walkDestination" : "whiteboard"
+  },
+  "routes" : [
+    {
+      "cells" : 70,
+      "distanceM" : 4.5041359333601934,
+      "id" : "whiteboard",
+      "instructions" : [
+        "Head towards Whiteboard",
+        "Turn right",
+        "Arrive at Whiteboard"
+      ],
+      "status" : "ok"
+    },
+    {
+      "cells" : 106,
+      "distanceM" : 6.0184160067715933,
+      "id" : "pillar-sign",
+      "instructions" : [
+        "Head towards Pillar sign",
+        "Turn right",
+        "Bear left",
+        "Arrive at Pillar sign"
+      ],
+      "status" : "ok"
+    },
+    {
+      "cells" : 225,
+      "distanceM" : 11.617345668877428,
+      "id" : "cabinet",
+      "instructions" : [
+        "Head towards Cabinet",
+        "Turn right",
+        "Arrive at Cabinet"
+      ],
+      "status" : "ok"
+    }
+  ],
+  "unreachable" : [
+
+  ],
+  "venue" : "rehearsal-hall",
+  "version" : 1
+}

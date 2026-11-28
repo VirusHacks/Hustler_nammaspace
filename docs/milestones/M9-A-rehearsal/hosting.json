@@ -1,0 +1,207 @@
+[
+ {
+  "name": "[/] site root serves index.html",
+  "ok": true,
+  "detail": 200
+ },
+ {
+  "name": "[/] index.html is revalidated (no-cache)",
+  "ok": true,
+  "detail": "no-cache"
+ },
+ {
+  "name": "[/] asset paths are relative",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "[/] direct URL / refresh ?scene=demo",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "[/] direct URL / refresh ?scene=rehearsal-hall&v=1",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "[/] direct URL / refresh index.html?scene=demo#@0,0,0,0",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "[/] assets/index-Cxhgm136.js",
+  "ok": true,
+  "detail": "text/javascript; charset=utf-8; public, max-age=31536000, immutable"
+ },
+ {
+  "name": "[/] assets/index-Cxhgm136.js has no editor endpoint",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "[/] assets/index-sfIByQPZ.css",
+  "ok": true,
+  "detail": "text/css; charset=utf-8; public, max-age=31536000, immutable"
+ },
+ {
+  "name": "[/] assets/index-sfIByQPZ.css has no editor endpoint",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "[/] scenes/index.json refreshable",
+  "ok": true,
+  "detail": "no-cache"
+ },
+ {
+  "name": "[/] scenes/index.json is the built one",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "[/] legacy demo/scene.json (1 h cache)",
+  "ok": true,
+  "detail": "public, max-age=3600, stale-while-revalidate=86400"
+ },
+ {
+  "name": "[/] legacy r1-sample/scene.json (1 h cache)",
+  "ok": true,
+  "detail": "public, max-age=3600, stale-while-revalidate=86400"
+ },
+ {
+  "name": "[/] rehearsal-hall/v1/build.json immutable, hash = index",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "[/] rehearsal-hall/v1/: every file served byte-exact, immutable, typed",
+  "ok": true,
+  "detail": "19 files"
+ },
+ {
+  "name": "[/] rehearsal-hall/v1/ deployed (development)",
+  "ok": true,
+  "detail": 200
+ },
+ {
+  "name": "[/] no editor save endpoint (POST refused)",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "[/] no editor files endpoint",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "[/] path traversal refused",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "[/namma/] site root serves index.html",
+  "ok": true,
+  "detail": 200
+ },
+ {
+  "name": "[/namma/] index.html is revalidated (no-cache)",
+  "ok": true,
+  "detail": "no-cache"
+ },
+ {
+  "name": "[/namma/] asset paths are relative",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "[/namma/] direct URL / refresh ?scene=demo",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "[/namma/] direct URL / refresh ?scene=rehearsal-hall&v=1",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "[/namma/] direct URL / refresh index.html?scene=demo#@0,0,0,0",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "[/namma/] sub-path without trailing slash redirects",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "[/namma/] assets/index-Cxhgm136.js",
+  "ok": true,
+  "detail": "text/javascript; charset=utf-8; public, max-age=31536000, immutable"
+ },
+ {
+  "name": "[/namma/] assets/index-Cxhgm136.js has no editor endpoint",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "[/namma/] assets/index-sfIByQPZ.css",
+  "ok": true,
+  "detail": "text/css; charset=utf-8; public, max-age=31536000, immutable"
+ },
+ {
+  "name": "[/namma/] assets/index-sfIByQPZ.css has no editor endpoint",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "[/namma/] scenes/index.json refreshable",
+  "ok": true,
+  "detail": "no-cache"
+ },
+ {
+  "name": "[/namma/] scenes/index.json is the built one",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "[/namma/] legacy demo/scene.json (1 h cache)",
+  "ok": true,
+  "detail": "public, max-age=3600, stale-while-revalidate=86400"
+ },
+ {
+  "name": "[/namma/] legacy r1-sample/scene.json (1 h cache)",
+  "ok": true,
+  "detail": "public, max-age=3600, stale-while-revalidate=86400"
+ },
+ {
+  "name": "[/namma/] rehearsal-hall/v1/build.json immutable, hash = index",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "[/namma/] rehearsal-hall/v1/: every file served byte-exact, immutable, typed",
+  "ok": true,
+  "detail": "19 files"
+ },
+ {
+  "name": "[/namma/] rehearsal-hall/v1/ deployed (development)",
+  "ok": true,
+  "detail": 200
+ },
+ {
+  "name": "[/namma/] no editor save endpoint (POST refused)",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "[/namma/] no editor files endpoint",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "[/namma/] path traversal refused",
+  "ok": true,
+  "detail": ""
+ }
+]

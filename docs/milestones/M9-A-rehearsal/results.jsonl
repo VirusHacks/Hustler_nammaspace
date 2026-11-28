@@ -1,0 +1,24 @@
+{"step": "capture", "description": "Swift capture engine exports a synthetic zone bundle; the pipeline's bundle-check accepts it", "expected": "0", "rc": 0, "ok": true, "seconds": 6.8}
+{"step": "generate", "description": "generate a 3-zone synthetic venue (known transforms, markers, obstacles, cross-zone POIs)", "expected": "0", "rc": 0, "ok": true, "seconds": 2.0}
+{"step": "bundle-check-zone-1", "description": "zone-1 bundle validation (manifest, checksums, contracts)", "expected": "0", "rc": 0, "ok": true, "seconds": 0.6}
+{"step": "bundle-check-zone-2", "description": "zone-2 bundle validation (manifest, checksums, contracts)", "expected": "0", "rc": 0, "ok": true, "seconds": 0.5}
+{"step": "bundle-check-zone-3", "description": "zone-3 bundle validation (manifest, checksums, contracts)", "expected": "0", "rc": 0, "ok": true, "seconds": 0.5}
+{"step": "reconstruct", "description": "full venue pipeline with COLMAP prior BA, drift gate, stand-in splat, package (development-only)", "expected": "0", "rc": 0, "ok": true, "seconds": 67.1}
+{"step": "package-verify", "description": "the immutable package re-verifies (checksums, content hash, contracts)", "expected": "0", "rc": 0, "ok": true, "seconds": 0.3}
+{"step": "release-production", "description": "production release refuses the synthetic, gate-overridden package (index unchanged)", "expected": "1", "rc": 1, "ok": true, "seconds": 0.4}
+{"step": "release-development", "description": "development release publishes it with its labels", "expected": "0", "rc": 0, "ok": true, "seconds": 0.3}
+{"step": "viewer-build", "description": "development viewer build with the rehearsal index (packages re-verified by the build)", "expected": "0", "rc": 0, "ok": true, "seconds": 1.5}
+{"step": "hosting-check", "description": "static hosting rules (cache, MIME, sub-path, refresh, no editor endpoint)", "expected": "0", "rc": 0, "ok": true, "seconds": 0.1}
+{"step": "browser-integrity", "description": "browser loads the venue on a plain-http LAN origin; tampering refused (JS SHA-256)", "expected": "0", "rc": 0, "ok": true, "seconds": 7.1}
+{"step": "native-import", "description": "Swift: import the package ZIP into a fresh app store, verify, load, route to every destination", "expected": "0", "rc": 0, "ok": true, "seconds": 2.8}
+{"step": "fail-corrupt-bundle", "description": "a corrupted keyframe (checksum mismatch) stops venue-ingest; nothing is reconstructed", "expected": "1", "rc": 1, "ok": true, "seconds": 0.8}
+{"step": "fail-missing-markers", "description": "zone-3 without markers stays UNRESOLVED; its POI cannot be placed: the POI gate fails the build", "expected": "1", "rc": 1, "ok": true, "seconds": 26.5}
+{"step": "recover-missing-markers", "description": "recovery: the operator removes the unplaceable POI (pois.manual.json tombstone); the rest builds (BLOCKED: no trainer)", "expected": "3", "rc": 3, "ok": true, "seconds": 12.5}
+{"step": "fail-disconnected-zone", "description": "a zone sharing no marker is ingested as UNRESOLVED (reported, excluded)", "expected": "0", "rc": 0, "ok": true, "seconds": 2.9}
+{"step": "fail-gpu-unavailable", "description": "GPU trainer unavailable (no Kaggle login / CUDA): BLOCKED, everything else built, no package", "expected": "3", "rc": 3, "ok": true, "seconds": 39.0}
+{"step": "recover-gpu-unavailable", "description": "resume with another trainer: earlier stages are reused, the package is made", "expected": "0", "rc": 0, "ok": true, "seconds": 33.4}
+{"step": "fail-interrupted", "description": "an interrupted run (stopped after fuse)", "expected": "4", "rc": 4, "ok": true, "seconds": 23.4}
+{"step": "recover-interrupted", "description": "resumes from align with nothing stale (BLOCKED: no trainer)", "expected": "3", "rc": 3, "ok": true, "seconds": 22.4}
+{"step": "fail-t90-timeout", "description": "refinement still running at the T+90 deadline: timeout, registered ARKit poses kept, never a pass", "expected": "4", "rc": 4, "ok": true, "seconds": 17.8}
+{"step": "check-t90-timeout", "description": "the gate record says timeout / incomplete and the final pose set is the registered one", "expected": "0", "rc": 0, "ok": true, "seconds": 0.0}
+{"step": "fail-tampered-package", "description": "a tampered package file is refused by package verification", "expected": "1", "rc": 1, "ok": true, "seconds": 0.3}
