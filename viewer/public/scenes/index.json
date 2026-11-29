@@ -1,0 +1,49 @@
+{
+  "default": "bedroom",
+  "scenes": [
+    {
+      "name": "bedroom",
+      "title": "Bedroom (our own iPhone LiDAR capture, 1 Dec 2026)",
+      "active": 5,
+      "versions": [
+        {
+          "version": 5,
+          "path": "bedroom/v5/",
+          "contentHash": "6b377bf938a0b45d4c95c55fa701d17105a4cfa96b1f0a2d0020647c7ab2ef92",
+          "totalBytes": 29869633,
+          "channel": "production",
+          "labels": [
+            "partial"
+          ],
+          "lineage": "bedroom/L1",
+          "publishedAt": "2026-12-01T16:57:15Z",
+          "ar": false,
+          "partialAck": "Round 2: real bedroom capture (iPhone 14 Pro, 1 Dec 2026); printed marker not detected and keyframe gaps from the phone's write queue, so scale is ARKit/LiDAR only; POIs placed from keyframe LiDAR depth (Drop POI method); start moved into the room; bed marked as a blocker; room area named",
+          "coverage": {
+            "complete": false,
+            "keyframesTotal": 157,
+            "keyframesUsed": 157,
+            "excludedSegments": [],
+            "poisRecorded": 0,
+            "poisPublished": 7,
+            "excludedPois": [],
+            "qaGatesFailed": [
+              "keyframeGaps",
+              "markerObservations",
+              "markerRevisit"
+            ]
+          }
+        }
+      ],
+      "history": [
+        {
+          "action": "publish",
+          "at": "2026-12-01T16:57:15Z",
+          "version": 5,
+          "from": null,
+          "to": 5
+        }
+      ]
+    }
+  ]
+}
