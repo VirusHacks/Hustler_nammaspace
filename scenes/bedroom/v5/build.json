@@ -1,0 +1,337 @@
+{
+ "version": 1,
+ "venue": "bedroom",
+ "sceneVersion": 5,
+ "contentHash": "6b377bf938a0b45d4c95c55fa701d17105a4cfa96b1f0a2d0020647c7ab2ef92",
+ "files": [
+  {
+   "path": "coverage.png",
+   "bytes": 1005,
+   "sha256": "b3cb966bfae45f942f7d2fa50d0d075b0c350f8190afa30802aa7db6b7bbd14a"
+  },
+  {
+   "path": "edits.json",
+   "bytes": 241,
+   "sha256": "27a3496aa24061b8bdd68147013cd082e586b629b7d1e4d065ed2038afb2e26e"
+  },
+  {
+   "path": "grid.json",
+   "bytes": 1316,
+   "sha256": "5481b580ec7f2b7d30c256eb5eb989c41eb1daf5174a0ae0e7fddcff643d0bb9"
+  },
+  {
+   "path": "grid.png",
+   "bytes": 358,
+   "sha256": "226974bcabe89cb996dab79a3b30e594fdcfed12ba2771f84aec14e3aa58cc81"
+  },
+  {
+   "path": "height.png",
+   "bytes": 502,
+   "sha256": "c4f04f472fe5a023307010ec1b51f2f52972435edd5dfd22f112bdd773cd1dba"
+  },
+  {
+   "path": "layout.json",
+   "bytes": 12110,
+   "sha256": "83872dd671b7762d701669d9b4e79762a6d023f45da7c5eabb9e2976d1d38ade"
+  },
+  {
+   "path": "plan.svg",
+   "bytes": 12406,
+   "sha256": "f4fdb5e63bb25c6a02d383da2f589f0944668a149d6b39611bc1611392338bbb"
+  },
+  {
+   "path": "pois.json",
+   "bytes": 3504,
+   "sha256": "c6072d135b1e5819a799d14e5c5f9fefe069ce8a8a99fb41b98ee939aa31a5b4"
+  },
+  {
+   "path": "pois.manual.json",
+   "bytes": 1876,
+   "sha256": "9e3671e34e249de2bc119e35e27bf9778fde5f2a863ba9aa3f8aa52a96acd277"
+  },
+  {
+   "path": "report.md",
+   "bytes": 5880,
+   "sha256": "bb419618c6b5fcea936b9bb6165759efe76b235a691b2bd518c9e73f2e413ca2"
+  },
+  {
+   "path": "scene.json",
+   "bytes": 2805,
+   "sha256": "7ff13205250338d0a4f81a9963a34cce8a557e4e828a1a93bb4f50302d2b8b39"
+  },
+  {
+   "path": "splat-mobile.spz",
+   "bytes": 9905078,
+   "sha256": "67ed2c96d4e08496429f1c613a84cdee27db4f59e9227f402faeccc1b03a1a5b"
+  },
+  {
+   "path": "splat.spz",
+   "bytes": 18993813,
+   "sha256": "e2128c19269a4aaafbc060c8cab66a837cee83422567e81c2ec6bb7de92b12d6"
+  },
+  {
+   "path": "tour.json",
+   "bytes": 3669,
+   "sha256": "0dd56127166e411fc7471fd00f1f2f82a3d83644b4cd1daceb32dc16a68f5a64"
+  },
+  {
+   "path": "views/view_01.jpg",
+   "bytes": 143782,
+   "sha256": "66b54a9221321b47fe9a6648b8b40a2b27a5d47906ceea09e717f390581c5552"
+  },
+  {
+   "path": "views/view_02.jpg",
+   "bytes": 147570,
+   "sha256": "41d801a231e7aa9107a9aa53bec74ba673213bd2161d6f61863d43f1461ae0dd"
+  },
+  {
+   "path": "views/view_03.jpg",
+   "bytes": 104334,
+   "sha256": "364a09c71748f3c1330bfe0f8dccc6e10ac75b521bc2b061c3fa518dc2def21b"
+  },
+  {
+   "path": "views/view_04.jpg",
+   "bytes": 248549,
+   "sha256": "2ad4af3fa4295589778529a4fade7e865629f1a8a9f7a447568955ead34ac4d1"
+  },
+  {
+   "path": "views/view_05.jpg",
+   "bytes": 214337,
+   "sha256": "0ff67cfa84652b67ebc11a5ee018bf0b85675313809ccc43bf1e1d40d33a9929"
+  },
+  {
+   "path": "views/view_06.jpg",
+   "bytes": 66498,
+   "sha256": "f9ef8f745eb23dcc6c319d293f715be241263408df1552bdca5ed2c3e4aa9c8c"
+  }
+ ],
+ "totalBytes": 29869633,
+ "budgets": {
+  "maxFileBytes": 100000000,
+  "maxMobileSplatBytes": 15000000,
+  "largestFile": "splat.spz",
+  "splatBytes": 18993813,
+  "mobileSplatBytes": 9905078
+ },
+ "lineage": {
+  "id": "bedroom/L1",
+  "parent": 4,
+  "gridPinned": true
+ },
+ "provenance": {
+  "input": {
+   "type": "arkit-bundle",
+   "manifestSha256": "15c346bac0594a1f073b703514f063ce96c0cbce0a91ef71aba2bcef9488083c",
+   "venue": "bedroom",
+   "zone": "zone-1",
+   "createdAt": "2026-12-01T11:31:26Z",
+   "synthetic": false,
+   "keyframesUsed": 157,
+   "segmentPolicy": "all"
+  },
+  "qualityGate": {
+   "status": "passed",
+   "failed": [],
+   "override": null
+  },
+  "training": "trained: gsplat-kaggle, 30000 steps",
+  "coverage": {
+   "keyframesTotal": 157,
+   "keyframesUsed": 157,
+   "excludedKeyframes": {},
+   "segmentPolicy": "all",
+   "referenceSegment": 2,
+   "segmentsUsed": [
+    0,
+    1,
+    2
+   ],
+   "excludedSegments": [],
+   "unregisteredSegments": true,
+   "poisRecorded": 0,
+   "poisPublished": 7,
+   "excludedPois": [],
+   "qaGatesFailed": [
+    "keyframeGaps",
+    "markerObservations",
+    "markerRevisit"
+   ],
+   "complete": false
+  },
+  "stages": {
+   "ingest": {
+    "inputs": {
+     "data/bedroom/zone-1/manifest.json": "15c346bac0594a1f073b703514f063ce96c0cbce0a91ef71aba2bcef9488083c"
+    },
+    "outputs": {},
+    "config": {
+     "SEGMENTS": "all",
+     "ZONES": "1"
+    }
+   },
+   "colmap": {
+    "inputs": {
+     "work/bedroom/zone-1/ingest.json": "01e2da4f150fca2e48b4de1e83f0fff4653806a277a72b1d5953e922881774c3"
+    },
+    "outputs": {},
+    "config": {}
+   },
+   "colmap_check": {
+    "inputs": {
+     "work/bedroom/zone-1/dataset/sparse/0/cameras.txt": "0b9afd924df12d02c42564dca032dc9ccc3b6e2a99a06631caebbbe7e40a7f42",
+     "work/bedroom/zone-1/dataset/sparse/0/images.txt": "1c631e9c3f247abe100bdc138dcc2b438768e24ce79f18fcafe193b4478626d2",
+     "work/bedroom/zone-1/dataset/sparse/0/points3D.txt": "ce2ee95182b70d026ff120a75ae0c21b750c1ec1c6363cf978f6ab70d2e79cc6"
+    },
+    "outputs": {},
+    "config": {}
+   },
+   "train": {
+    "inputs": {
+     "work/bedroom/zone-1/dataset/sparse/0/cameras.txt": "0b9afd924df12d02c42564dca032dc9ccc3b6e2a99a06631caebbbe7e40a7f42",
+     "work/bedroom/zone-1/dataset/sparse/0/images.txt": "1c631e9c3f247abe100bdc138dcc2b438768e24ce79f18fcafe193b4478626d2",
+     "work/bedroom/zone-1/dataset/sparse/0/points3D.txt": "ce2ee95182b70d026ff120a75ae0c21b750c1ec1c6363cf978f6ab70d2e79cc6"
+    },
+    "outputs": {},
+    "config": {
+     "GSPLAT_PROFILE": "video",
+     "STEPS": "30000",
+     "TRAINER": "gsplat-kaggle"
+    }
+   },
+   "train_gate": {
+    "inputs": {
+     "work/bedroom/zone-1/train/metrics.json": "missing",
+     "work/bedroom/zone-1/train/raw.ply": "b0fda781d019754b8a9d4c20ed28aa1531dbdeaa886522118213f3abeacea9f7"
+    },
+    "outputs": {},
+    "config": {
+     "GATE_OVERRIDE": ""
+    }
+   },
+   "fuse": {
+    "inputs": {
+     "work/bedroom/zone-1/ingest.json": "01e2da4f150fca2e48b4de1e83f0fff4653806a277a72b1d5953e922881774c3"
+    },
+    "outputs": {},
+    "config": {}
+   },
+   "align": {
+    "inputs": {
+     "work/bedroom/zone-1/fused.ply": "05ae39a9007ef9639eb9eed574bf054731924853fe0ba292f9912750625eaa31",
+     "work/bedroom/zone-1/ingest.json": "01e2da4f150fca2e48b4de1e83f0fff4653806a277a72b1d5953e922881774c3"
+    },
+    "outputs": {},
+    "config": {
+     "SPAWN": "0.175,-1.925,-32.9"
+    }
+   },
+   "grid": {
+    "inputs": {
+     "scenes/bedroom/v4/scene.json": "7ff13205250338d0a4f81a9963a34cce8a557e4e828a1a93bb4f50302d2b8b39",
+     "work/bedroom/zone-1/align.json": "c2b2e1923761495cfb4b10c1465cc562d013bdc0782419c6c2fc6376d26c044e",
+     "work/bedroom/zone-1/fused.ply": "05ae39a9007ef9639eb9eed574bf054731924853fe0ba292f9912750625eaa31",
+     "work/bedroom/zone-1/scene/edits.json": "27a3496aa24061b8bdd68147013cd082e586b629b7d1e4d065ed2038afb2e26e",
+     "work/bedroom/zone-1/train/raw.ply": "b0fda781d019754b8a9d4c20ed28aa1531dbdeaa886522118213f3abeacea9f7"
+    },
+    "outputs": {},
+    "config": {}
+   },
+   "pois": {
+    "inputs": {
+     "work/bedroom/zone-1/align.json": "c2b2e1923761495cfb4b10c1465cc562d013bdc0782419c6c2fc6376d26c044e",
+     "work/bedroom/zone-1/ingest.json": "01e2da4f150fca2e48b4de1e83f0fff4653806a277a72b1d5953e922881774c3",
+     "work/bedroom/zone-1/scene/edits.json": "27a3496aa24061b8bdd68147013cd082e586b629b7d1e4d065ed2038afb2e26e",
+     "work/bedroom/zone-1/scene/grid.png": "226974bcabe89cb996dab79a3b30e594fdcfed12ba2771f84aec14e3aa58cc81",
+     "work/bedroom/zone-1/scene/height.png": "c4f04f472fe5a023307010ec1b51f2f52972435edd5dfd22f112bdd773cd1dba",
+     "work/bedroom/zone-1/scene/pois.manual.json": "9e3671e34e249de2bc119e35e27bf9778fde5f2a863ba9aa3f8aa52a96acd277"
+    },
+    "outputs": {},
+    "config": {}
+   },
+   "rooms": {
+    "inputs": {
+     "work/bedroom/zone-1/scene/grid.png": "226974bcabe89cb996dab79a3b30e594fdcfed12ba2771f84aec14e3aa58cc81",
+     "work/bedroom/zone-1/scene/pois.json": "c6072d135b1e5819a799d14e5c5f9fefe069ce8a8a99fb41b98ee939aa31a5b4"
+    },
+    "outputs": {},
+    "config": {}
+   },
+   "layout": {
+    "inputs": {
+     "work/bedroom/zone-1/align.json": "c2b2e1923761495cfb4b10c1465cc562d013bdc0782419c6c2fc6376d26c044e",
+     "work/bedroom/zone-1/dataset/sparse/0/images.txt": "1c631e9c3f247abe100bdc138dcc2b438768e24ce79f18fcafe193b4478626d2",
+     "work/bedroom/zone-1/fused.ply": "05ae39a9007ef9639eb9eed574bf054731924853fe0ba292f9912750625eaa31",
+     "work/bedroom/zone-1/scene/grid.png": "226974bcabe89cb996dab79a3b30e594fdcfed12ba2771f84aec14e3aa58cc81"
+    },
+    "outputs": {},
+    "config": {}
+   },
+   "verify": {
+    "inputs": {
+     "work/bedroom/zone-1/scene/layout.json": "83872dd671b7762d701669d9b4e79762a6d023f45da7c5eabb9e2976d1d38ade"
+    },
+    "outputs": {},
+    "config": {}
+   },
+   "tour": {
+    "inputs": {
+     "work/bedroom/zone-1/align.json": "c2b2e1923761495cfb4b10c1465cc562d013bdc0782419c6c2fc6376d26c044e",
+     "work/bedroom/zone-1/dataset/sparse/0/images.txt": "1c631e9c3f247abe100bdc138dcc2b438768e24ce79f18fcafe193b4478626d2",
+     "work/bedroom/zone-1/scene/grid.png": "226974bcabe89cb996dab79a3b30e594fdcfed12ba2771f84aec14e3aa58cc81",
+     "work/bedroom/zone-1/scene/height.png": "c4f04f472fe5a023307010ec1b51f2f52972435edd5dfd22f112bdd773cd1dba"
+    },
+    "outputs": {},
+    "config": {}
+   },
+   "plan": {
+    "inputs": {
+     "work/bedroom/zone-1/align.json": "c2b2e1923761495cfb4b10c1465cc562d013bdc0782419c6c2fc6376d26c044e",
+     "work/bedroom/zone-1/scene/grid.png": "226974bcabe89cb996dab79a3b30e594fdcfed12ba2771f84aec14e3aa58cc81",
+     "work/bedroom/zone-1/scene/layout.json": "83872dd671b7762d701669d9b4e79762a6d023f45da7c5eabb9e2976d1d38ade"
+    },
+    "outputs": {},
+    "config": {}
+   },
+   "views": {
+    "inputs": {
+     "work/bedroom/zone-1/align.json": "c2b2e1923761495cfb4b10c1465cc562d013bdc0782419c6c2fc6376d26c044e",
+     "work/bedroom/zone-1/dataset/sparse/0/images.txt": "1c631e9c3f247abe100bdc138dcc2b438768e24ce79f18fcafe193b4478626d2"
+    },
+    "outputs": {},
+    "config": {}
+   },
+   "clean": {
+    "inputs": {
+     "work/bedroom/zone-1/align.json": "c2b2e1923761495cfb4b10c1465cc562d013bdc0782419c6c2fc6376d26c044e",
+     "work/bedroom/zone-1/train/raw.ply": "b0fda781d019754b8a9d4c20ed28aa1531dbdeaa886522118213f3abeacea9f7"
+    },
+    "outputs": {},
+    "config": {}
+   },
+   "spz": {
+    "inputs": {
+     "work/bedroom/zone-1/clean.ply": "515f9882c9f56ecc17b6b506109682c46a8871ab1530922d28bbaefe44c5752f"
+    },
+    "outputs": {},
+    "config": {}
+   },
+   "spz_mobile": {
+    "inputs": {
+     "work/bedroom/zone-1/clean.ply": "515f9882c9f56ecc17b6b506109682c46a8871ab1530922d28bbaefe44c5752f"
+    },
+    "outputs": {},
+    "config": {}
+   },
+   "report": {
+    "inputs": {},
+    "outputs": {},
+    "config": {}
+   },
+   "package": {
+    "inputs": {},
+    "outputs": {},
+    "config": {}
+   }
+  }
+ }
+}

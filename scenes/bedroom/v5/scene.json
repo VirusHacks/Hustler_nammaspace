@@ -1,0 +1,170 @@
+{
+  "version": 1,
+  "units": "meters",
+  "eyeHeight": 1.535,
+  "name": "bedroom",
+  "splat": {
+    "url": "splat.spz",
+    "matrix": [
+      0.9977187430482604,
+      0.0,
+      -0.06750784969319763,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      0.06750784969319763,
+      0.0,
+      0.9977187430482604,
+      0.0,
+      0.0,
+      1.4967767000198364,
+      0.0,
+      1.0
+    ],
+    "mobileUrl": "splat-mobile.spz"
+  },
+  "spawn": {
+    "x": 0.175,
+    "z": -1.925,
+    "yaw": -0.5742133239061344
+  },
+  "scale": {
+    "metresPerUnit": 1.0,
+    "source": "arkit",
+    "tapeFactor": 1.0
+  },
+  "grid": {
+    "url": "grid.png",
+    "cellSize": 0.05,
+    "originX": -1.3,
+    "originZ": -5.7,
+    "width": 91,
+    "height": 158
+  },
+  "height": {
+    "url": "height.png",
+    "origin": -0.02,
+    "step": 0.02
+  },
+  "nav": {
+    "agentRadius": 0.25,
+    "clearance": 0.3,
+    "maxRise": 0.18,
+    "riseWindow": 0.3
+  },
+  "pois": {
+    "url": "pois.json"
+  },
+  "layout": {
+    "url": "layout.json"
+  },
+  "tour": {
+    "url": "tour.json"
+  },
+  "plan": {
+    "url": "plan.svg"
+  },
+  "views": [
+    {
+      "image": "views/view_01.jpg",
+      "position": [
+        0.0,
+        1.4968,
+        0.0
+      ],
+      "quaternion": [
+        -0.182325,
+        -0.122426,
+        -0.681736,
+        0.697858
+      ],
+      "fovY": 56.536,
+      "aspect": 1.333333
+    },
+    {
+      "image": "views/view_02.jpg",
+      "position": [
+        2.0847,
+        1.3264,
+        -4.1638
+      ],
+      "quaternion": [
+        -0.268848,
+        0.688447,
+        0.63797,
+        -0.216232
+      ],
+      "fovY": 56.536,
+      "aspect": 1.333333
+    },
+    {
+      "image": "views/view_03.jpg",
+      "position": [
+        0.3907,
+        1.5601,
+        -2.3676
+      ],
+      "quaternion": [
+        -0.640566,
+        0.711397,
+        0.283845,
+        -0.054975
+      ],
+      "fovY": 56.51,
+      "aspect": 1.333333
+    },
+    {
+      "image": "views/view_04.jpg",
+      "position": [
+        0.4929,
+        1.2646,
+        -3.9944
+      ],
+      "quaternion": [
+        -0.601861,
+        0.611071,
+        0.406779,
+        0.314462
+      ],
+      "fovY": 56.531,
+      "aspect": 1.333333
+    },
+    {
+      "image": "views/view_05.jpg",
+      "position": [
+        1.957,
+        1.5626,
+        -2.0563
+      ],
+      "quaternion": [
+        -0.43548,
+        0.589859,
+        0.547204,
+        -0.403721
+      ],
+      "fovY": 56.522,
+      "aspect": 1.333333
+    },
+    {
+      "image": "views/view_06.jpg",
+      "position": [
+        0.0969,
+        1.6788,
+        -1.2345
+      ],
+      "quaternion": [
+        -0.294771,
+        0.313043,
+        -0.656761,
+        0.6195
+      ],
+      "fovY": 55.967,
+      "aspect": 1.333333
+    }
+  ],
+  "edits": {
+    "url": "edits.json"
+  }
+}

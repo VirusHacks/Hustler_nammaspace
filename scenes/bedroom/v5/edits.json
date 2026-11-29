@@ -1,0 +1,15 @@
+{
+ "version": 1,
+ "blockers": [
+  {
+   "id": "bed",
+   "note": "Bed: its mattress is seen as a raised 0.5 m platform (floor under the bed not visible to LiDAR); not walkable",
+   "rect": [
+    0.7,
+    -3.9,
+    2.65,
+    -2.2
+   ]
+  }
+ ]
+}
